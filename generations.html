@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Generation Are You At Heart? — Steward</title>
+<meta name="description" content="Six generations, six relationships to the commons. Find out which era's values live in you — and what it means for how you share.">
+<meta property="og:title" content="What Generation Are You At Heart? — Steward">
+<meta property="og:description" content="From Depression-era mutual aid to Gen Z's post-ownership default — take the quiz and find your generational commons identity.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Generation Are You At Heart? — Steward">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&q=80">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232C2416'/><text x='16' y='23' font-family='serif' font-size='20' font-weight='400' text-anchor='middle' fill='%23C4622D'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5F0E8;
+  --cream-dark: #EDE8DE;
+  --earth: #2C2416;
+  --earth-mid: #3D3222;
+  --terra: #C4622D;
+  --terra-light: #D4743F;
+  --sage: #4A6741;
+  --warm-gray: #9A9080;
+  --warm-gray-light: #B5ADA0;
+  --border: rgba(44,36,22,0.12);
+  --ff-display: 'Fraunces', serif;
+  --ff-body: 'DM Sans', sans-serif;
+  --ff-mono: 'DM Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--ff-body);
+  background: var(--cream);
+  color: var(--earth);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+#progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--terra);
+  z-index: 1000;
+  transition: width 0.1s linear;
+}
+
+nav {
+  position: fixed;
+  top: 3px; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 48px;
+  transition: background 0.3s, padding 0.3s;
+  border-bottom: 0.5px solid transparent;
+}
+nav.scrolled {
+  background: rgba(245,240,232,0.96);
+  backdrop-filter: blur(12px);
+  padding: 13px 48px;
+  border-color: var(--border);
+}
+.nav-logo {
+  font-family: var(--ff-display);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  color: var(--earth);
+  text-decoration: none;
+}
+.nav-logo em { color: var(--terra); font-style: italic; }
+.nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+.nav-links a {
+  font-size: 13px;
+  color: var(--earth);
+  text-decoration: none;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+.nav-links a:hover { opacity: 1; }
+.nav-cta {
+  background: var(--terra);
+  color: white;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s;
+  opacity: 1 !important;
+}
+.nav-cta:hover { background: var(--terra-light); }
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--earth);
+  transition: transform 0.2s, opacity 0.2s;
+}
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--cream);
+  z-index: 99;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: var(--ff-display);
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--earth);
+  text-decoration: none;
+}
+.mobile-menu .menu-cta {
+  font-family: var(--ff-body);
+  font-size: 16px;
+  font-weight: 500;
+  background: var(--terra);
+  color: white;
+  padding: 14px 32px;
+  border-radius: 12px;
+}
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  #nav-cta-desktop { display: none; }
+  .hamburger { display: flex; }
+}
+
+/* HERO */
+.hero {
+  min-height: 72vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 48px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&q=80');
+  background-size: cover;
+  background-position: center 35%;
+  filter: brightness(0.45) saturate(0.7);
+}
+.hero-content {
+  position: relative;
+  max-width: 720px;
+}
+.hero-eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--terra-light);
+  margin-bottom: 20px;
+}
+.hero-title {
+  font-family: var(--ff-display);
+  font-size: clamp(42px, 6vw, 72px);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--cream);
+  letter-spacing: -1.5px;
+  margin-bottom: 24px;
+}
+.hero-title em { font-style: italic; color: #E8906A; }
+.hero-sub {
+  font-size: 17px;
+  line-height: 1.65;
+  color: rgba(245,240,232,0.75);
+  max-width: 520px;
+  margin-bottom: 36px;
+}
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--terra);
+  color: white;
+  text-decoration: none;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.hero-cta:hover { background: var(--terra-light); }
+
+/* SECTION LAYOUT */
+.section-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+@media (max-width: 768px) {
+  .section-wrap { padding: 0 24px; }
+  .hero { padding: 0 24px 64px; }
+}
+
+/* SECTION LABEL */
+.section-eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+  margin-bottom: 14px;
+}
+.section-title {
+  font-family: var(--ff-display);
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 300;
+  letter-spacing: -0.8px;
+  line-height: 1.15;
+  color: var(--earth);
+  margin-bottom: 16px;
+}
+.section-body {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--earth);
+  opacity: 0.75;
+  max-width: 640px;
+  margin-bottom: 56px;
+}
+
+/* GENERATION CARDS */
+.gen-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 80px;
+}
+@media (max-width: 1000px) { .gen-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .gen-grid { grid-template-columns: 1fr; } }
+
+.gen-card {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 0.5px solid var(--border);
+  background: white;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.gen-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(44,36,22,0.1);
+}
+.gen-card-img {
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+.gen-card-era {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: white;
+  background: rgba(44,36,22,0.7);
+  padding: 4px 10px;
+  border-radius: 6px;
+  backdrop-filter: blur(4px);
+}
+.gen-card-body {
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gen-name {
+  font-family: var(--ff-display);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--earth);
+  letter-spacing: -0.3px;
+}
+.gen-born {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  color: var(--warm-gray);
+  letter-spacing: 1px;
+}
+.gen-commons-label {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--terra);
+  margin-top: 8px;
+}
+.gen-commons-value {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--earth);
+  opacity: 0.8;
+  flex: 1;
+}
+.gen-artifacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.gen-artifact {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  color: var(--warm-gray);
+  background: var(--cream-dark);
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+.gen-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--terra);
+  text-decoration: none;
+  margin-top: 10px;
+  border-bottom: 0.5px solid rgba(196,98,45,0.3);
+  padding-bottom: 1px;
+  transition: color 0.2s;
+  align-self: flex-start;
+}
+.gen-link:hover { color: var(--terra-light); }
+
+/* QUIZ SECTION */
+.quiz-section {
+  background: var(--earth);
+  padding: 80px 0;
+}
+.quiz-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+@media (max-width: 768px) { .quiz-inner { padding: 0 24px; } }
+
+.quiz-eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--terra-light);
+  margin-bottom: 14px;
+}
+.quiz-title {
+  font-family: var(--ff-display);
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 300;
+  letter-spacing: -1px;
+  color: var(--cream);
+  margin-bottom: 14px;
+  line-height: 1.1;
+}
+.quiz-title em { font-style: italic; color: #E8906A; }
+.quiz-sub {
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(245,240,232,0.6);
+  margin-bottom: 48px;
+  max-width: 560px;
+}
+
+/* QUIZ PROGRESS */
+.quiz-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+.quiz-progress-bar {
+  flex: 1;
+  height: 3px;
+  background: rgba(245,240,232,0.15);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.quiz-progress-fill {
+  height: 100%;
+  background: var(--terra);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+.quiz-progress-label {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  color: rgba(245,240,232,0.4);
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* QUESTION */
+.quiz-question {
+  display: none;
+}
+.quiz-question.active { display: block; }
+
+.question-text {
+  font-family: var(--ff-display);
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 300;
+  color: var(--cream);
+  letter-spacing: -0.3px;
+  line-height: 1.3;
+  margin-bottom: 30px;
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.option-btn {
+  width: 100%;
+  text-align: left;
+  background: rgba(245,240,232,0.06);
+  border: 0.5px solid rgba(245,240,232,0.15);
+  border-radius: 12px;
+  padding: 16px 20px;
+  color: rgba(245,240,232,0.85);
+  font-family: var(--ff-body);
+  font-size: 15px;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  position: relative;
+}
+.option-btn:hover {
+  background: rgba(196,98,45,0.15);
+  border-color: rgba(196,98,45,0.4);
+  transform: translateX(4px);
+}
+.option-btn.selected {
+  background: rgba(196,98,45,0.2);
+  border-color: var(--terra);
+  color: white;
+}
+.option-letter {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  color: var(--terra);
+  margin-right: 10px;
+  letter-spacing: 1px;
+}
+
+/* QUIZ NAV */
+.quiz-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 32px;
+  gap: 12px;
+}
+.quiz-btn-back {
+  background: none;
+  border: 0.5px solid rgba(245,240,232,0.25);
+  color: rgba(245,240,232,0.6);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-family: var(--ff-body);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.quiz-btn-back:hover {
+  border-color: rgba(245,240,232,0.5);
+  color: rgba(245,240,232,0.9);
+}
+.quiz-btn-next {
+  background: var(--terra);
+  border: none;
+  color: white;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-family: var(--ff-body);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  opacity: 0.4;
+  pointer-events: none;
+}
+.quiz-btn-next.enabled {
+  opacity: 1;
+  pointer-events: auto;
+}
+.quiz-btn-next.enabled:hover { background: var(--terra-light); }
+
+/* RESULT */
+.quiz-result {
+  display: none;
+}
+.quiz-result.active { display: block; }
+
+.result-label {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--terra-light);
+  margin-bottom: 10px;
+}
+.result-gen-name {
+  font-family: var(--ff-display);
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 300;
+  color: var(--cream);
+  letter-spacing: -1.5px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.result-gen-name em { font-style: italic; color: #E8906A; }
+.result-born {
+  font-family: var(--ff-mono);
+  font-size: 12px;
+  color: rgba(245,240,232,0.4);
+  margin-bottom: 28px;
+  letter-spacing: 1px;
+}
+.result-card {
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(245,240,232,0.05);
+  border: 0.5px solid rgba(245,240,232,0.12);
+}
+.result-card-img {
+  height: 260px;
+  background-size: cover;
+  background-position: center;
+}
+.result-card-body {
+  padding: 32px;
+}
+.result-section-title {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--terra-light);
+  margin-bottom: 8px;
+}
+.result-section-body {
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(245,240,232,0.8);
+  margin-bottom: 24px;
+}
+.result-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.result-trait {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  color: rgba(245,240,232,0.7);
+  background: rgba(245,240,232,0.07);
+  border: 0.5px solid rgba(245,240,232,0.15);
+  padding: 5px 12px;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+}
+.result-steward {
+  background: rgba(196,98,45,0.15);
+  border: 0.5px solid rgba(196,98,45,0.3);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 28px;
+}
+.result-steward-label {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--terra-light);
+  margin-bottom: 8px;
+}
+.result-steward-body {
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(245,240,232,0.85);
+}
+.result-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.result-cta {
+  background: var(--terra);
+  color: white;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.result-cta:hover { background: var(--terra-light); }
+.result-retake {
+  background: none;
+  border: 0.5px solid rgba(245,240,232,0.25);
+  color: rgba(245,240,232,0.6);
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.result-retake:hover {
+  border-color: rgba(245,240,232,0.5);
+  color: rgba(245,240,232,0.9);
+}
+
+/* DARK DIVIDER */
+.dark-section {
+  background: var(--earth-mid);
+  padding: 80px 0;
+}
+.dark-section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+@media (max-width: 768px) { .dark-section-inner { padding: 0 24px; } }
+
+.dark-section-title {
+  font-family: var(--ff-display);
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 300;
+  color: var(--cream);
+  letter-spacing: -0.6px;
+  margin-bottom: 14px;
+}
+.dark-section-body {
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(245,240,232,0.6);
+  max-width: 600px;
+  margin-bottom: 40px;
+}
+
+.tension-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+@media (max-width: 900px) { .tension-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 580px) { .tension-grid { grid-template-columns: 1fr; } }
+
+.tension-card {
+  background: rgba(245,240,232,0.04);
+  border: 0.5px solid rgba(245,240,232,0.08);
+  border-radius: 14px;
+  padding: 24px;
+}
+.tension-era {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--terra-light);
+  margin-bottom: 10px;
+}
+.tension-title {
+  font-family: var(--ff-display);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 8px;
+  letter-spacing: -0.2px;
+}
+.tension-body {
+  font-size: 13px;
+  line-height: 1.65;
+  color: rgba(245,240,232,0.55);
+}
+
+/* FOOTER */
+footer {
+  background: var(--earth);
+  padding: 40px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  border-top: 0.5px solid rgba(245,240,232,0.08);
+}
+@media (max-width: 768px) { footer { padding: 32px 24px; } }
+.footer-logo {
+  font-family: var(--ff-display);
+  font-size: 18px;
+  color: var(--cream);
+  text-decoration: none;
+  opacity: 0.9;
+}
+.footer-logo em { color: var(--terra); font-style: italic; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 20px; list-style: none; }
+.footer-links a {
+  font-size: 12px;
+  color: rgba(245,240,232,0.4);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: rgba(245,240,232,0.8); }
+.footer-copy { font-size: 11px; color: rgba(245,240,232,0.25); }
+
+/* REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* SECTIONS SPACING */
+.page-section { padding: 80px 0; }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo">steward<em>.</em></a>
+  <ul class="nav-links">
+    <li><a href="index.html#game">How it works</a></li>
+    <li><a href="practices.html">Practices</a></li>
+    <li><a href="commons-os.html">Commons OS</a></li>
+    <li><a href="generations.html" style="color:var(--terra);">Generations</a></li>
+    <li><a href="savings.html">Savings</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <a href="index.html#join" class="nav-cta" id="nav-cta-desktop">Start a pool</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html#game" onclick="toggleMenu()">How it works</a>
+  <a href="practices.html" onclick="toggleMenu()">Practices</a>
+  <a href="commons-os.html" onclick="toggleMenu()">Commons OS</a>
+  <a href="savings.html" onclick="toggleMenu()">Savings</a>
+  <a href="about.html" onclick="toggleMenu()">About</a>
+  <a href="index.html#join" class="menu-cta" onclick="toggleMenu()">Start a pool →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Generations & the Commons</div>
+    <h1 class="hero-title">Every era had<br>a <em>different word</em><br>for sharing.</h1>
+    <p class="hero-sub">Depression-era mutual aid. Boomer communes. Gen X tool libraries. Millennial co-living. Gen Z post-ownership. The instinct is universal. The infrastructure keeps changing. Find out which generation's commons values live in you.</p>
+    <a href="#quiz" class="hero-cta">Take the quiz →</a>
+  </div>
+</section>
+
+<!-- GENERATION PROFILES -->
+<section class="page-section">
+  <div class="section-wrap">
+    <div class="reveal">
+      <div class="section-eyebrow">A Living History</div>
+      <h2 class="section-title">Six generations, six relationships to the commons</h2>
+      <p class="section-body">Each generation inherited a different material reality and developed a different relationship to shared resources. None of them got it perfectly right. All of them knew something the next generation forgot — and remembered something the previous one abandoned.</p>
+    </div>
+
+    <div class="gen-grid">
+
+      <!-- SILENT -->
+      <div class="gen-card reveal">
+        <div class="gen-card-img" style="background-image:url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=600&q=80')">
+          <div class="gen-card-era">Born 1925–1945</div>
+        </div>
+        <div class="gen-card-body">
+          <div class="gen-born">Silent Generation</div>
+          <div class="gen-name">Mutual Aid as Survival</div>
+          <div class="gen-commons-label">Commons Relationship</div>
+          <div class="gen-commons-value">Sharing wasn't a choice — it was how families survived the Depression and the war. Block parties, Victory Gardens, neighborhood lending of tools and food. Civic institutions were the commons: credit unions, PTAs, unions, church mutual aid societies. Trust was built through decades of proximity.</div>
+          <div class="gen-artifacts">
+            <span class="gen-artifact">Credit unions</span>
+            <span class="gen-artifact">Potlucks</span>
+            <span class="gen-artifact">Block parties</span>
+            <span class="gen-artifact">Victory Gardens</span>
+            <span class="gen-artifact">Mutual aid societies</span>
+          </div>
+          <a href="https://www.history.com/topics/great-depression/mutual-aid" target="_blank" rel="noopener" class="gen-link">Depression-era mutual aid history →</a>
+        </div>
+      </div>
+
+      <!-- BOOMER -->
+      <div class="gen-card reveal reveal-delay-1">
+        <div class="gen-card-img" style="background-image:url('https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=600&q=80')">
+          <div class="gen-card-era">Born 1946–1964</div>
+        </div>
+        <div class="gen-card-body">
+          <div class="gen-born">Baby Boomers</div>
+          <div class="gen-name">Communes → Ownership</div>
+          <div class="gen-commons-label">Commons Relationship</div>
+          <div class="gen-commons-value">The counterculture built real intentional communities — communes in Vermont, food co-ops in Berkeley, housing co-ops across the Midwest. Then the 1980s arrived. Homeownership became the dream, property values the measure of success. The generation that built co-ops also built the suburbs that made sharing harder.</div>
+          <div class="gen-artifacts">
+            <span class="gen-artifact">Food co-ops</span>
+            <span class="gen-artifact">Communes</span>
+            <span class="gen-artifact">Housing co-ops</span>
+            <span class="gen-artifact">Credit unions</span>
+            <span class="gen-artifact">Neighborhood associations</span>
+          </div>
+          <a href="https://www.ic.org/commune-directory/" target="_blank" rel="noopener" class="gen-link">Fellowship for Intentional Community →</a>
+        </div>
+      </div>
+
+      <!-- GEN X -->
+      <div class="gen-card reveal reveal-delay-2">
+        <div class="gen-card-img" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80')">
+          <div class="gen-card-era">Born 1965–1980</div>
+        </div>
+        <div class="gen-card-body">
+          <div class="gen-born">Generation X</div>
+          <div class="gen-name">DIY Before It Had a Name</div>
+          <div class="gen-commons-label">Commons Relationship</div>
+          <div class="gen-commons-value">Latchkey kids who figured out self-reliance. Punk and DIY culture: zines, community gardens, borrowed tools, informal networks. No apps, no platform — just trust in whoever was at the workbench next to you. Tool libraries in Portland and Berkeley started here. The least romantic generation about institutions is also the most practically cooperative.</div>
+          <div class="gen-artifacts">
+            <span class="gen-artifact">Tool libraries</span>
+            <span class="gen-artifact">Community gardens</span>
+            <span class="gen-artifact">Zine culture</span>
+            <span class="gen-artifact">Punk DIY</span>
+            <span class="gen-artifact">Skill shares</span>
+          </div>
+          <a href="https://www.shareable.net/how-tool-libraries-are-building-community/" target="_blank" rel="noopener" class="gen-link">Tool library history — Shareable →</a>
+        </div>
+      </div>
+
+      <!-- MILLENNIAL -->
+      <div class="gen-card reveal">
+        <div class="gen-card-img" style="background-image:url('https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=600&q=80')">
+          <div class="gen-card-era">Born 1981–1996</div>
+        </div>
+        <div class="gen-card-body">
+          <div class="gen-born">Millennials</div>
+          <div class="gen-name">Optimists Who Got Burned</div>
+          <div class="gen-commons-label">Commons Relationship</div>
+          <div class="gen-commons-value">Early Zipcar members, Airbnb hosts, Lyft riders — they believed the "sharing economy" pitch. Student debt and housing costs made ownership impossible anyway. When platforms revealed themselves as rental markets at scale, the disillusionment was real. Co-living, Enspiral, platform cooperativism — the ones who stayed engaged are building the real thing now.</div>
+          <div class="gen-artifacts">
+            <span class="gen-artifact">Co-living</span>
+            <span class="gen-artifact">Platform co-ops</span>
+            <span class="gen-artifact">Zipcar</span>
+            <span class="gen-artifact">Cobudget</span>
+            <span class="gen-artifact">Enspiral</span>
+          </div>
+          <a href="https://platform.coop/blog/platform-cooperativism-vs-the-sharing-economy/" target="_blank" rel="noopener" class="gen-link">Platform cooperativism vs. sharing economy →</a>
+        </div>
+      </div>
+
+      <!-- GEN Z -->
+      <div class="gen-card reveal reveal-delay-1">
+        <div class="gen-card-img" style="background-image:url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&q=80')">
+          <div class="gen-card-era">Born 1997–2012</div>
+        </div>
+        <div class="gen-card-body">
+          <div class="gen-born">Generation Z</div>
+          <div class="gen-name">Post-Ownership by Default</div>
+          <div class="gen-commons-label">Commons Relationship</div>
+          <div class="gen-commons-value">The first generation that never assumed they'd own a home, probably won't own a car, and grew up subscribing to software. Ownership isn't aspirational — it's a burden. COVID-era mutual aid networks, hyper-local buy-nothing groups, climate justice collectives. Sharing is the default; the question is just which infrastructure supports it.</div>
+          <div class="gen-artifacts">
+            <span class="gen-artifact">Mutual aid networks</span>
+            <span class="gen-artifact">Buy Nothing groups</span>
+            <span class="gen-artifact">Climate collectives</span>
+            <span class="gen-artifact">Subscription native</span>
+            <span class="gen-artifact">Digital commons</span>
+          </div>
+          <a href="https://buynothingproject.org/about/" target="_blank" rel="noopener" class="gen-link">Buy Nothing Project origins →</a>
+        </div>
+      </div>
+
+      <!-- GEN ALPHA -->
+      <div class="gen-card reveal reveal-delay-2">
+        <div class="gen-card-img" style="background-image:url('https://images.unsplash.com/photo-1555009393-f20bdb245c4d?w=600&q=80')">
+          <div class="gen-card-era">Born 2013–present</div>
+        </div>
+        <div class="gen-card-body">
+          <div class="gen-born">Generation Alpha</div>
+          <div class="gen-name">Commons-Native</div>
+          <div class="gen-commons-label">Commons Relationship</div>
+          <div class="gen-commons-value">The first generation born into shared digital worlds as the default — Roblox, Minecraft, collaborative creative tools. Collaborative consumption from infancy. The question isn't whether they'll share — it's whether the infrastructure they inherit is extractive or genuinely theirs. Steward is building for this generation's adulthood.</div>
+          <div class="gen-artifacts">
+            <span class="gen-artifact">Roblox commons</span>
+            <span class="gen-artifact">Collaborative creation</span>
+            <span class="gen-artifact">Subscription native</span>
+            <span class="gen-artifact">Climate inheritance</span>
+            <span class="gen-artifact">Co-ownership</span>
+          </div>
+          <a href="https://www.mccrindle.com/article/generation-alpha-the-next-generation/" target="_blank" rel="noopener" class="gen-link">Generation Alpha research — McCrindle →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GENERATIONAL TENSIONS SECTION -->
+<section class="dark-section">
+  <div class="dark-section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow" style="color:var(--terra-light);">What Each Generation Forgot</div>
+      <h2 class="dark-section-title">The commons keeps getting rediscovered — and re-lost</h2>
+      <p class="dark-section-body">Every generation has found a version of shared ownership. Every generation has also found a reason to abandon it. Steward is trying to build the infrastructure that makes the abandonment harder.</p>
+    </div>
+    <div class="tension-grid reveal">
+      <div class="tension-card">
+        <div class="tension-era">Silent Generation</div>
+        <div class="tension-title">Built the institutions</div>
+        <div class="tension-body">Credit unions, mutual aid societies, unions. Incredibly durable. Also: didn't survive the power shifts of the 1980s. Governance didn't scale and got hollowed out from the inside.</div>
+      </div>
+      <div class="tension-card">
+        <div class="tension-era">Baby Boomers</div>
+        <div class="tension-title">Built the communes</div>
+        <div class="tension-body">Real experiments in shared living and cooperative economics. Most dissolved within a decade — not from bad intentions, but from missing infrastructure. No governance model. No exit protocol. No legal structure.</div>
+      </div>
+      <div class="tension-card">
+        <div class="tension-era">Generation X</div>
+        <div class="tension-title">Built the practice</div>
+        <div class="tension-body">DIY tool libraries, skill shares, community gardens. Hyper-local, trust-based, informal. The limitation: informal doesn't scale and doesn't survive the death of the founder or the loss of the space.</div>
+      </div>
+      <div class="tension-card">
+        <div class="tension-era">Millennials</div>
+        <div class="tension-title">Built the platforms</div>
+        <div class="tension-body">Gave the sharing economy digital rails. The platforms scaled. The trust didn't. Ratings replaced relationships. Extraction replaced reciprocity. The infrastructure turned against the people who needed it.</div>
+      </div>
+      <div class="tension-card">
+        <div class="tension-era">Generation Z</div>
+        <div class="tension-title">Building the ethos</div>
+        <div class="tension-body">Post-ownership as a genuine value system, not just financial constraint. Mutual aid networks proved resilient during COVID. The challenge: the ethos needs durable structure to outlast the emergency that created it.</div>
+      </div>
+      <div class="tension-card">
+        <div class="tension-era">Generation Alpha</div>
+        <div class="tension-title">Inheriting the question</div>
+        <div class="tension-body">The generation that will live most of their adult life under climate pressure will need collective infrastructure more than any generation since WWII. The infrastructure they inherit depends on what we build now.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-section" id="quiz">
+  <div class="quiz-inner">
+
+    <div id="quiz-intro" class="reveal">
+      <div class="quiz-eyebrow">The Quiz</div>
+      <h2 class="quiz-title">What generation are you<br><em>at heart?</em></h2>
+      <p class="quiz-sub">Eight questions about how you actually relate to ownership, neighbors, decisions, and shared resources. No birth year required. Find out which generation's commons instincts you're carrying — regardless of when you were born.</p>
+      <button onclick="startQuiz()" style="background:var(--terra);border:none;color:white;padding:14px 32px;border-radius:10px;font-family:var(--ff-body);font-size:15px;font-weight:500;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='var(--terra-light)'" onmouseout="this.style.background='var(--terra)'">Start the quiz →</button>
+    </div>
+
+    <div id="quiz-body" style="display:none;">
+      <div class="quiz-progress-wrap">
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quiz-fill"></div>
+        </div>
+        <div class="quiz-progress-label" id="quiz-progress-label">1 / 8</div>
+      </div>
+
+      <!-- Q1 -->
+      <div class="quiz-question active" data-q="0">
+        <div class="question-text">Something breaks in your home. Your first instinct is to...</div>
+        <div class="options-list">
+          <button class="option-btn" onclick="selectOption(this, 0, 'silent')">
+            <span class="option-letter">A</span> Ask a neighbor if they've dealt with this — they probably have the tool or the fix.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 0, 'boomer')">
+            <span class="option-letter">B</span> Call the right professional. You'd rather pay someone competent than mess it up.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 0, 'genx')">
+            <span class="option-letter">C</span> Figure it out yourself. Half the garage is for exactly this situation.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 0, 'millennial')">
+            <span class="option-letter">D</span> Watch three YouTube tutorials, then post in a group chat to borrow the right tool.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 0, 'genz')">
+            <span class="option-letter">E</span> Find someone in your network who knows someone. Mutual aid before marketplace.
+          </button>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="quiz-question" data-q="1">
+        <div class="question-text">Owning a car feels like...</div>
+        <div class="options-list">
+          <button class="option-btn" onclick="selectOption(this, 1, 'boomer')">
+            <span class="option-letter">A</span> Independence. It's freedom — you go when you want, where you want.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 1, 'silent')">
+            <span class="option-letter">B</span> A responsibility. You maintain it, share rides when neighbors need them.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 1, 'genx')">
+            <span class="option-letter">C</span> Useful but expensive. You'd split it if the right people were involved.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 1, 'millennial')">
+            <span class="option-letter">D</span> A burden you're tolerating until something better replaces it.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 1, 'genz')">
+            <span class="option-letter">E</span> Why would I own one? Shared access makes way more sense.
+          </button>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="quiz-question" data-q="2">
+        <div class="question-text">A group you're part of needs to make an important decision. Ideally you'd...</div>
+        <div class="options-list">
+          <button class="option-btn" onclick="selectOption(this, 2, 'silent')">
+            <span class="option-letter">A</span> Defer to whoever has the most relevant experience and track record.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 2, 'boomer')">
+            <span class="option-letter">B</span> Vote. Majority rules — that's what democracy looks like.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 2, 'genx')">
+            <span class="option-letter">C</span> Long discussion, but eventually someone with good judgment makes the call.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 2, 'millennial')">
+            <span class="option-letter">D</span> Keep talking until everyone can genuinely live with the outcome.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 2, 'genz')">
+            <span class="option-letter">E</span> Async input, documented transparently, then a consent round.
+          </button>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="quiz-question" data-q="3">
+        <div class="question-text">"Neighborhood" means...</div>
+        <div class="options-list">
+          <button class="option-btn" onclick="selectOption(this, 3, 'silent')">
+            <span class="option-letter">A</span> The people on your block. You know their names, their dogs, their schedules.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 3, 'boomer')">
+            <span class="option-letter">B</span> The general area where you live. You recognize faces, wave at people.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 3, 'genx')">
+            <span class="option-letter">C</span> A few close people you actually trust plus everyone else you mostly avoid.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 3, 'millennial')">
+            <span class="option-letter">D</span> A mix of online local groups and a handful of people you've actually connected with.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 3, 'genz')">
+            <span class="option-letter">E</span> A chosen community — geography matters less than shared values and mutual care.
+          </button>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="quiz-question" data-q="4">
+        <div class="question-text">Money is best...</div>
+        <div class="options-list">
+          <button class="option-btn" onclick="selectOption(this, 4, 'silent')">
+            <span class="option-letter">A</span> Saved carefully, loaned to neighbors interest-free, invested in the community credit union.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 4, 'boomer')">
+            <span class="option-letter">B</span> Invested in property. Real assets hold their value.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 4, 'genx')">
+            <span class="option-letter">C</span> Earned independently and spent on what matters. No one else's business.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 4, 'millennial')">
+            <span class="option-letter">D</span> Pooled with people I trust, allocated through transparent conversation.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 4, 'genz')">
+            <span class="option-letter">E</span> Visible and shared — financial transparency builds trust, secrecy breeds inequality.
+          </button>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="quiz-question" data-q="5">
+        <div class="question-text">When something goes wrong in a group you're part of, it feels like...</div>
+        <div class="options-list">
+          <button class="option-btn" onclick="selectOption(this, 5, 'silent')">
+            <span class="option-letter">A</span> A problem to solve quickly. Get the right people in a room and fix it.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 5, 'boomer')">
+            <span class="option-letter">B</span> Probably someone's fault. Accountability matters, even when it's uncomfortable.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 5, 'genx')">
+            <span class="option-letter">C</span> Inevitable. Deal with it directly and move on — no drama needed.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 5, 'millennial')">
+            <span class="option-letter">D</span> A chance for a hard conversation that might actually change something.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 5, 'genz')">
+            <span class="option-letter">E</span> Information about a system problem. Address the pattern, not just the incident.
+          </button>
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="quiz-question" data-q="6">
+        <div class="question-text">Your relationship to institutions — banks, government, corporations — is mostly...</div>
+        <div class="options-list">
+          <button class="option-btn" onclick="selectOption(this, 6, 'silent')">
+            <span class="option-letter">A</span> They exist to serve the community. Hold them to it and participate actively.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 6, 'boomer')">
+            <span class="option-letter">B</span> Work with them, complain about them, trust them more than alternatives.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 6, 'genx')">
+            <span class="option-letter">C</span> Trust no one. Verify everything. Build informal alternatives wherever possible.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 6, 'millennial')">
+            <span class="option-letter">D</span> Deeply disillusioned, but trying to build something better rather than just opt out.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 6, 'genz')">
+            <span class="option-letter">E</span> Bypass them entirely when possible. Build parallel infrastructure.
+          </button>
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="quiz-question" data-q="7">
+        <div class="question-text">Your ideal model for a shared resource — a car, a tool, a piece of land — is...</div>
+        <div class="options-list">
+          <button class="option-btn" onclick="selectOption(this, 7, 'silent')">
+            <span class="option-letter">A</span> Informal but reliable. Whoever needs it, gets it. Honor takes care of the rest.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 7, 'boomer')">
+            <span class="option-letter">B</span> A co-op. Democratic governance, one member one vote, shared equity.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 7, 'genx')">
+            <span class="option-letter">C</span> A trust agreement between people who know each other well. No app needed.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 7, 'millennial')">
+            <span class="option-letter">D</span> A platform co-op with good governance, transparent costs, and a real exit protocol.
+          </button>
+          <button class="option-btn" onclick="selectOption(this, 7, 'genz')">
+            <span class="option-letter">E</span> A commons with clear governance rules, open books, and community accountability.
+          </button>
+        </div>
+      </div>
+
+      <div class="quiz-nav">
+        <button class="quiz-btn-back" id="quiz-back" onclick="prevQuestion()" style="visibility:hidden;">← Back</button>
+        <button class="quiz-btn-next" id="quiz-next" onclick="nextQuestion()">Next →</button>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="quiz-result" class="quiz-result">
+      <div class="result-label">Your generational commons identity</div>
+      <div class="result-gen-name" id="result-name"></div>
+      <div class="result-born" id="result-born"></div>
+      <div class="result-card">
+        <div class="result-card-img" id="result-img"></div>
+        <div class="result-card-body">
+          <div class="result-section-title">Your commons instinct</div>
+          <div class="result-section-body" id="result-instinct"></div>
+          <div class="result-traits" id="result-traits"></div>
+          <div class="result-steward">
+            <div class="result-steward-label">What Steward gives you</div>
+            <div class="result-steward-body" id="result-steward"></div>
+          </div>
+          <div class="result-section-title">The tradition you're continuing</div>
+          <div class="result-section-body" id="result-tradition"></div>
+          <div class="result-actions">
+            <a href="index.html#join" class="result-cta">Start a pool →</a>
+            <button class="result-retake" onclick="retakeQuiz()">Retake quiz</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="page-section" style="background:var(--cream-dark);">
+  <div class="section-wrap" style="text-align:center;">
+    <div class="reveal">
+      <div class="section-eyebrow" style="text-align:center;">Regardless of Generation</div>
+      <h2 class="section-title" style="max-width:520px;margin:0 auto 16px;">The instinct was always right. The infrastructure just wasn't built yet.</h2>
+      <p style="font-size:15px;line-height:1.7;color:var(--earth);opacity:0.7;max-width:480px;margin:0 auto 32px;">Every generation tried. Every generation left something valuable behind. Steward is trying to carry all of it forward: the civic duty, the communal ethos, the DIY practicality, the digital trust rails, and the post-ownership clarity.</p>
+      <a href="commons-os.html" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--terra);text-decoration:none;border-bottom:0.5px solid rgba(196,98,45,0.4);padding-bottom:2px;margin-right:24px;">Read the full history →</a>
+      <a href="index.html#join" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;background:var(--terra);color:white;text-decoration:none;padding:10px 20px;border-radius:8px;">Start a pool →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="index.html" class="footer-logo">steward<em>.</em></a>
+  <ul class="footer-links">
+    <li><a href="practices.html">Practices</a></li>
+    <li><a href="start.html">Start</a></li>
+    <li><a href="safety.html">Safety</a></li>
+    <li><a href="problem.html">The Problem</a></li>
+    <li><a href="commons-os.html">Commons OS</a></li>
+    <li><a href="generations.html">Generations</a></li>
+    <li><a href="savings.html">Savings</a></li>
+    <li><a href="income-sharing.html">Income Sharing</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Steward · A platform cooperative</div>
+</footer>
+
+<script>
+// Progress bar
+const progressBar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const scrollTop = document.documentElement.scrollTop;
+  const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0) + '%';
+});
+
+// Nav scroll
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => navEl.classList.toggle('scrolled', window.scrollY > 40));
+
+// Hamburger
+function toggleMenu() {
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => revealObs.observe(el));
+
+// QUIZ LOGIC
+const TOTAL_Q = 8;
+let currentQ = 0;
+let answers = new Array(TOTAL_Q).fill(null);
+
+const generations = {
+  silent: {
+    name: 'The Silent Generation',
+    nameHtml: 'The Silent <em>Generation</em>',
+    born: 'At heart: born 1925–1945',
+    img: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=900&q=80',
+    instinct: 'You share because it\'s the right thing to do — not because an app makes it easy. Your commons instinct is civic and relational. You know your neighbors\' names. You show up when something is needed. You built institutions not because you liked bureaucracy, but because shared resources need governance to last. You understand that trust is built slowly, through presence and follow-through — not ratings.',
+    traits: ['Civic duty', 'Institutional trust', 'Mutual aid as practice', 'Presence over platform', 'Long-term thinking'],
+    steward: 'Steward gives your instincts durable infrastructure. The relational practices you already carry — showing up, cooking together, lending what you have — are the foundation. The platform adds the legal structure, insurance, and governance layer that keeps those informal arrangements alive past the founding generation.',
+    tradition: 'You\'re continuing the tradition of the credit union, the mutual aid society, the block association. Institutions built not for profit but for the community that created them. That tradition is exactly what\'s been missing from every sharing economy platform built since 2010.'
+  },
+  boomer: {
+    name: 'Baby Boomer',
+    nameHtml: 'Baby <em>Boomer</em>',
+    born: 'At heart: born 1946–1964',
+    img: 'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=900&q=80',
+    instinct: 'You remember when cooperative economics felt radical and possible. Food co-ops, intentional communities, the genuine belief that people could organize their lives differently. You also watched those experiments fail — not from bad intentions, but from missing infrastructure. The governance broke down. People burned out. The communes dissolved. You\'re skeptical now because you\'ve earned that skepticism, but the original instinct was right.',
+    traits: ['Cooperative ideals', 'Democratic governance', 'Real ownership', 'Lived experience of failure', 'Long-term equity thinking'],
+    steward: 'Steward is what the communes needed: a governance model that scales past the founding cohort, legal structure that survives conflict and exit, and relational practices that maintain the honesty that cooperative economics requires. The commune failed. The platform co-op doesn\'t have to.',
+    tradition: 'You\'re continuing the tradition of the Rochdale Pioneers and the cooperative movement — people who built the governance infrastructure for shared ownership in 1844 and watched it spread to credit unions, food co-ops, and housing cooperatives worldwide. The original vision was always right.'
+  },
+  genx: {
+    name: 'Generation X',
+    nameHtml: 'Generation <em>X</em>',
+    born: 'At heart: born 1965–1980',
+    img: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80',
+    instinct: 'You\'ve been sharing informally for decades, with zero apps and zero drama. The toolbox in your garage has always been available to the right people. The community garden plot was organized by a handshake. You\'re skeptical of anyone who makes sharing sound complicated — because it isn\'t, if you know and trust the people involved. The problem you\'ve always known is that informal doesn\'t scale and doesn\'t survive the loss of the person who held it together.',
+    traits: ['Practical trust', 'Anti-institutional', 'DIY infrastructure', 'No drama about it', 'Informal but reliable'],
+    steward: 'Steward formalizes what you\'ve always done informally — without making it weird. The consent rounds, the shared ledger, the exit protocol: these are just the documentation layer for trust that already exists. The platform doesn\'t replace your judgment about who to share with. It makes sure the arrangement survives when you move or when things get complicated.',
+    tradition: 'You\'re continuing the tradition of the tool library, the skill share, the neighborhood repair cafe. Infrastructure built by people who didn\'t wait for an institution to make it official. DIY governance at its most practical.'
+  },
+  millennial: {
+    name: 'Millennial',
+    nameHtml: '<em>Millennial</em>',
+    born: 'At heart: born 1981–1996',
+    img: 'https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=900&q=80',
+    instinct: 'You bought the sharing economy pitch early — Zipcar, Airbnb, the whole framework — and you watched the platforms reveal themselves as rental markets at scale. The disillusionment is real, and it made you better. You know now what the problem actually is: platforms that extract from the community they claim to serve. You\'re not cynical about sharing — you\'re precise about what it requires. Governance. Transparency. Actual ownership for the people doing the sharing.',
+    traits: ['Platform skepticism', 'Cooperative economics', 'Digital trust rails', 'Disillusionment as clarity', 'Co-living experience'],
+    steward: 'Steward is what you were hoping Airbnb would be: infrastructure that serves the community instead of extracting from it. The Cobudget-style income sharing, the transparent governance, the legal co-ownership structure — these are the things the sharing economy promised and never built. You\'ve been waiting for this.',
+    tradition: 'You\'re continuing the tradition of Enspiral, Cobudget, and platform cooperativism — the post-2010 effort to build digital cooperative infrastructure that actually works. The Millennial experiment with the sharing economy failed. The platform cooperative movement that emerged from that failure is building the real thing.'
+  },
+  genz: {
+    name: 'Generation Z',
+    nameHtml: 'Generation <em>Z</em>',
+    born: 'At heart: born 1997–2012',
+    img: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=900&q=80',
+    instinct: 'Ownership was never the goal. You grew up subscribing to software, watching your parents\' generation get burned by the ownership dream, and building mutual aid networks during a pandemic. Sharing is the default setting, not the idealistic exception. The question for you isn\'t whether to share — it\'s which infrastructure is actually trustworthy. You have a sharper radar for extraction than any generation that came before.',
+    traits: ['Post-ownership mindset', 'Mutual aid native', 'Platform skeptic', 'Radical transparency', 'Climate-informed economics'],
+    steward: 'Steward matches your default settings. The governance is transparent and participatory by design. The economics are built to prevent extraction. The relational practices are the starting point, not a feature added later. This is the infrastructure your instincts have been looking for.',
+    tradition: 'You\'re continuing the tradition of mutual aid networks, buy-nothing communities, and the open-source commons — the most important infrastructure of the digital era. Wikipedia. Linux. The knowledge commons. You\'ve grown up inside them. Steward is extending that tradition into physical resources.'
+  }
+};
+
+function startQuiz() {
+  document.getElementById('quiz-intro').style.display = 'none';
+  document.getElementById('quiz-body').style.display = 'block';
+  updateQuizUI();
+}
+
+function selectOption(btn, qIndex, genKey) {
+  const question = document.querySelectorAll('.quiz-question')[qIndex];
+  question.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  answers[qIndex] = genKey;
+  document.getElementById('quiz-next').classList.add('enabled');
+  if (qIndex === TOTAL_Q - 1) {
+    document.getElementById('quiz-next').textContent = 'See my result →';
+  }
+}
+
+function nextQuestion() {
+  if (answers[currentQ] === null) return;
+  if (currentQ === TOTAL_Q - 1) {
+    showResult();
+    return;
+  }
+  currentQ++;
+  updateQuizUI();
+}
+
+function prevQuestion() {
+  if (currentQ === 0) return;
+  currentQ--;
+  updateQuizUI();
+}
+
+function updateQuizUI() {
+  document.querySelectorAll('.quiz-question').forEach((q, i) => {
+    q.classList.toggle('active', i === currentQ);
+  });
+  document.getElementById('quiz-fill').style.width = ((currentQ / TOTAL_Q) * 100) + '%';
+  document.getElementById('quiz-progress-label').textContent = (currentQ + 1) + ' / ' + TOTAL_Q;
+  document.getElementById('quiz-back').style.visibility = currentQ === 0 ? 'hidden' : 'visible';
+  const nextBtn = document.getElementById('quiz-next');
+  nextBtn.classList.toggle('enabled', answers[currentQ] !== null);
+  nextBtn.textContent = currentQ === TOTAL_Q - 1 ? 'See my result →' : 'Next →';
+}
+
+function showResult() {
+  const tally = { silent: 0, boomer: 0, genx: 0, millennial: 0, genz: 0 };
+  answers.forEach(a => { if (a && tally[a] !== undefined) tally[a]++; });
+  const winner = Object.entries(tally).sort((a, b) => b[1] - a[1])[0][0];
+  const gen = generations[winner];
+
+  document.getElementById('result-name').innerHTML = gen.nameHtml;
+  document.getElementById('result-born').textContent = gen.born;
+  document.getElementById('result-img').style.backgroundImage = 'url(\'' + gen.img + '\')';
+  document.getElementById('result-instinct').textContent = gen.instinct;
+  document.getElementById('result-steward').textContent = gen.steward;
+  document.getElementById('result-tradition').textContent = gen.tradition;
+
+  const traitsEl = document.getElementById('result-traits');
+  traitsEl.innerHTML = gen.traits.map(t => '<span class="result-trait">' + t + '</span>').join('');
+
+  document.getElementById('quiz-body').style.display = 'none';
+  document.getElementById('quiz-result').classList.add('active');
+  document.getElementById('quiz-fill').style.width = '100%';
+  document.getElementById('quiz-progress-label').textContent = 'Complete';
+}
+
+function retakeQuiz() {
+  currentQ = 0;
+  answers = new Array(TOTAL_Q).fill(null);
+  document.getElementById('quiz-result').classList.remove('active');
+  document.getElementById('quiz-body').style.display = 'block';
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  document.getElementById('quiz-next').textContent = 'Next →';
+  updateQuizUI();
+}
+</script>
+</body>
+</html>
