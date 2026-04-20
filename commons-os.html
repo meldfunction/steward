@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Commons OS: How We Build This — Steward</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5F0E8;
+  --cream-dark: #EDE8DE;
+  --earth: #2C2416;
+  --earth-mid: #3D3222;
+  --terra: #C4622D;
+  --terra-light: #D4743F;
+  --sage: #4A6741;
+  --warm-gray: #9A9080;
+  --warm-gray-light: #B5ADA0;
+  --border: rgba(44,36,22,0.12);
+  --border-light: rgba(44,36,22,0.07);
+  --ff-display: 'Fraunces', serif;
+  --ff-body: 'DM Sans', sans-serif;
+  --ff-mono: 'DM Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--ff-body);
+  background: var(--cream);
+  color: var(--earth);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* GRAIN */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* PROGRESS BAR */
+#progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--terra);
+  z-index: 1000;
+  transition: width 0.1s linear;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 3px; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 48px;
+  transition: background 0.3s, padding 0.3s;
+  border-bottom: 0.5px solid transparent;
+}
+nav.scrolled {
+  background: rgba(245,240,232,0.96);
+  backdrop-filter: blur(12px);
+  padding: 13px 48px;
+  border-color: var(--border);
+}
+.nav-logo {
+  font-family: var(--ff-display);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  color: var(--earth);
+  text-decoration: none;
+}
+.nav-logo em { color: var(--terra); font-style: italic; }
+.nav-back {
+  font-size: 13px;
+  color: var(--warm-gray);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s;
+}
+.nav-back:hover { color: var(--earth); }
+
+/* LAYOUT */
+.layout {
+  display: flex;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 48px;
+  gap: 64px;
+}
+
+/* CHAPTER NAV */
+.chapter-nav {
+  width: 200px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 100px;
+  height: fit-content;
+  padding-top: 12px;
+}
+.chapter-nav-title {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--warm-gray-light);
+  margin-bottom: 16px;
+}
+.chapter-nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.chapter-nav a {
+  display: block;
+  font-size: 12px;
+  color: var(--warm-gray);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  line-height: 1.4;
+  transition: color 0.2s, background 0.2s;
+  border-left: 2px solid transparent;
+}
+.chapter-nav a:hover {
+  color: var(--earth);
+  background: var(--cream-dark);
+}
+.chapter-nav a.active {
+  color: var(--terra);
+  border-left-color: var(--terra);
+  background: rgba(196,98,45,0.06);
+}
+
+/* ARTICLE */
+.article {
+  flex: 1;
+  min-width: 0;
+  padding-top: 0;
+  padding-bottom: 80px;
+}
+
+/* TEXT CONTENT */
+.content-body {
+  max-width: 760px;
+}
+
+/* CHAPTER SECTIONS */
+.chapter {
+  padding: 80px 0 60px;
+  border-top: 0.5px solid var(--border);
+}
+.chapter:first-of-type { border-top: none; }
+
+.chapter-eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+  margin-bottom: 16px;
+}
+.chapter-title {
+  font-family: var(--ff-display);
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 300;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  color: var(--earth);
+  margin-bottom: 24px;
+}
+.chapter-body {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--warm-gray);
+  line-height: 1.75;
+  max-width: 680px;
+}
+.chapter-body + .chapter-body { margin-top: 18px; }
+.chapter-body strong { color: var(--earth); font-weight: 500; }
+
+/* HERO */
+.hero {
+  background: var(--earth);
+  padding: 160px 0 100px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.18;
+}
+.hero-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 48px;
+  position: relative;
+  z-index: 1;
+}
+.hero-eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.45);
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: var(--ff-display);
+  font-size: clamp(44px, 6vw, 80px);
+  font-weight: 300;
+  letter-spacing: -3px;
+  line-height: 1.0;
+  color: var(--cream);
+  margin-bottom: 24px;
+}
+.hero-subtitle {
+  font-size: 18px;
+  font-weight: 300;
+  color: rgba(245,240,232,0.55);
+  line-height: 1.65;
+  max-width: 540px;
+  margin-bottom: 40px;
+}
+.hero-intro {
+  font-size: 16px;
+  font-weight: 300;
+  color: rgba(245,240,232,0.65);
+  line-height: 1.8;
+  max-width: 600px;
+  padding-top: 32px;
+  border-top: 0.5px solid rgba(245,240,232,0.15);
+}
+.hero-intro em {
+  color: var(--terra-light);
+  font-style: italic;
+}
+
+/* TIMELINE */
+.timeline-scroll {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 16px;
+  margin-top: 40px;
+  scrollbar-width: none;
+}
+.timeline-scroll::-webkit-scrollbar { display: none; }
+.timeline-card {
+  flex-shrink: 0;
+  width: 280px;
+  background: var(--cream-dark);
+  border: 0.5px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+}
+.tc-year {
+  font-family: var(--ff-display);
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--terra);
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+.tc-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--earth);
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+.tc-body {
+  font-size: 13px;
+  color: var(--warm-gray);
+  line-height: 1.65;
+}
+.tc-note {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--warm-gray-light);
+  font-style: italic;
+  line-height: 1.5;
+}
+.tc-highlight {
+  background: var(--earth);
+  border-color: var(--earth);
+}
+.tc-highlight .tc-year { color: var(--terra-light); }
+.tc-highlight .tc-title { color: var(--cream); }
+.tc-highlight .tc-body { color: rgba(245,240,232,0.6); }
+
+/* ACCORDION */
+.accordion-list { display: flex; flex-direction: column; gap: 2px; margin-top: 40px; }
+.accordion-item {
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.accordion-trigger {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  text-align: left;
+  background: white;
+  transition: background 0.2s;
+}
+.accordion-trigger:hover { background: var(--cream-dark); }
+.accordion-trigger-title {
+  font-family: var(--ff-display);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--earth);
+  letter-spacing: -0.3px;
+}
+.accordion-trigger-num {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  color: var(--warm-gray);
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+.accordion-icon {
+  font-size: 20px;
+  color: var(--warm-gray);
+  flex-shrink: 0;
+  line-height: 1;
+  font-weight: 300;
+  transition: transform 0.3s;
+}
+.accordion-item.open .accordion-icon { transform: rotate(45deg); }
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  background: white;
+}
+.accordion-body-inner {
+  padding: 0 24px 24px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  border-top: 0.5px solid var(--border-light);
+  padding-top: 20px;
+}
+.ab-col-title {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--warm-gray-light);
+  margin-bottom: 8px;
+}
+.ab-col-body {
+  font-size: 14px;
+  color: var(--warm-gray);
+  line-height: 1.65;
+}
+.ab-col-body strong { color: var(--earth); font-weight: 500; }
+
+/* FAILURE CARDS */
+.failure-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 40px;
+}
+.failure-card {
+  background: var(--earth);
+  border-radius: 16px;
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+.fc-name {
+  font-family: var(--ff-display);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--cream);
+  letter-spacing: -0.3px;
+  margin-bottom: 8px;
+}
+.fc-example {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.35);
+}
+.fc-col-label {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.3);
+  margin-bottom: 8px;
+}
+.fc-col-body {
+  font-size: 13px;
+  color: rgba(245,240,232,0.6);
+  line-height: 1.65;
+}
+.fc-response { color: var(--terra-light); }
+
+/* COMPARISON TABLE */
+.compare-wrap {
+  background: var(--earth);
+  border-radius: 20px;
+  padding: 40px;
+  margin-top: 40px;
+  overflow-x: auto;
+}
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 480px;
+}
+.compare-table th {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.35);
+  padding: 0 16px 16px;
+  text-align: left;
+  border-bottom: 0.5px solid rgba(245,240,232,0.1);
+}
+.compare-table th:first-child { padding-left: 0; }
+.compare-table td {
+  padding: 14px 16px;
+  font-size: 13px;
+  color: rgba(245,240,232,0.6);
+  border-bottom: 0.5px solid rgba(245,240,232,0.06);
+  vertical-align: top;
+  line-height: 1.55;
+}
+.compare-table td:first-child {
+  padding-left: 0;
+  font-weight: 500;
+  color: rgba(245,240,232,0.4);
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+.compare-table td.steward-col {
+  color: var(--terra-light);
+  font-weight: 500;
+}
+.compare-note {
+  margin-top: 24px;
+  font-size: 13px;
+  color: rgba(245,240,232,0.35);
+  font-style: italic;
+  font-family: var(--ff-display);
+  font-size: 16px;
+  font-weight: 300;
+  letter-spacing: -0.2px;
+  line-height: 1.5;
+}
+
+/* THRESHOLD STEPS */
+.threshold-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 40px;
+  position: relative;
+}
+.threshold-steps::before {
+  content: '';
+  position: absolute;
+  left: 28px;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+.threshold-step {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 24px;
+  padding: 24px 0;
+  position: relative;
+}
+.ts-num {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ff-display);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--earth);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  transition: border-color 0.2s, background 0.2s;
+}
+.threshold-step:hover .ts-num {
+  border-color: var(--terra);
+  background: rgba(196,98,45,0.06);
+  color: var(--terra);
+}
+.ts-content { padding-top: 8px; }
+.ts-name {
+  font-family: var(--ff-display);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--earth);
+  letter-spacing: -0.3px;
+  margin-bottom: 6px;
+}
+.ts-barrier {
+  font-size: 13px;
+  color: var(--warm-gray);
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+.ts-barrier em { color: var(--terra); font-style: italic; }
+.ts-response {
+  font-size: 13px;
+  color: var(--sage);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* THREE COLUMNS */
+.three-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+.three-col {
+  border-radius: 16px;
+  padding: 28px;
+}
+.three-col-title {
+  font-family: var(--ff-display);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.3px;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+.three-col-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.three-col-list li {
+  font-size: 13px;
+  line-height: 1.6;
+  padding-left: 16px;
+  position: relative;
+}
+.three-col-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--terra);
+  font-size: 12px;
+}
+
+/* RICHMOND SECTION */
+.richmond-section {
+  background: var(--cream-dark);
+  border-radius: 20px;
+  padding: 48px;
+  margin-top: 40px;
+  position: relative;
+  overflow: hidden;
+}
+.richmond-bg {
+  position: absolute;
+  top: 0; right: 0;
+  width: 40%;
+  height: 100%;
+  background-image: url('https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&q=80');
+  background-size: cover;
+  background-position: center left;
+  opacity: 0.2;
+  border-radius: 0 20px 20px 0;
+}
+.richmond-inner { position: relative; z-index: 1; max-width: 520px; }
+.richmond-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 32px 0;
+}
+.rs-step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.rs-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--earth);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ff-display);
+  font-size: 14px;
+  font-weight: 400;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.rs-text {
+  font-size: 15px;
+  color: var(--earth);
+  line-height: 1.6;
+}
+.richmond-coda {
+  font-family: var(--ff-display);
+  font-size: 22px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--earth);
+  letter-spacing: -0.3px;
+  line-height: 1.4;
+  margin: 32px 0;
+  padding-left: 20px;
+  border-left: 2px solid var(--terra);
+}
+
+/* FOOTER */
+footer {
+  background: var(--earth);
+  border-top: 0.5px solid rgba(245,240,232,0.08);
+  padding: 40px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.footer-logo {
+  font-family: var(--ff-display);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--cream);
+  opacity: 0.7;
+  text-decoration: none;
+}
+.footer-logo em { color: var(--terra); font-style: italic; }
+.footer-copy { font-size: 11px; color: rgba(245,240,232,0.2); }
+
+/* REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* MOBILE */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  nav.scrolled { padding: 12px 24px; }
+  .layout { flex-direction: column; padding: 0 24px; gap: 0; }
+  .chapter-nav { display: none; }
+  .hero-inner { padding: 0 24px; }
+  .hero { padding: 120px 0 80px; }
+  .hero h1 { letter-spacing: -2px; }
+  .accordion-body-inner { grid-template-columns: 1fr; }
+  .failure-card { grid-template-columns: 1fr; gap: 16px; }
+  .three-cols { grid-template-columns: 1fr; }
+  .richmond-bg { display: none; }
+  footer { flex-direction: column; align-items: flex-start; padding: 32px 24px; }
+  .compare-table th, .compare-table td { padding: 12px 10px; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="steward.html" class="nav-logo">steward<em>.</em></a>
+  <a href="steward.html" class="nav-back">← Back to Steward</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Commons OS · Open Methodology</div>
+    <h1>Commons OS:<br>How We Build<br>This</h1>
+    <p class="hero-subtitle">An open methodology for trust-based cooperative infrastructure</p>
+    <p class="hero-intro">
+      This is a history page, not an FAQ — because the question isn't <em>"what does it do?"</em> but <em>"why does it need to exist, and how did anyone figure that out?"</em> FAQ answers features. History explains necessity. If you want to know what Steward does, read the product page. If you want to know why it had to be built this way, you're in the right place.
+    </p>
+  </div>
+</section>
+
+<!-- LAYOUT WRAPPER -->
+<div style="max-width:1200px;margin:0 auto;padding:0 48px;">
+  <div style="display:flex;gap:64px;align-items:flex-start;">
+
+    <!-- CHAPTER NAV -->
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <div class="chapter-nav-title">Chapters</div>
+      <ul>
+        <li><a href="#ch1" class="chapter-link">1. The Long Arc</a></li>
+        <li><a href="#ch2" class="chapter-link">2. Rochdale Principles</a></li>
+        <li><a href="#ch3" class="chapter-link">3. What Went Wrong</a></li>
+        <li><a href="#ch4" class="chapter-link">4. Coop vs. Hierarchy</a></li>
+        <li><a href="#ch5" class="chapter-link">5. Seven Thresholds</a></li>
+        <li><a href="#ch6" class="chapter-link">6. What We Inherit</a></li>
+        <li><a href="#ch7" class="chapter-link">7. The Richmond Pilot</a></li>
+      </ul>
+    </nav>
+
+    <!-- ARTICLE -->
+    <article class="article">
+
+      <!-- CHAPTER 1 -->
+      <section class="chapter" id="ch1">
+        <div class="reveal">
+          <div class="chapter-eyebrow">Chapter 1</div>
+          <h2 class="chapter-title">The Long Arc — Why Commons Keep Failing and Why Now Is Different</h2>
+          <p class="chapter-body">The commons has always existed. The commons has always been under threat. The question isn't whether people can share — they always have — but whether the institutional infrastructure supporting sharing can survive contact with capital.</p>
+          <p class="chapter-body" style="margin-top:18px;">Here is the arc, compressed.</p>
+        </div>
+        <div class="timeline-scroll reveal">
+          <div class="timeline-card">
+            <div class="tc-year">Pre-1800</div>
+            <div class="tc-title">Village commons, shared grazing land, water rights</div>
+            <div class="tc-body">The commons is the default. Not a utopian ideal — a practical arrangement. Shared grazing land, shared water rights, shared harvest timing. Communities govern these resources for centuries without central authority.</div>
+          </div>
+          <div class="timeline-card">
+            <div class="tc-year">1800s</div>
+            <div class="tc-title">UK Enclosure Acts privatize shared land</div>
+            <div class="tc-body">Parliament enables landowners to fence and claim common land. Millions of acres enclosed. Rural poor lose access to subsistence resources. The argument: "the commons is inefficient."</div>
+            <div class="tc-note">First manufactured scarcity — not a failure of the commons, but a theft of it.</div>
+          </div>
+          <div class="timeline-card">
+            <div class="tc-year">1844</div>
+            <div class="tc-title">Rochdale Pioneers open first cooperative grocery in England</div>
+            <div class="tc-body">28 weavers, £1 each. A small grocery on Toad Lane, Rochdale. They write seven principles that will define cooperative governance for 180 years. The movement has started.</div>
+          </div>
+          <div class="timeline-card">
+            <div class="tc-year">1890s–1920s</div>
+            <div class="tc-title">US car culture begins; urban design shifts to assume private ownership</div>
+            <div class="tc-body">Streetcars are dismantled. Zoning mandates parking minimums. The built environment is redesigned for individual automobile ownership. Separation becomes infrastructure. This is not an accident.</div>
+          </div>
+          <div class="timeline-card">
+            <div class="tc-year">1944</div>
+            <div class="tc-title">Bretton Woods. The consumer economy is born.</div>
+            <div class="tc-body">Post-war economic planning requires atomized buyers. Housing policy subsidizes suburbs, not density. The nuclear household becomes the unit of consumption by design. Each family needs its own appliances, cars, tools.</div>
+          </div>
+          <div class="timeline-card">
+            <div class="tc-year">1968</div>
+            <div class="tc-title">Hardin publishes "Tragedy of the Commons"</div>
+            <div class="tc-body">Garrett Hardin's essay is widely read as proof that commons don't work — that individual self-interest will always destroy shared resources. It becomes a foundational argument for privatization.</div>
+            <div class="tc-note">He was describing <em>unmanaged</em> commons. Elinor Ostrom later proves that managed commons work extremely well.</div>
+          </div>
+          <div class="timeline-card">
+            <div class="tc-year">1988</div>
+            <div class="tc-title">Ostrom publishes research on successful commons governance</div>
+            <div class="tc-body">Elinor Ostrom surveys centuries of successful commons governance across cultures. She identifies 8 design principles. Communities can manage shared resources sustainably. Nobel Prize, 2009.</div>
+          </div>
+          <div class="timeline-card">
+            <div class="tc-year">2010s</div>
+            <div class="tc-title">Platform economy promises "sharing" — delivers rental from strangers</div>
+            <div class="tc-body">Uber, Airbnb, and Lyft market themselves as sharing economies. They are actually rental markets at scale. Trust is manufactured through ratings, not built through relationship. The language is borrowed; the structure is extraction.</div>
+          </div>
+          <div class="timeline-card">
+            <div class="tc-year">2020–2024</div>
+            <div class="tc-title">Loneliness epidemic. Co-ownership pilots tried and abandoned.</div>
+            <div class="tc-body">Loneliness declared a public health emergency by the US Surgeon General. Ford and Audi launch co-ownership pilot programs — Audi Unite, Ford Co-Pilot — and quietly discontinue them. The gap stays open.</div>
+          </div>
+          <div class="timeline-card tc-highlight">
+            <div class="tc-year">2026</div>
+            <div class="tc-title">Steward. Trust-first design. Relational gym as prerequisite.</div>
+            <div class="tc-body">The commons gets infrastructure. Not a rental platform with cooperative branding — an actual relational gym that builds the trust necessary for shared ownership to work.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 2 -->
+      <section class="chapter" id="ch2">
+        <div class="reveal">
+          <div class="chapter-eyebrow">Chapter 2</div>
+          <h2 class="chapter-title">The Rochdale Principles — What the Coop Movement Got Right</h2>
+          <p class="chapter-body">In 1844, 28 weavers in Rochdale wrote seven principles that turned out to be right about almost everything. They have been tested, violated, defended, and revised for 180 years. Here is what they mean — and where they've been let down.</p>
+        </div>
+        <div class="accordion-list reveal">
+
+          <div class="accordion-item" id="acc-1">
+            <button class="accordion-trigger" onclick="toggleAccordion('acc-1')" aria-expanded="false">
+              <span class="accordion-trigger-num">01</span>
+              <span class="accordion-trigger-title">Open membership — No artificial barriers to join</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <div>
+                  <div class="ab-col-title">What it means</div>
+                  <div class="ab-col-body">Membership should be available to all people who can use the cooperative's services and accept the responsibilities of membership, without discrimination on social, political, racial, or religious grounds.</div>
+                </div>
+                <div>
+                  <div class="ab-col-title">Steward applies it</div>
+                  <div class="ab-col-body"><strong>Open at Layer 1, progression is organic — not gatekept.</strong> Anyone can show up to a First Sunday dinner. The trust builds from there. No application. No vetting. No platform that decides who qualifies.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" id="acc-2">
+            <button class="accordion-trigger" onclick="toggleAccordion('acc-2')" aria-expanded="false">
+              <span class="accordion-trigger-num">02</span>
+              <span class="accordion-trigger-title">Democratic control — One member, one vote</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <div>
+                  <div class="ab-col-title">Where it's been violated</div>
+                  <div class="ab-col-body">Large cooperatives often shift to representative governance where elected boards accumulate power. Majority voting systematically silences minority voices. "One member, one vote" becomes formal but not functional.</div>
+                </div>
+                <div>
+                  <div class="ab-col-title">Steward applies it</div>
+                  <div class="ab-col-body"><strong>Sociocracy consent rounds, not majority voting.</strong> No decision passes over a principled objection. The goal isn't to silence the minority — it's to find a proposal that nobody has a blocking concern about.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" id="acc-3">
+            <button class="accordion-trigger" onclick="toggleAccordion('acc-3')" aria-expanded="false">
+              <span class="accordion-trigger-num">03</span>
+              <span class="accordion-trigger-title">Member economic participation — Contribution proportional to benefit</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <div>
+                  <div class="ab-col-title">What it means</div>
+                  <div class="ab-col-body">Members contribute equitably to, and democratically control, the capital of their cooperative. At least part of that capital is the common property of the cooperative. Benefits return to members in proportion to their participation.</div>
+                </div>
+                <div>
+                  <div class="ab-col-title">Steward applies it</div>
+                  <div class="ab-col-body"><strong>Pool ownership shares match contribution.</strong> If you put in 40% of the purchase cost and you drive 40% of the miles, your ownership and your cost are aligned. No cross-subsidization forced. No freeloading possible.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" id="acc-4">
+            <button class="accordion-trigger" onclick="toggleAccordion('acc-4')" aria-expanded="false">
+              <span class="accordion-trigger-num">04</span>
+              <span class="accordion-trigger-title">Autonomy and independence — No outside investor control</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <div>
+                  <div class="ab-col-title">Where it's been violated</div>
+                  <div class="ab-col-body">Many cooperatives have taken outside investment under pressure, giving up democratic control in exchange for capital. The cooperative label remains; the cooperative governance does not.</div>
+                </div>
+                <div>
+                  <div class="ab-col-title">Steward applies it</div>
+                  <div class="ab-col-body"><strong>Platform cooperative structure. CC-licensed methodology.</strong> No VC financing. Revenue from membership fees, insurance infrastructure, legal services, and facilitation training. The methodology is openly licensed so communities can run without the platform.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" id="acc-5">
+            <button class="accordion-trigger" onclick="toggleAccordion('acc-5')" aria-expanded="false">
+              <span class="accordion-trigger-num">05</span>
+              <span class="accordion-trigger-title">Education and training — Invest in member capacity</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <div>
+                  <div class="ab-col-title">What it means</div>
+                  <div class="ab-col-body">Cooperatives provide education and training for their members, elected representatives, managers, and employees so they can contribute effectively to their cooperative's development.</div>
+                </div>
+                <div>
+                  <div class="ab-col-title">Steward applies it</div>
+                  <div class="ab-col-body"><strong>The relational gym IS this principle.</strong> The practice mixtapes are a curriculum for building the relational capacity to participate in shared ownership. Education isn't a module — it's the whole first layer of the platform.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" id="acc-6">
+            <button class="accordion-trigger" onclick="toggleAccordion('acc-6')" aria-expanded="false">
+              <span class="accordion-trigger-num">06</span>
+              <span class="accordion-trigger-title">Cooperation among cooperatives — Network effects between communities</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <div>
+                  <div class="ab-col-title">What it means</div>
+                  <div class="ab-col-body">Cooperatives serve their members most effectively and strengthen the cooperative movement by working together through local, national, regional, and international structures.</div>
+                </div>
+                <div>
+                  <div class="ab-col-title">Steward applies it</div>
+                  <div class="ab-col-body"><strong>Cities knowing each other.</strong> A Steward community in Richmond can share methodology with a community in Detroit. Pools can access shared insurance infrastructure. The network compounds.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" id="acc-7">
+            <button class="accordion-trigger" onclick="toggleAccordion('acc-7')" aria-expanded="false">
+              <span class="accordion-trigger-num">07</span>
+              <span class="accordion-trigger-title">Concern for community — Purpose beyond profit</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <div>
+                  <div class="ab-col-title">What it means</div>
+                  <div class="ab-col-body">Cooperatives work for the sustainable development of their communities through policies approved by their members. Their purpose is not primarily profit but community wellbeing.</div>
+                </div>
+                <div>
+                  <div class="ab-col-title">Steward applies it</div>
+                  <div class="ab-col-body"><strong>Success metric: communities that need the platform less.</strong> When a Steward community has built enough trust to govern itself without our infrastructure, that is a win. We measure this. We celebrate it.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CHAPTER 3 -->
+      <section class="chapter" id="ch3">
+        <div class="reveal">
+          <div class="chapter-eyebrow">Chapter 3</div>
+          <h2 class="chapter-title">What the Movement Got Wrong — Five Failure Modes</h2>
+          <p class="chapter-body">The cooperative movement has been running for 180 years. It has failed in patterned ways. Understanding those patterns is prerequisite to not repeating them.</p>
+        </div>
+        <div class="failure-grid reveal">
+          <div class="failure-card">
+            <div>
+              <div class="fc-name">Governance fatigue</div>
+              <div class="fc-example">Real example: Most intentional communities. Endless process.</div>
+            </div>
+            <div>
+              <div class="fc-col-label">Why it happened</div>
+              <div class="fc-col-body">Consensus-based decision making with no time bounds and no resolution mechanism. Every disagreement becomes a marathon. Burnout is structural.</div>
+            </div>
+            <div>
+              <div class="fc-col-label">Steward's response</div>
+              <div class="fc-col-body fc-response">Sociocracy. Time-boxed consent rounds. "No serious objection" threshold, not "everyone is happy." Decisions get made. The minority is heard, not given veto.</div>
+            </div>
+          </div>
+          <div class="failure-card">
+            <div>
+              <div class="fc-name">Mission drift under capital pressure</div>
+              <div class="fc-example">Real example: REI, Mondragon's Fagor bankruptcy.</div>
+            </div>
+            <div>
+              <div class="fc-col-label">Why it happened</div>
+              <div class="fc-col-body">Growth pressure, outside investment, or competitive markets require compromises that erode cooperative identity. The label stays; the practice goes.</div>
+            </div>
+            <div>
+              <div class="fc-col-label">Steward's response</div>
+              <div class="fc-col-body fc-response">No VC. Platform cooperative ownership structure. Revenue model that doesn't require 10x. The mission is legally encoded, not just aspirational.</div>
+            </div>
+          </div>
+          <div class="failure-card">
+            <div>
+              <div class="fc-name">Enmeshment vs. intimacy</div>
+              <div class="fc-example">Real example: Intentional communities that collapse individual selfhood.</div>
+            </div>
+            <div>
+              <div class="fc-col-label">Why it happened</div>
+              <div class="fc-col-body">Deep community can slide into loss of individual differentiation. "We" becomes totalizing. Members who hold distinct opinions become problems to be integrated away.</div>
+            </div>
+            <div>
+              <div class="fc-col-label">Steward's response</div>
+              <div class="fc-col-body fc-response">Differentiation, not dissolution. The practices are designed to make contact possible without merger. Individual exits are protected. Nobody has to stay.</div>
+            </div>
+          </div>
+          <div class="failure-card">
+            <div>
+              <div class="fc-name">Manufactured trust</div>
+              <div class="fc-example">Real example: Airbnb, Couchsurfing, stranger platforms at scale.</div>
+            </div>
+            <div>
+              <div class="fc-col-label">Why it happened</div>
+              <div class="fc-col-body">Ratings systems create the appearance of trust without the relational substance. Optimizing for reputation rather than relationship. Gameable. Impersonal. Fragile.</div>
+            </div>
+            <div>
+              <div class="fc-col-label">Steward's response</div>
+              <div class="fc-col-body fc-response">Trust-first architecture. No ratings. No stranger onboarding. Shared history only — time, activities, what you've done together. The platform reflects the relationship; it doesn't create one.</div>
+            </div>
+          </div>
+          <div class="failure-card">
+            <div>
+              <div class="fc-name">Legal exposure</div>
+              <div class="fc-example">Real example: Friends who shared a car with no legal structure, then had an accident.</div>
+            </div>
+            <div>
+              <div class="fc-col-label">Why it happened</div>
+              <div class="fc-col-body">Informal sharing works until it doesn't. When something goes wrong, the absence of structure means friends hurt each other financially and legally with no recourse except lawyers.</div>
+            </div>
+            <div>
+              <div class="fc-col-label">Steward's response</div>
+              <div class="fc-col-body fc-response">Legal wrapper built into pool formation. Co-ownership agreements, co-ownership insurance, and LLC formation infrastructure included from day one. The structure protects the relationship.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 4 -->
+      <section class="chapter" id="ch4">
+        <div class="reveal">
+          <div class="chapter-eyebrow">Chapter 4</div>
+          <h2 class="chapter-title">Coop vs. Hierarchy — The Honest Comparison</h2>
+          <p class="chapter-body">Cooperatives are not better than hierarchies in all dimensions. Honest comparison matters. Here is where each model actually wins.</p>
+        </div>
+        <div class="compare-wrap reveal">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Hierarchy</th>
+                <th>Cooperative</th>
+                <th style="color:var(--terra-light);">Steward</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Decision speed</td>
+                <td>Fast. One person decides.</td>
+                <td>Slow. Consensus takes time.</td>
+                <td class="steward-col">Fast for operational; consent rounds for structural.</td>
+              </tr>
+              <tr>
+                <td>Resilience</td>
+                <td>Fragile. One leader's departure breaks it.</td>
+                <td>Strong. Distributed ownership survives turnover.</td>
+                <td class="steward-col">Strong. Rotating leadership by design.</td>
+              </tr>
+              <tr>
+                <td>Member engagement</td>
+                <td>Low. Workers are resources.</td>
+                <td>High. Owners stay invested.</td>
+                <td class="steward-col">High. The practices create belonging, not just ownership.</td>
+              </tr>
+              <tr>
+                <td>Profit distribution</td>
+                <td>Flows to owners and shareholders.</td>
+                <td>Returns to members proportionally.</td>
+                <td class="steward-col">Returns to pools and community resilience fund.</td>
+              </tr>
+              <tr>
+                <td>Exit</td>
+                <td>Simple. Leave job; lose stake.</td>
+                <td>Complex. Buyout mechanisms vary.</td>
+                <td class="steward-col">Pre-agreed exit protocols built into pool formation.</td>
+              </tr>
+              <tr>
+                <td>Innovation</td>
+                <td>Top-down. Fast but narrow.</td>
+                <td>Bottom-up. Slow but contextual.</td>
+                <td class="steward-col">Practices surface needs from inside the circle.</td>
+              </tr>
+              <tr>
+                <td>Trust</td>
+                <td>Manufactured through brand.</td>
+                <td>Built through shared ownership.</td>
+                <td class="steward-col">Built through time, presence, and shared practice.</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="compare-note">Hierarchy is faster at the beginning. Cooperative is stronger at year five. Steward is designed for the long game.</div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 5 -->
+      <section class="chapter" id="ch5">
+        <div class="reveal">
+          <div class="chapter-eyebrow">Chapter 5</div>
+          <h2 class="chapter-title">The Seven Comfort Thresholds</h2>
+          <p class="chapter-body">People don't fail to share because they're selfish. They fail because there are real barriers at each stage of the transition — barriers that most platforms ignore and most communities stumble on. We mapped them.</p>
+        </div>
+        <div class="threshold-steps reveal">
+
+          <div class="threshold-step">
+            <div class="ts-num">T0</div>
+            <div class="ts-content">
+              <div class="ts-name">Mental model shift</div>
+              <div class="ts-barrier">The barrier: <em>"Things are mine"</em> is not greed — it's a deeply formed identity forged by decades of consumer culture. The shift to <em>"things can be ours"</em> requires a genuine conceptual change, not just a willingness.</div>
+              <div class="ts-response">Steward's response: The practices address this before any asset is involved. Shared meals, shared work, shared presence. The "ours" feeling comes first, through practice, before any asset is involved.</div>
+            </div>
+          </div>
+
+          <div class="threshold-step">
+            <div class="ts-num">T1</div>
+            <div class="ts-content">
+              <div class="ts-name">Economic skepticism</div>
+              <div class="ts-barrier">The barrier: <em>"Sharing costs more than it saves"</em> — in time, coordination, and friction. The intuition is that the overhead of cooperation erases the cost savings.</div>
+              <div class="ts-response">Steward's response: The True Cost Analysis is front and center. $4,044/yr per person for a car pool of three. The math is shown, not assumed.</div>
+            </div>
+          </div>
+
+          <div class="threshold-step">
+            <div class="ts-num">T2</div>
+            <div class="ts-content">
+              <div class="ts-name">Relational risk</div>
+              <div class="ts-barrier">The barrier: <em>"What if this ruins the friendship?"</em> — the fear that financial entanglement will destroy the relationship underneath it. This fear is well-founded. It has happened to many people.</div>
+              <div class="ts-response">Steward's response: The relational gym comes first. The practices build the conflict capacity before the financial structure requires it. Communities that have navigated disagreements are ready; others aren't yet.</div>
+            </div>
+          </div>
+
+          <div class="threshold-step">
+            <div class="ts-num">T3</div>
+            <div class="ts-content">
+              <div class="ts-name">Legal confusion</div>
+              <div class="ts-barrier">The barrier: <em>"Who actually owns it?"</em> — the anxiety that informal sharing will leave someone holding the bag legally. This is not paranoia. It is a real risk.</div>
+              <div class="ts-response">Steward's response: Legal structure is built into pool formation. Co-ownership agreements, insurance enrollment, and LLC formation infrastructure are included automatically. The legal fact is created, not just assumed.</div>
+            </div>
+          </div>
+
+          <div class="threshold-step">
+            <div class="ts-num">T4</div>
+            <div class="ts-content">
+              <div class="ts-name">Usage inequality fear</div>
+              <div class="ts-barrier">The barrier: <em>"Someone will abuse this"</em> — the anticipation that one person will use the shared asset far more than others while paying the same. This fairness concern is the most common objection to sharing.</div>
+              <div class="ts-response">Steward's response: Condition logging, fairness scheduling, usage tracking visible to the pool. Ownership shares proportional to contribution. Abuse isn't ignored — it's made visible and handled through the protocols the community already knows how to use.</div>
+            </div>
+          </div>
+
+          <div class="threshold-step">
+            <div class="ts-num">T5</div>
+            <div class="ts-content">
+              <div class="ts-name">Exit anxiety</div>
+              <div class="ts-barrier">The barrier: <em>"What if I need to leave?"</em> — the fear of being locked in, unable to exit a co-ownership arrangement if life changes. This fear prevents people from entering arrangements that would benefit them.</div>
+              <div class="ts-response">Steward's response: Exit protocol agreed at formation. Valuation method set in advance. The right to exit is protected in the co-ownership agreement. Nobody is trapped.</div>
+            </div>
+          </div>
+
+          <div class="threshold-step">
+            <div class="ts-num">T6</div>
+            <div class="ts-content">
+              <div class="ts-name">The commons as identity</div>
+              <div class="ts-barrier">The threshold: <em>"I am someone who lives this way."</em> — when co-ownership stops being a financial arrangement and becomes part of how a person understands themselves and their community.</div>
+              <div class="ts-response">Steward's response: This is what Layer 4 looks like. Communities that have navigated all the previous thresholds together. The shared car was a door, not the destination.</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CHAPTER 6 -->
+      <section class="chapter" id="ch6">
+        <div class="reveal">
+          <div class="chapter-eyebrow">Chapter 6</div>
+          <h2 class="chapter-title">What Steward Inherits, Adds, and Inverts</h2>
+          <p class="chapter-body">We didn't invent cooperative governance. We inherited it, added what was missing, and deliberately inverted the assumptions that kept it stuck.</p>
+        </div>
+        <div class="three-cols reveal">
+          <div class="three-col" style="background:var(--cream-dark);border:0.5px solid var(--border);">
+            <div class="three-col-title" style="color:var(--earth);">Inherits from cooperative tradition</div>
+            <ul class="three-col-list" style="color:var(--warm-gray);">
+              <li>All 7 Rochdale principles</li>
+              <li>Ostrom's 8 governance design rules</li>
+              <li>Rotating leadership</li>
+              <li>Sociocracy consent process</li>
+              <li>Member economic participation</li>
+              <li>Platform cooperative ownership structure</li>
+              <li>CC-licensed open methodology</li>
+            </ul>
+          </div>
+          <div class="three-col" style="background:var(--earth);">
+            <div class="three-col-title" style="color:var(--cream);">Adds</div>
+            <ul class="three-col-list" style="color:rgba(245,240,232,0.6);">
+              <li>Relational gym as prerequisite to asset sharing</li>
+              <li>Activity-based trust accrual (not ratings)</li>
+              <li>Asset progression ladder by layer</li>
+              <li>Repair-before-legal protocol built into platform</li>
+              <li>Co-ownership insurance product</li>
+              <li>Exit protocol baked into pool formation</li>
+              <li>Condition logging at every handoff</li>
+            </ul>
+          </div>
+          <div class="three-col" style="background:rgba(196,98,45,0.1);border:0.5px solid rgba(196,98,45,0.2);">
+            <div class="three-col-title" style="color:var(--terra);">Inverts</div>
+            <ul class="three-col-list" style="color:var(--earth);">
+              <li>Trust-first, not stranger-first</li>
+              <li>Success = less platform dependence</li>
+              <li>Presence as currency, not payment</li>
+              <li>Community governs assets — not algorithm</li>
+              <li>Conflict is expected and structured for</li>
+              <li>Exit protected, not penalized</li>
+              <li>Platform designed to be outgrown</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 7 -->
+      <section class="chapter" id="ch7">
+        <div class="reveal">
+          <div class="chapter-eyebrow">Chapter 7</div>
+          <h2 class="chapter-title">How to Start — The Richmond Pilot</h2>
+          <p class="chapter-body">This isn't hypothetical. The founding cohort already exists: people drawn to Warm Data Labs, complexity thinking, and intentional community. They already know how to show up. They already have the relational vocabulary. What they don't have yet is the shared ownership structure to match.</p>
+          <p class="chapter-body" style="margin-top:18px;">Here is how Richmond starts.</p>
+        </div>
+        <div class="richmond-section reveal">
+          <div class="richmond-bg"></div>
+          <div class="richmond-inner">
+            <div style="font-family:var(--ff-mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--warm-gray);margin-bottom:20px;">The five-step path</div>
+            <div class="richmond-steps">
+              <div class="rs-step">
+                <div class="rs-num">1</div>
+                <div class="rs-text">First Sunday dinner. Show up, cook together, check-in circle. Strangers become neighbors over a meal. No commitment, no agenda beyond presence.</div>
+              </div>
+              <div class="rs-step">
+                <div class="rs-num">2</div>
+                <div class="rs-text">Six weeks of practices. One gathering per week, each using a practice from the mixtape stack. Something honest is said and held. The container builds trust.</div>
+              </div>
+              <div class="rs-step">
+                <div class="rs-num">3</div>
+                <div class="rs-text">First tool pool proposal. Someone opens a threshold conversation: "I want to share my drill press and table saw." The relational history is surfaced. The circle responds.</div>
+              </div>
+              <div class="rs-step">
+                <div class="rs-num">4</div>
+                <div class="rs-text">Consent round. Time-boxed. Anyone with a blocking concern speaks. No blocking concerns — or the proposal is amended until there aren't any.</div>
+              </div>
+              <div class="rs-step">
+                <div class="rs-num">5</div>
+                <div class="rs-text">Pool formed. Legal structure generates. Insurance enrolls. The app tracks usage and condition. The community handles the relationship — the platform handles the infrastructure.</div>
+              </div>
+            </div>
+            <div class="richmond-coda">
+              "The car comes later. The relationship comes first."
+            </div>
+            <a href="steward.html" style="display:inline-flex;align-items:center;gap:8px;background:var(--terra);color:white;text-decoration:none;padding:14px 28px;border-radius:10px;font-size:14px;font-weight:500;transition:background 0.2s;" onmouseover="this.style.background='var(--terra-light)'" onmouseout="this.style.background='var(--terra)'">Ready to start a pool? →</a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <a href="steward.html" class="footer-logo">steward<em>.</em></a>
+  <div style="font-size:12px;color:rgba(245,240,232,0.35);">Commons OS Methodology · CC-licensed · Open to all communities</div>
+  <div class="footer-copy">© 2026 Steward · A platform cooperative</div>
+</footer>
+
+<script>
+// Progress bar
+const progressBar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const scrollTop = document.documentElement.scrollTop;
+  const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+  progressBar.style.width = pct + '%';
+});
+
+// Nav scroll
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  navEl.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => revealObs.observe(el));
+
+// Chapter nav active highlight
+const chapterLinks = document.querySelectorAll('.chapter-link');
+const chapters = document.querySelectorAll('section.chapter');
+const chapterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      chapterLinks.forEach(l => l.classList.remove('active'));
+      const link = document.querySelector('.chapter-link[href="#' + e.target.id + '"]');
+      if (link) link.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+chapters.forEach(ch => chapterObs.observe(ch));
+
+// Accordion toggle
+function toggleAccordion(id) {
+  const item = document.getElementById(id);
+  const body = item.querySelector('.accordion-body');
+  const btn = item.querySelector('.accordion-trigger');
+  const isOpen = item.classList.contains('open');
+
+  // Close all
+  document.querySelectorAll('.accordion-item.open').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.accordion-body').style.maxHeight = '0';
+    i.querySelector('.accordion-trigger').setAttribute('aria-expanded', 'false');
+  });
+
+  // Open clicked if it was closed
+  if (!isOpen) {
+    item.classList.add('open');
+    body.style.maxHeight = body.scrollHeight + 'px';
+    btn.setAttribute('aria-expanded', 'true');
+  }
+}
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// Collapsible sections (generic data-toggle support)
+document.querySelectorAll('[data-toggle]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = document.getElementById(btn.dataset.toggle);
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', !expanded);
+    target.style.maxHeight = expanded ? '0' : target.scrollHeight + 'px';
+    target.style.overflow = 'hidden';
+    target.style.transition = 'max-height 0.4s ease';
+    btn.querySelector('.toggle-icon').textContent = expanded ? '+' : '−';
+  });
+});
+</script>
+</body>
+</html>
