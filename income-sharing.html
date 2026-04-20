@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Income Sharing — Steward Beta</title>
+<meta name="description" content="The next layer of Steward: shared income infrastructure for trusted circles. Informed by Enspiral, Cobudget, and a decade of real experiments in cooperative finance.">
+<meta property="og:title" content="Income Sharing — Steward Beta">
+<meta property="og:description" content="A tool for pooling income, allocating shared funds, and building economic safety nets — for groups who already trust each other.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1200&q=80">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232C2416'/><text x='16' y='23' font-family='serif' font-size='20' font-weight='400' text-anchor='middle' fill='%23C4622D'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5F0E8; --cream-dark: #EDE8DE; --earth: #2C2416; --earth-mid: #3D3222;
+  --terra: #C4622D; --terra-light: #D4743F; --sage: #4A6741;
+  --warm-gray: #9A9080; --warm-gray-light: #B5ADA0;
+  --border: rgba(44,36,22,0.12); --border-light: rgba(44,36,22,0.07);
+  --ff-display: 'Fraunces', serif; --ff-body: 'DM Sans', sans-serif; --ff-mono: 'DM Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--ff-body); background: var(--cream); color: var(--earth); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E"); opacity: 0.025; pointer-events: none; z-index: 9999; }
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 20px 48px; transition: background 0.3s, padding 0.3s, border-color 0.3s; border-bottom: 0.5px solid transparent; }
+nav.scrolled { background: rgba(245,240,232,0.96); backdrop-filter: blur(12px); padding: 14px 48px; border-color: var(--border); }
+.nav-logo { font-family: var(--ff-display); font-size: 22px; font-weight: 400; letter-spacing: -0.5px; color: var(--earth); text-decoration: none; }
+.nav-logo em { color: var(--terra); font-style: italic; }
+.nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+.nav-links a { font-size: 13px; color: var(--warm-gray); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--earth); }
+.nav-beta-tag { font-family: var(--ff-mono); font-size: 9px; letter-spacing: 1px; text-transform: uppercase; background: var(--terra); color: white; padding: 2px 7px; border-radius: 10px; margin-left: 4px; vertical-align: middle; }
+.nav-cta { font-family: var(--ff-body); font-size: 13px; font-weight: 500; color: var(--cream); background: var(--earth); border: none; padding: 10px 22px; border-radius: 24px; cursor: pointer; transition: background 0.2s; text-decoration: none; }
+.nav-cta:hover { background: var(--terra); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+.hamburger span { display: block; width: 22px; height: 1.5px; background: var(--earth); transition: transform 0.25s, opacity 0.25s; }
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+.mobile-menu { display: none; position: fixed; inset: 0; top: 56px; background: rgba(245,240,232,0.98); backdrop-filter: blur(12px); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 32px; }
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-family: var(--ff-display); font-size: 28px; font-weight: 300; color: var(--earth); text-decoration: none; transition: color 0.2s; }
+.mobile-menu a:hover { color: var(--terra); }
+.mobile-menu .menu-cta { font-family: var(--ff-body); font-size: 15px; font-weight: 500; color: #fff; background: var(--terra); padding: 14px 32px; border-radius: 10px; text-decoration: none; }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; } .reveal-delay-2 { transition-delay: 0.2s; } .reveal-delay-3 { transition-delay: 0.3s; } .reveal-delay-4 { transition-delay: 0.4s; }
+.section-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+.section-label { font-family: var(--ff-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--warm-gray); margin-bottom: 16px; }
+.section-title { font-family: var(--ff-display); font-size: clamp(32px, 4vw, 52px); font-weight: 300; letter-spacing: -2px; line-height: 1.05; color: var(--earth); margin-bottom: 20px; }
+.body-text { font-size: 16px; font-weight: 300; color: var(--warm-gray); line-height: 1.8; }
+.body-text strong { color: var(--earth); font-weight: 500; }
+
+/* BETA BANNER */
+.beta-banner { background: var(--terra); padding: 10px 48px; display: flex; align-items: center; justify-content: center; gap: 12px; }
+.beta-banner-text { font-family: var(--ff-mono); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.9); }
+.beta-banner-pill { background: rgba(255,255,255,0.2); color: white; font-family: var(--ff-mono); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; }
+
+/* HERO */
+.hero { background: var(--earth); padding: 160px 0 100px; position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1600&q=80'); background-size: cover; background-position: center; opacity: 0.15; }
+.hero-inner { max-width: 1100px; margin: 0 auto; padding: 0 48px; position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.hero-eyebrow { font-family: var(--ff-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,240,232,0.4); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+.beta-pill { background: var(--terra); color: white; font-size: 10px; padding: 3px 10px; border-radius: 20px; letter-spacing: 1px; }
+.hero h1 { font-family: var(--ff-display); font-size: clamp(44px, 5.5vw, 72px); font-weight: 300; letter-spacing: -3px; line-height: 1.0; color: var(--cream); margin-bottom: 28px; }
+.hero h1 em { font-style: italic; color: var(--terra-light); }
+.hero-sub { font-size: 17px; font-weight: 300; color: rgba(245,240,232,0.6); line-height: 1.7; max-width: 480px; margin-bottom: 36px; }
+.hero-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.hero-input { font-family: var(--ff-body); font-size: 14px; background: rgba(245,240,232,0.1); border: 0.5px solid rgba(245,240,232,0.25); color: var(--cream); padding: 13px 18px; border-radius: 10px; outline: none; flex: 1; min-width: 200px; transition: border-color 0.2s; }
+.hero-input::placeholder { color: rgba(245,240,232,0.3); }
+.hero-input:focus { border-color: rgba(245,240,232,0.5); }
+.hero-btn { font-family: var(--ff-body); font-size: 14px; font-weight: 500; color: var(--earth); background: var(--cream); border: none; padding: 13px 24px; border-radius: 10px; cursor: pointer; transition: background 0.2s; white-space: nowrap; }
+.hero-btn:hover { background: #fff; }
+.hero-note { font-size: 12px; color: rgba(245,240,232,0.3); margin-top: 12px; }
+
+/* HERO MOCKUP */
+.hero-visual { display: flex; justify-content: center; }
+.income-phone { width: 280px; background: var(--earth-mid); border-radius: 40px; padding: 14px; box-shadow: 0 40px 80px rgba(0,0,0,0.4); }
+.ip-screen { background: var(--cream); border-radius: 28px; overflow: hidden; min-height: 540px; }
+.ip-status { display: flex; justify-content: space-between; padding: 10px 16px 4px; font-size: 10px; color: #5F5E5A; }
+.ip-header { background: var(--earth); padding: 14px 16px 12px; }
+.ip-h-label { font-family: var(--ff-mono); font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(245,240,232,0.35); margin-bottom: 4px; }
+.ip-h-title { font-family: var(--ff-display); font-size: 18px; font-weight: 400; color: var(--cream); font-style: italic; }
+.ip-h-sub { font-size: 10px; color: rgba(245,240,232,0.4); margin-top: 2px; }
+.ip-body { padding: 14px; }
+.ip-pool-total { background: var(--earth); border-radius: 12px; padding: 16px; margin-bottom: 12px; text-align: center; }
+.ip-pool-label { font-family: var(--ff-mono); font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(245,240,232,0.4); margin-bottom: 6px; }
+.ip-pool-amt { font-family: var(--ff-display); font-size: 32px; font-weight: 300; color: var(--cream); letter-spacing: -1px; }
+.ip-pool-period { font-size: 10px; color: rgba(245,240,232,0.35); margin-top: 2px; }
+.ip-members { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.ip-member-row { display: flex; justify-content: space-between; align-items: center; background: var(--cream-dark); border-radius: 8px; padding: 8px 12px; }
+.ip-member-name { font-size: 11px; font-weight: 500; color: var(--earth); }
+.ip-member-contrib { font-family: var(--ff-mono); font-size: 11px; color: var(--terra); }
+.ip-member-bar-wrap { flex: 1; margin: 0 10px; background: rgba(44,36,22,0.1); border-radius: 3px; height: 3px; }
+.ip-member-bar { height: 3px; border-radius: 3px; background: var(--terra); }
+.ip-buckets-label { font-family: var(--ff-mono); font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--warm-gray); margin-bottom: 8px; }
+.ip-bucket { background: white; border: 0.5px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 6px; }
+.ip-bucket-name { font-size: 11px; font-weight: 500; color: var(--earth); margin-bottom: 4px; }
+.ip-bucket-bar-wrap { background: rgba(44,36,22,0.08); border-radius: 3px; height: 4px; margin-bottom: 4px; overflow: hidden; }
+.ip-bucket-bar { height: 4px; border-radius: 3px; }
+.ip-bucket-meta { display: flex; justify-content: space-between; font-size: 9px; color: var(--warm-gray); }
+
+/* PRECEDENTS */
+.precedents { padding: 100px 0; }
+.precedents-intro { max-width: 680px; margin-bottom: 64px; }
+.precedent-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.precedent-card { background: var(--cream-dark); border: 0.5px solid var(--border); border-radius: 20px; overflow: hidden; }
+.precedent-img { width: 100%; height: 180px; object-fit: cover; display: block; }
+.precedent-body { padding: 28px; }
+.precedent-tag { font-family: var(--ff-mono); font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--terra); margin-bottom: 10px; }
+.precedent-name { font-family: var(--ff-display); font-size: 24px; font-weight: 400; letter-spacing: -0.5px; color: var(--earth); margin-bottom: 12px; }
+.precedent-desc { font-size: 14px; color: var(--warm-gray); line-height: 1.7; margin-bottom: 16px; }
+.precedent-mechanism { background: white; border: 0.5px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+.pm-label { font-family: var(--ff-mono); font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--warm-gray-light); margin-bottom: 8px; }
+.pm-text { font-size: 13px; color: var(--earth); line-height: 1.6; }
+.precedent-lessons { font-size: 12px; color: var(--warm-gray); line-height: 1.65; border-top: 0.5px solid var(--border); padding-top: 14px; }
+.precedent-lessons strong { color: var(--earth); font-weight: 500; }
+.precedent-link { display: inline-block; margin-top: 12px; font-size: 12px; color: var(--terra); text-decoration: none; }
+.precedent-link:hover { text-decoration: underline; }
+
+/* HOW STEWARD DOES IT */
+.mechanism-section { padding: 100px 0; background: var(--earth); }
+.mech-inner { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+.mech-title { font-family: var(--ff-display); font-size: clamp(32px, 4vw, 52px); font-weight: 300; letter-spacing: -2px; color: var(--cream); margin-bottom: 12px; line-height: 1.05; }
+.mech-sub { font-size: 16px; color: rgba(245,240,232,0.45); line-height: 1.65; margin-bottom: 64px; max-width: 560px; }
+.mechanism-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+.mf-step { background: rgba(245,240,232,0.05); padding: 32px 24px; position: relative; }
+.mf-step::after { content: '→'; position: absolute; right: -12px; top: 50%; transform: translateY(-50%); color: rgba(245,240,232,0.2); font-size: 18px; z-index: 1; }
+.mf-step:last-child::after { display: none; }
+.mf-num { font-family: var(--ff-mono); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--terra-light); margin-bottom: 16px; }
+.mf-title { font-family: var(--ff-display); font-size: 20px; font-weight: 400; color: var(--cream); margin-bottom: 10px; font-style: italic; }
+.mf-desc { font-size: 13px; color: rgba(245,240,232,0.5); line-height: 1.65; }
+
+.model-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 64px; align-items: start; }
+.model-col-title { font-family: var(--ff-display); font-size: 28px; font-weight: 300; letter-spacing: -1px; color: var(--cream); margin-bottom: 24px; font-style: italic; }
+.model-item { display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; border-bottom: 0.5px solid rgba(245,240,232,0.07); }
+.model-item:last-child { border-bottom: none; }
+.model-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 8px; }
+.model-dot.terra { background: var(--terra); }
+.model-dot.sage { background: var(--sage); }
+.model-text { font-size: 14px; color: rgba(245,240,232,0.55); line-height: 1.65; }
+.model-text strong { color: rgba(245,240,232,0.85); font-weight: 500; }
+
+/* CONTRIBUTION TIERS */
+.tiers-section { padding: 100px 0; }
+.tiers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+.tier-card { border: 0.5px solid var(--border); border-radius: 20px; padding: 36px; position: relative; overflow: hidden; }
+.tier-card.highlighted { background: var(--earth); color: var(--cream); }
+.tier-card.highlighted .tier-name, .tier-card.highlighted .tier-pct { color: var(--cream); }
+.tier-card.highlighted .tier-desc { color: rgba(245,240,232,0.55); }
+.tier-badge { position: absolute; top: 20px; right: 20px; font-family: var(--ff-mono); font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; background: var(--terra); color: white; padding: 3px 8px; border-radius: 20px; }
+.tier-pct { font-family: var(--ff-display); font-size: 56px; font-weight: 300; letter-spacing: -3px; color: var(--earth); line-height: 1; margin-bottom: 8px; }
+.tier-pct em { font-style: normal; color: var(--terra); }
+.tier-name { font-family: var(--ff-display); font-size: 22px; font-weight: 400; letter-spacing: -0.5px; color: var(--earth); margin-bottom: 14px; }
+.tier-desc { font-size: 14px; color: var(--warm-gray); line-height: 1.7; margin-bottom: 20px; }
+.tier-features { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.tier-features li { font-size: 13px; color: var(--warm-gray); display: flex; gap: 8px; align-items: flex-start; line-height: 1.5; }
+.tier-features li::before { content: '◎'; color: var(--terra); font-size: 10px; flex-shrink: 0; margin-top: 2px; }
+.tier-card.highlighted .tier-features li { color: rgba(245,240,232,0.55); }
+.tier-card.highlighted .tier-features li::before { color: var(--terra-light); }
+
+/* COBUDGET ANALOG */
+.cobudget-section { padding: 100px 0; background: var(--cream-dark); }
+.cobudget-inner { max-width: 1000px; margin: 0 auto; padding: 0 48px; }
+.cb-demo { background: white; border: 0.5px solid var(--border); border-radius: 20px; overflow: hidden; margin-top: 56px; }
+.cb-header { background: var(--earth); padding: 20px 28px; display: flex; justify-content: space-between; align-items: center; }
+.cb-h-title { font-family: var(--ff-display); font-size: 18px; font-weight: 400; color: var(--cream); font-style: italic; }
+.cb-h-meta { font-size: 12px; color: rgba(245,240,232,0.4); }
+.cb-body { padding: 28px; }
+.cb-pool-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; padding-bottom: 24px; border-bottom: 0.5px solid var(--border); }
+.cb-pool-stat { text-align: center; }
+.cb-pool-num { font-family: var(--ff-display); font-size: 28px; font-weight: 300; letter-spacing: -1px; color: var(--earth); }
+.cb-pool-label { font-size: 11px; color: var(--warm-gray); margin-top: 2px; }
+.cb-buckets-title { font-family: var(--ff-mono); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--warm-gray-light); margin-bottom: 16px; }
+.cb-bucket-row { display: grid; grid-template-columns: 1fr 80px 120px 60px; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 0.5px solid var(--border-light); }
+.cb-bucket-row:last-child { border-bottom: none; }
+.cb-b-name { font-size: 14px; font-weight: 500; color: var(--earth); }
+.cb-b-sub { font-size: 11px; color: var(--warm-gray); margin-top: 2px; }
+.cb-b-progress { }
+.cb-b-bar-track { background: var(--cream-dark); border-radius: 3px; height: 6px; overflow: hidden; margin-bottom: 4px; }
+.cb-b-bar-fill { height: 6px; border-radius: 3px; background: var(--sage); }
+.cb-b-bar-fill.funded { background: var(--terra); }
+.cb-b-pct { font-family: var(--ff-mono); font-size: 10px; color: var(--warm-gray); }
+.cb-b-amt { font-family: var(--ff-display); font-size: 16px; font-weight: 400; color: var(--earth); text-align: right; }
+.cb-b-status { text-align: right; }
+.cb-status-tag { font-family: var(--ff-mono); font-size: 9px; letter-spacing: 1px; text-transform: uppercase; padding: 3px 8px; border-radius: 20px; }
+.cb-status-tag.funded { background: #EAF3DE; color: var(--sage); }
+.cb-status-tag.active { background: rgba(196,98,45,0.1); color: var(--terra); }
+.cb-status-tag.proposed { background: var(--cream-dark); color: var(--warm-gray); }
+
+/* WHAT'S DIFFERENT */
+.diff-section { padding: 100px 0; }
+.diff-table { width: 100%; border-collapse: collapse; margin-top: 48px; }
+.diff-table th { font-family: var(--ff-mono); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--warm-gray-light); padding: 12px 20px; text-align: left; border-bottom: 0.5px solid var(--border); }
+.diff-table td { padding: 18px 20px; border-bottom: 0.5px solid var(--border-light); font-size: 14px; vertical-align: top; line-height: 1.5; }
+.diff-table td:first-child { color: var(--earth); font-weight: 500; width: 180px; }
+.diff-table td:nth-child(2), .diff-table td:nth-child(3) { color: var(--warm-gray); }
+.diff-table td:last-child { color: var(--earth); }
+.diff-table td:last-child::before { content: ''; }
+.col-steward { color: var(--terra) !important; font-weight: 500 !important; }
+.diff-table th:last-child { color: var(--terra); }
+
+/* CAVEATS */
+.caveats-section { padding: 80px 0; background: var(--earth); }
+.caveats-inner { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+.caveats-title { font-family: var(--ff-display); font-size: clamp(28px, 3.5vw, 44px); font-weight: 300; letter-spacing: -1.5px; color: var(--cream); margin-bottom: 12px; }
+.caveats-sub { font-size: 15px; color: rgba(245,240,232,0.4); line-height: 1.65; margin-bottom: 48px; max-width: 540px; }
+.caveats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.caveat-card { background: rgba(245,240,232,0.06); border: 0.5px solid rgba(245,240,232,0.1); border-radius: 16px; padding: 28px; }
+.caveat-num { font-family: var(--ff-mono); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(245,240,232,0.3); margin-bottom: 12px; }
+.caveat-title { font-family: var(--ff-display); font-size: 20px; font-weight: 400; color: var(--cream); margin-bottom: 10px; font-style: italic; }
+.caveat-desc { font-size: 13px; color: rgba(245,240,232,0.5); line-height: 1.7; }
+.caveat-desc strong { color: rgba(245,240,232,0.8); font-weight: 500; }
+.caveat-response { margin-top: 14px; padding: 12px 14px; background: rgba(196,98,45,0.15); border-radius: 8px; font-size: 12px; color: var(--terra-light); line-height: 1.6; }
+
+/* WAITLIST */
+.waitlist-section { padding: 100px 0; }
+.wl-inner { max-width: 760px; margin: 0 auto; padding: 0 48px; text-align: center; }
+.wl-eyebrow { font-family: var(--ff-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--warm-gray); margin-bottom: 20px; }
+.wl-title { font-family: var(--ff-display); font-size: clamp(32px, 5vw, 56px); font-weight: 300; letter-spacing: -2.5px; line-height: 1.0; color: var(--earth); margin-bottom: 20px; }
+.wl-title em { font-style: italic; color: var(--terra); }
+.wl-sub { font-size: 17px; font-weight: 300; color: var(--warm-gray); line-height: 1.7; margin-bottom: 40px; max-width: 520px; margin-left: auto; margin-right: auto; }
+.wl-form { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+.wl-input { font-family: var(--ff-body); font-size: 15px; background: white; border: 0.5px solid var(--border); color: var(--earth); padding: 15px 20px; border-radius: 12px; outline: none; flex: 1; min-width: 240px; max-width: 340px; transition: border-color 0.2s; }
+.wl-input:focus { border-color: var(--terra); }
+.wl-btn { font-family: var(--ff-body); font-size: 15px; font-weight: 500; color: white; background: var(--terra); border: none; padding: 15px 28px; border-radius: 12px; cursor: pointer; transition: background 0.2s, transform 0.15s; white-space: nowrap; }
+.wl-btn:hover { background: var(--terra-light); transform: translateY(-2px); }
+.wl-note { font-size: 13px; color: var(--warm-gray-light); }
+.wl-interest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 40px 0; text-align: left; }
+.wl-interest-btn { border: 0.5px solid var(--border); background: var(--cream-dark); border-radius: 12px; padding: 16px 18px; cursor: pointer; font-family: var(--ff-body); font-size: 13px; color: var(--warm-gray); transition: all 0.2s; text-align: left; }
+.wl-interest-btn:hover, .wl-interest-btn.selected { background: rgba(196,98,45,0.08); border-color: rgba(196,98,45,0.35); color: var(--earth); }
+.wl-interest-btn .wi-title { font-weight: 500; color: var(--earth); margin-bottom: 4px; font-size: 13px; }
+.wl-interest-btn .wi-desc { font-size: 11px; color: var(--warm-gray); line-height: 1.4; }
+
+/* CITATIONS */
+.citations-section { padding: 60px 0; background: var(--cream-dark); border-top: 0.5px solid var(--border); }
+.cite-inner { max-width: 900px; margin: 0 auto; padding: 0 48px; }
+.cite-h { font-family: var(--ff-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--warm-gray-light); margin-bottom: 24px; }
+.cite-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cite-item { font-size: 12px; color: var(--warm-gray); line-height: 1.6; }
+.cite-item a { color: var(--terra); text-decoration: none; }
+.cite-item a:hover { text-decoration: underline; }
+
+footer { background: var(--earth); padding: 40px 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; border-top: 0.5px solid rgba(245,240,232,0.08); }
+.footer-logo { font-family: var(--ff-display); font-size: 20px; font-weight: 400; color: var(--cream); text-decoration: none; }
+.footer-logo em { color: var(--terra); font-style: italic; }
+.footer-links { display: flex; gap: 24px; list-style: none; flex-wrap: wrap; }
+.footer-links a { font-size: 12px; color: rgba(245,240,232,0.4); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--cream); }
+.footer-copy { font-size: 11px; color: rgba(245,240,232,0.2); }
+
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; } nav.scrolled { padding: 12px 24px; }
+  .nav-links { display: none; } #nav-cta-desktop { display: none; } .hamburger { display: flex; }
+  .section-inner, .mech-inner, .cobudget-inner, .caveats-inner, .wl-inner, .cite-inner { padding: 0 24px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+  .hero-visual { display: none; }
+  .precedent-grid { grid-template-columns: 1fr; }
+  .mechanism-flow { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .mf-step::after { display: none; }
+  .model-grid { grid-template-columns: 1fr; }
+  .tiers-grid { grid-template-columns: 1fr; }
+  .caveats-grid { grid-template-columns: 1fr; }
+  .cb-bucket-row { grid-template-columns: 1fr 60px; }
+  .cb-b-progress, .cb-b-status { display: none; }
+  .wl-interest-grid { grid-template-columns: 1fr; }
+  .cite-grid { grid-template-columns: 1fr; }
+  .diff-table th:nth-child(2), .diff-table td:nth-child(2),
+  .diff-table th:nth-child(3), .diff-table td:nth-child(3) { display: none; }
+  footer { flex-direction: column; padding: 32px 24px; }
+  .beta-banner { padding: 10px 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="beta-banner">
+  <span class="beta-pill">Beta</span>
+  <span class="beta-banner-text">Income sharing is in active development — join the waitlist to shape what it becomes</span>
+</div>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo">steward<em>.</em></a>
+  <ul class="nav-links">
+    <li><a href="index.html#game">How it works</a></li>
+    <li><a href="practices.html">Practices</a></li>
+    <li><a href="start.html">Start</a></li>
+    <li><a href="safety.html">Safety</a></li>
+    <li><a href="income-sharing.html" style="color:var(--terra);">Income Sharing <span class="nav-beta-tag">Beta</span></a></li>
+    <li><a href="commons-os.html">Commons OS</a></li>
+  </ul>
+  <a href="#waitlist" class="nav-cta" id="nav-cta-desktop">Join beta</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html#game" onclick="toggleMenu()">How it works</a>
+  <a href="practices.html" onclick="toggleMenu()">Practices</a>
+  <a href="start.html" onclick="toggleMenu()">Start</a>
+  <a href="safety.html" onclick="toggleMenu()">Safety</a>
+  <a href="about.html" onclick="toggleMenu()">About</a>
+  <a href="commons-os.html" onclick="toggleMenu()">Commons OS</a>
+  <a href="#waitlist" class="menu-cta" onclick="toggleMenu()">Join beta →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Layer 4 infrastructure <span class="beta-pill">Beta</span></div>
+      <h1>Your circle<br>can share<br><em>income</em> too.</h1>
+      <p class="hero-sub">Co-ownership of assets is Layer 3. What becomes possible in Layer 4 is deeper: shared income infrastructure — pooling earnings, allocating funds collectively, building a safety net that makes everyone's work more viable.</p>
+      <div class="hero-form">
+        <input class="hero-input" type="email" placeholder="your@email.com" id="hero-email">
+        <button class="hero-btn" onclick="handleHeroJoin()">Join the beta →</button>
+      </div>
+      <p class="hero-note" id="hero-note">We're shaping this with early communities. No launch date yet.</p>
+    </div>
+    <div class="hero-visual">
+      <div class="income-phone">
+        <div class="ip-screen">
+          <div class="ip-status"><span>9:41</span><span>●●●</span></div>
+          <div class="ip-header">
+            <div class="ip-h-label">Income pool</div>
+            <div class="ip-h-title">Limicelia collective</div>
+            <div class="ip-h-sub">BK · Carol · Albert · 2 more</div>
+          </div>
+          <div class="ip-body">
+            <div class="ip-pool-total">
+              <div class="ip-pool-label">Pool this month</div>
+              <div class="ip-pool-amt">$4,280</div>
+              <div class="ip-pool-period">October 2026 · 5 contributors</div>
+            </div>
+            <div class="ip-members">
+              <div class="ip-member-row">
+                <div class="ip-member-name">BK</div>
+                <div class="ip-member-bar-wrap"><div class="ip-member-bar" style="width:80%;"></div></div>
+                <div class="ip-member-contrib">$1,200</div>
+              </div>
+              <div class="ip-member-row">
+                <div class="ip-member-name">Carol</div>
+                <div class="ip-member-bar-wrap"><div class="ip-member-bar" style="width:65%;"></div></div>
+                <div class="ip-member-contrib">$980</div>
+              </div>
+              <div class="ip-member-row">
+                <div class="ip-member-name">Albert</div>
+                <div class="ip-member-bar-wrap"><div class="ip-member-bar" style="width:55%;"></div></div>
+                <div class="ip-member-contrib">$820</div>
+              </div>
+              <div class="ip-member-row">
+                <div class="ip-member-name">Priya</div>
+                <div class="ip-member-bar-wrap"><div class="ip-member-bar" style="width:45%;"></div></div>
+                <div class="ip-member-contrib">$680</div>
+              </div>
+              <div class="ip-member-row">
+                <div class="ip-member-name">Tomás</div>
+                <div class="ip-member-bar-wrap"><div class="ip-member-bar" style="width:40%;"></div></div>
+                <div class="ip-member-contrib">$600</div>
+              </div>
+            </div>
+            <div class="ip-buckets-label">Open funding buckets</div>
+            <div class="ip-bucket">
+              <div class="ip-bucket-name">Emergency reserve top-up</div>
+              <div class="ip-bucket-bar-wrap"><div class="ip-bucket-bar" style="width:72%;background:var(--sage);"></div></div>
+              <div class="ip-bucket-meta"><span>72% funded</span><span>$720 / $1,000</span></div>
+            </div>
+            <div class="ip-bucket">
+              <div class="ip-bucket-name">Facilitation training stipend</div>
+              <div class="ip-bucket-bar-wrap"><div class="ip-bucket-bar" style="width:38%;background:var(--terra);"></div></div>
+              <div class="ip-bucket-meta"><span>38% funded</span><span>$380 / $1,000</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRECEDENTS -->
+<section class="precedents">
+  <div class="section-inner">
+    <div class="precedents-intro reveal">
+      <div class="section-label">Standing on shoulders</div>
+      <div class="section-title">A decade of real experiments<br>already happened.</div>
+      <p class="body-text">We are not inventing income sharing. Enspiral, the Golden Pandas, and Cobudget have been running these experiments since 2011. We've studied what worked, what broke, and why. Steward's income sharing layer is built from those lessons.</p>
+    </div>
+    <div class="precedent-grid">
+      <div class="precedent-card reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=600&q=80" alt="The Enspiral network — collaborative work in Wellington" class="precedent-img" loading="lazy">
+        <div class="precedent-body">
+          <div class="precedent-tag">Wellington, NZ · Founded 2011</div>
+          <div class="precedent-name">Enspiral</div>
+          <p class="precedent-desc">A self-governing network of ~300 contributors and 17 ventures. Members contribute a percentage of freelance income to a collective pool, allocated through democratic processes using Cobudget and Loomio. The first major proof that income sharing can work at organizational scale.</p>
+          <div class="precedent-mechanism">
+            <div class="pm-label">How money flows</div>
+            <p class="pm-text">Members contribute 20% of freelance income → collective pool → core costs deducted → discretionary remainder allocated through quarterly Cobudget rounds → anyone can propose projects → members vote with their allocated credits</p>
+          </div>
+          <p class="precedent-lessons"><strong>What worked:</strong> Freed members from pure billable-hour optimization. Funded public goods (Cobudget software) that wouldn't get VC money. Created genuine income stability.<br><br><strong>What broke:</strong> Tax/legal complexity at scale. Reporting accountability gaps after funding. Governance fatigue with 300+ members making every decision.</p>
+          <a href="https://handbook.enspiral.com" target="_blank" rel="noopener" class="precedent-link">handbook.enspiral.com →</a>
+        </div>
+      </div>
+      <div class="precedent-card reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80" alt="Small group working together — the Golden Pandas model" class="precedent-img" loading="lazy">
+        <div class="precedent-body">
+          <div class="precedent-tag">Enspiral pod · 2016–2018</div>
+          <div class="precedent-name">Golden Pandas</div>
+          <p class="pm-text" style="font-size:14px;color:var(--warm-gray);line-height:1.7;margin-bottom:16px;">A 4-person income pooling pod within Enspiral (Susan Basterfield, Damian Kavanagh, Kate Beecroft, Joshua Vial) that collectivized 100% of earned revenue and made collective decisions on individual salaries and team expenses.</p>
+          <div class="precedent-mechanism">
+            <div class="pm-label">How money flows</div>
+            <p class="pm-text">All consulting income → shared account → collective consent on salary amounts → 10% donated to Enspiral commons → remainder allocated by team → explicit monthly salary negotiation (not just project funding)</p>
+          </div>
+          <p class="precedent-lessons"><strong>What worked:</strong> 100% pooling enabled product development time (Cobudget software itself). Eliminated freelancer volatility. Allowed mission-aligned work without sacrifice.<br><br><strong>What broke:</strong> Vulnerable to member departure — when Joshua moved to unpaid work, the pod destabilized. Small pools require all members to be sustainable simultaneously.</p>
+          <a href="https://medium.com/enspiral-tales/introducing-the-golden-pandas-90780baac482" target="_blank" rel="noopener" class="precedent-link">Read the Golden Pandas story →</a>
+        </div>
+      </div>
+      <div class="precedent-card reveal reveal-delay-3">
+        <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=600&q=80" alt="Cobudget — collaborative funding rounds" class="precedent-img" loading="lazy">
+        <div class="precedent-body">
+          <div class="precedent-tag">Open source · Enspiral / Greaterthan</div>
+          <div class="precedent-name">Cobudget</div>
+          <p class="precedent-desc">Open-source software for transparent, collaborative allocation of shared funds. Members propose projects ("buckets"), the group votes with credits. Used by 100+ collectives globally, handling budgets from $5K to $500K+ per round. The closest existing tool to what Steward's income sharing layer needs to be.</p>
+          <div class="precedent-mechanism">
+            <div class="pm-label">How money flows</div>
+            <p class="pm-text">Contributions → shared pool → basic costs deducted → discretionary pool → idea phase (anyone proposes) → funding phase (members allocate credits) → round closes → funds disbursed → proposers report</p>
+          </div>
+          <p class="precedent-lessons"><strong>What worked:</strong> Dissolves budgetary hierarchy. Transparent allocation builds trust. Rapid prototyping of community priorities.<br><br><strong>What broke:</strong> Proposal quality varies widely. No reporting accountability after funding. Timing luck affects approval. Platform-only — excludes less tech-fluent members.</p>
+          <a href="https://cobudget.com" target="_blank" rel="noopener" class="precedent-link">cobudget.com →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW STEWARD DOES IT -->
+<section class="mechanism-section">
+  <div class="mech-inner">
+    <div class="reveal">
+      <div class="mech-title">What Steward builds<br><em>from</em> these lessons.</div>
+      <p class="mech-sub">We take what works in each model, fix what broke, and add the one thing all of them lacked: the relational infrastructure that makes income sharing safe to attempt in the first place.</p>
+    </div>
+    <div class="mechanism-flow reveal">
+      <div class="mf-step">
+        <div class="mf-num">01 · Earn</div>
+        <div class="mf-title">Individual income</div>
+        <p class="mf-desc">Members earn individually. No income requirement to join. Your earnings are yours. Only the contribution tier you choose flows to the pool.</p>
+      </div>
+      <div class="mf-step">
+        <div class="mf-num">02 · Contribute</div>
+        <div class="mf-title">Tiered pool</div>
+        <p class="mf-desc">Choose your tier: 5%, 10%, or 20% of monthly income (or a flat amount). Contributions are transparent to pool members only. No external visibility.</p>
+      </div>
+      <div class="mf-step">
+        <div class="mf-num">03 · Allocate</div>
+        <div class="mf-title">Cobudget round</div>
+        <p class="mf-desc">Monthly: members propose buckets (emergency reserve top-up, shared expense, a stipend for community work). Sociocracy consent round allocates funds.</p>
+      </div>
+      <div class="mf-step">
+        <div class="mf-num">04 · Account</div>
+        <div class="mf-title">Reporting loop</div>
+        <p class="mf-desc">Funded buckets require a 30-day progress note. No note = funds held pending check-in. Fixes the accountability gap that broke Cobudget at Enspiral.</p>
+      </div>
+    </div>
+    <div class="model-grid">
+      <div class="reveal">
+        <div class="model-col-title">What we inherit</div>
+        <div class="model-item"><div class="model-dot terra"></div><p class="model-text">Tiered % contribution model from <strong>Enspiral's 20% standard</strong></p></div>
+        <div class="model-item"><div class="model-dot terra"></div><p class="model-text">Bucket-based collective allocation from <strong>Cobudget</strong></p></div>
+        <div class="model-item"><div class="model-dot terra"></div><p class="model-text">Consent-based fund decisions from <strong>Sociocracy / Loomio</strong></p></div>
+        <div class="model-item"><div class="model-dot terra"></div><p class="model-text">Small pod resilience model from <strong>Golden Pandas</strong></p></div>
+        <div class="model-item"><div class="model-dot terra"></div><p class="model-text">Financial transparency as trust-building from <strong>Open Collective</strong></p></div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="model-col-title">What we fix</div>
+        <div class="model-item"><div class="model-dot sage"></div><p class="model-text"><strong>Reporting accountability:</strong> Funded buckets require progress notes or funds are held — no more disappearing after funding</p></div>
+        <div class="model-item"><div class="model-dot sage"></div><p class="model-text"><strong>Tax/legal clarity:</strong> Platform classifies contributions correctly, generates annual member statements, handles jurisdiction-specific rules</p></div>
+        <div class="model-item"><div class="model-dot sage"></div><p class="model-text"><strong>Governance fatigue:</strong> Consent rounds only on items above a threshold — small expenses auto-approved, large ones require full process</p></div>
+        <div class="model-item"><div class="model-dot sage"></div><p class="model-text"><strong>Pod vulnerability:</strong> Pool minimum viability check — if members' total contribution drops below operating threshold, the platform flags it before anyone is overexposed</p></div>
+        <div class="model-item"><div class="model-dot sage"></div><p class="model-text"><strong>Relational prerequisite:</strong> Income sharing is only available to pools already using Steward for asset co-ownership — the trust is proven, not assumed</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTRIBUTION TIERS -->
+<section class="tiers-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Contribution structure</div>
+      <div class="section-title">Choose your level of interdependence.</div>
+      <p class="body-text" style="max-width:560px;margin-top:12px;">Start with what feels safe. The research from Enspiral shows that groups do better with voluntary, flexible contribution than with mandatory percentages — and that trust builds the willingness to contribute more over time.</p>
+    </div>
+    <div class="tiers-grid">
+      <div class="tier-card reveal reveal-delay-1">
+        <div class="tier-pct"><em>5</em>%</div>
+        <div class="tier-name">Fellow traveler</div>
+        <p class="tier-desc">A small portion of monthly income flows to the collective pool. Low commitment. Real skin in the game. Access to collective budgeting and emergency reserves.</p>
+        <ul class="tier-features">
+          <li>Access to collective emergency reserve</li>
+          <li>Vote on all funding buckets</li>
+          <li>Transparency into pool finances</li>
+          <li>Platform handles tax classification</li>
+        </ul>
+      </div>
+      <div class="tier-card highlighted reveal reveal-delay-2">
+        <div class="tier-badge">Most common</div>
+        <div class="tier-pct"><em>10</em>%</div>
+        <div class="tier-name">Full member</div>
+        <p class="tier-desc">The Enspiral standard. Enough to fund meaningful collective work. Access to stability stipends during slow income months. The level at which income sharing changes the texture of work.</p>
+        <ul class="tier-features">
+          <li>All Fellow Traveler features</li>
+          <li>Stability stipend access (slow months)</li>
+          <li>Propose funding buckets</li>
+          <li>Full governance rights in income circle</li>
+          <li>Annual member surplus distribution</li>
+        </ul>
+      </div>
+      <div class="tier-card reveal reveal-delay-3">
+        <div class="tier-pct"><em>20</em>%</div>
+        <div class="tier-name">Deep commons</div>
+        <p class="tier-desc">The level at which collective work becomes possible — members can take on mission-aligned projects, sabbaticals, or parental leave that the pool partially funds. Requires deepest trust layer.</p>
+        <ul class="tier-features">
+          <li>All Full Member features</li>
+          <li>Sabbatical / leave stipend eligibility</li>
+          <li>Mission-aligned project funding</li>
+          <li>First access to collective venture investments</li>
+          <li>Mentorship and livelihood pod support</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COBUDGET DEMO -->
+<section class="cobudget-section">
+  <div class="cobudget-inner">
+    <div class="reveal">
+      <div class="section-label">What it looks like in practice</div>
+      <div class="section-title">A Cobudget round,<br>inside Steward.</div>
+      <p class="body-text" style="max-width:560px;margin-top:12px;">Each month, the discretionary pool opens for proposals. Members propose, discuss via Sociocracy, and allocate funds. The platform tracks execution.</p>
+    </div>
+    <div class="cb-demo reveal reveal-delay-2">
+      <div class="cb-header">
+        <div>
+          <div class="cb-h-title">October funding round</div>
+          <div style="font-size:11px;color:rgba(245,240,232,0.35);margin-top:2px;">Limicelia collective · 5 members · Closes Oct 28</div>
+        </div>
+        <div class="cb-h-meta">Discretionary pool: $1,420</div>
+      </div>
+      <div class="cb-body">
+        <div class="cb-pool-row">
+          <div class="cb-pool-stat"><div class="cb-pool-num">$4,280</div><div class="cb-pool-label">Total contributed</div></div>
+          <div class="cb-pool-stat"><div class="cb-pool-num">$2,860</div><div class="cb-pool-label">Core costs + reserve</div></div>
+          <div class="cb-pool-stat"><div class="cb-pool-num">$1,420</div><div class="cb-pool-label">Available to allocate</div></div>
+          <div class="cb-pool-stat"><div class="cb-pool-num">5</div><div class="cb-pool-label">Active members</div></div>
+        </div>
+        <div class="cb-buckets-title">Funding buckets this round</div>
+        <div class="cb-bucket-row">
+          <div><div class="cb-b-name">Emergency reserve top-up</div><div class="cb-b-sub">Proposed by BK · Ensure 3-month runway</div></div>
+          <div class="cb-b-progress"><div class="cb-b-bar-track"><div class="cb-b-bar-fill funded" style="width:100%;"></div></div><div class="cb-b-pct">Fully funded</div></div>
+          <div class="cb-b-amt">$500</div>
+          <div class="cb-b-status"><span class="cb-status-tag funded">Funded</span></div>
+        </div>
+        <div class="cb-bucket-row">
+          <div><div class="cb-b-name">Facilitation training stipend</div><div class="cb-b-sub">Proposed by Carol · Circling Institute course</div></div>
+          <div class="cb-b-progress"><div class="cb-b-bar-track"><div class="cb-b-bar-fill" style="width:62%;"></div></div><div class="cb-b-pct">62% · Consent round open</div></div>
+          <div class="cb-b-amt">$620</div>
+          <div class="cb-b-status"><span class="cb-status-tag active">Active</span></div>
+        </div>
+        <div class="cb-bucket-row">
+          <div><div class="cb-b-name">Slow month stability — Albert</div><div class="cb-b-sub">Proposed by Albert · Low billing month</div></div>
+          <div class="cb-b-progress"><div class="cb-b-bar-track"><div class="cb-b-bar-fill" style="width:30%;"></div></div><div class="cb-b-pct">30% · 3 days remaining</div></div>
+          <div class="cb-b-amt">$300</div>
+          <div class="cb-b-status"><span class="cb-status-tag active">Active</span></div>
+        </div>
+        <div class="cb-bucket-row">
+          <div><div class="cb-b-name">First Sunday dinner materials</div><div class="cb-b-sub">Proposed by Priya · Community gathering</div></div>
+          <div class="cb-b-progress"><div class="cb-b-bar-track"><div class="cb-b-bar-fill proposed" style="width:0%;background:var(--warm-gray-light);"></div></div><div class="cb-b-pct">Just proposed</div></div>
+          <div class="cb-b-amt">$120</div>
+          <div class="cb-b-status"><span class="cb-status-tag proposed">New</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S DIFFERENT -->
+<section class="diff-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Why not just use Cobudget or Open Collective?</div>
+      <div class="section-title">The relational layer is the product.</div>
+    </div>
+    <table class="diff-table reveal reveal-delay-1">
+      <thead>
+        <tr>
+          <th>Dimension</th>
+          <th>Cobudget / Open Collective</th>
+          <th>Enspiral (full model)</th>
+          <th>Steward income sharing</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Entry requirement</td>
+          <td>Anyone with an email</td>
+          <td>Application + member vote</td>
+          <td class="col-steward">Must have active co-ownership pool — trust is proven, not assumed</td>
+        </tr>
+        <tr>
+          <td>Reporting accountability</td>
+          <td>None — funding often disappears</td>
+          <td>Social pressure, inconsistent</td>
+          <td class="col-steward">30-day note required; platform holds funds pending; built into the flow</td>
+        </tr>
+        <tr>
+          <td>Tax compliance</td>
+          <td>Not handled</td>
+          <td>Handled awkwardly, caused issues</td>
+          <td class="col-steward">Platform classifies contributions, generates member statements by jurisdiction</td>
+        </tr>
+        <tr>
+          <td>Governance load</td>
+          <td>Every decision requires participation</td>
+          <td>High — cited as failure mode</td>
+          <td class="col-steward">Tiered by amount: small expenses auto-approve, large ones run consent round</td>
+        </tr>
+        <tr>
+          <td>Mobile experience</td>
+          <td>Web-first, mobile awkward</td>
+          <td>Web-only</td>
+          <td class="col-steward">Mobile-first, same app as asset co-ownership</td>
+        </tr>
+        <tr>
+          <td>Relational infrastructure</td>
+          <td>None — assumes trust exists</td>
+          <td>Partially — culture-dependent</td>
+          <td class="col-steward">Built on Steward's relational gym — practices, history, and practices are the prerequisite</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CAVEATS -->
+<section class="caveats-section">
+  <div class="caveats-inner">
+    <div class="reveal">
+      <div class="caveats-title">What we don't know yet.</div>
+      <p class="caveats-sub">This is beta. We're building it with real communities, not in a lab. Here are the open questions we're actively working through.</p>
+    </div>
+    <div class="caveats-grid">
+      <div class="caveat-card reveal reveal-delay-1">
+        <div class="caveat-num">Open question 01</div>
+        <div class="caveat-title">Tax classification at scale</div>
+        <p class="caveat-desc">Enspiral ran into real tax problems at ~100 members. Money sitting in collective accounts can be classified as company profit. Inter-entity contributions may be restricted. <strong>This varies significantly by jurisdiction.</strong></p>
+        <div class="caveat-response">Our approach: Build with a cooperative tax attorney from day one. Design for the most restrictive jurisdiction first. Be explicit about what's a contribution vs. a gift vs. a mutual insurance payment.</div>
+      </div>
+      <div class="caveat-card reveal reveal-delay-2">
+        <div class="caveat-num">Open question 02</div>
+        <div class="caveat-title">Income inequality transparency</div>
+        <p class="caveat-desc">Enspiral found that transparency didn't solve inequality — it just made it visible. A group where one person earns $200K and another earns $30K will have real tensions that no governance design fully resolves. <strong>This is a relational problem, not a software problem.</strong></p>
+        <div class="caveat-response">Our approach: The relational gym prerequisite means groups have practiced NVC, Council, and conflict before they get here. Transparency is still required. The practices help groups actually use it.</div>
+      </div>
+      <div class="caveat-card reveal reveal-delay-3">
+        <div class="caveat-num">Open question 03</div>
+        <div class="caveat-title">Governance at 20+ members</div>
+        <p class="caveat-desc">Consensus-style governance works well at 5–12 people. Enspiral found it breaking at 100+. <strong>We don't know yet where the inflection point is for income sharing specifically.</strong></p>
+        <div class="caveat-response">Our approach: Income sharing circles are capped at 20 members for the beta. Larger organizations federate through nested circles (Sociocracy model) rather than scaling a single pool. We'll test the limits intentionally.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section class="waitlist-section" id="waitlist">
+  <div class="wl-inner">
+    <div class="wl-eyebrow reveal">Beta access</div>
+    <div class="wl-title reveal">Shape what<br>this <em>becomes.</em></div>
+    <p class="wl-sub reveal reveal-delay-1">We're building income sharing with communities who already use Steward for asset co-ownership. Early beta members help design the contribution tiers, governance model, and reporting flow. This is not a feature request — it's a co-design invitation.</p>
+    <div class="wl-interest-grid reveal reveal-delay-2">
+      <button class="wl-interest-btn" onclick="toggleInterest(this)">
+        <div class="wi-title">Freelancer / consultant</div>
+        <div class="wi-desc">Self-employed with variable monthly income</div>
+      </button>
+      <button class="wl-interest-btn" onclick="toggleInterest(this)">
+        <div class="wi-title">Small cooperative</div>
+        <div class="wi-desc">Existing co-op or worker-owned org</div>
+      </button>
+      <button class="wl-interest-btn" onclick="toggleInterest(this)">
+        <div class="wi-title">Intentional community</div>
+        <div class="wi-desc">Already sharing physical resources</div>
+      </button>
+      <button class="wl-interest-btn" onclick="toggleInterest(this)">
+        <div class="wi-title">Organizational consultant</div>
+        <div class="wi-desc">Facilitation or transformation work</div>
+      </button>
+      <button class="wl-interest-btn" onclick="toggleInterest(this)">
+        <div class="wi-title">Distributed team</div>
+        <div class="wi-desc">Remote-first, already working collectively</div>
+      </button>
+      <button class="wl-interest-btn" onclick="toggleInterest(this)">
+        <div class="wi-title">Just curious</div>
+        <div class="wi-desc">Want to follow the experiment</div>
+      </button>
+    </div>
+    <div class="wl-form reveal reveal-delay-3">
+      <input class="wl-input" type="email" placeholder="your@email.com" id="wl-email">
+      <button class="wl-btn" onclick="handleWLJoin()">Join the co-design →</button>
+    </div>
+    <p class="wl-note" id="wl-note">No launch date. No sales emails. Just an honest conversation about what's being built.</p>
+  </div>
+</section>
+
+<!-- CITATIONS -->
+<section class="citations-section">
+  <div class="cite-inner">
+    <div class="cite-h">Sources & further reading</div>
+    <div class="cite-grid">
+      <div class="cite-item">Enspiral Handbook. <a href="https://handbook.enspiral.com" target="_blank" rel="noopener">handbook.enspiral.com</a></div>
+      <div class="cite-item">Beecroft, Kate. "Introducing the Golden Pandas." <em>Enspiral Tales,</em> 2016. <a href="https://medium.com/enspiral-tales/introducing-the-golden-pandas-90780baac482" target="_blank" rel="noopener">medium.com</a></div>
+      <div class="cite-item">Basterfield, Susan. "P's in a Pod." <em>Enspiral Tales,</em> 2017. <a href="https://medium.com/enspiral-tales/ps-in-a-pod-purpose-proximity-product-the-journey-of-the-golden-pandas-ab3c77e29abf" target="_blank" rel="noopener">medium.com</a></div>
+      <div class="cite-item">Pick, Francesca. "Sharing Power by Sharing Money." <em>Enspiral Tales.</em> <a href="https://medium.com/enspiral-tales/sharing-power-by-sharing-money" target="_blank" rel="noopener">medium.com</a></div>
+      <div class="cite-item">Cobudget. Collaborative budgeting tool by Greaterthan. <a href="https://cobudget.com" target="_blank" rel="noopener">cobudget.com</a></div>
+      <div class="cite-item">Greaterthan. "Sharing Power by Sharing Money." <a href="https://greaterthan.works/resources/sharing-power-by-sharing-money" target="_blank" rel="noopener">greaterthan.works</a></div>
+      <div class="cite-item">Loomio Cooperative. Decision-making platform. <a href="https://loomio.com" target="_blank" rel="noopener">loomio.com</a></div>
+      <div class="cite-item">Open Collective. Transparent financial infrastructure. <a href="https://opencollective.com" target="_blank" rel="noopener">opencollective.com</a></div>
+      <div class="cite-item">P2P Foundation. Livelihood Pods. <a href="https://wiki.p2pfoundation.net/Livelihood_Pods" target="_blank" rel="noopener">wiki.p2pfoundation.net</a></div>
+      <div class="cite-item">Platform Cooperatives Consortium. <a href="https://platform.coop" target="_blank" rel="noopener">platform.coop</a> — 643+ initiatives in 53 countries</div>
+      <div class="cite-item">Ostrom, Elinor. <em>Governing the Commons.</em> Cambridge University Press, 1990.</div>
+      <div class="cite-item">Endenburg, Gerard. <em>Sociocracy.</em> Eburon, 1998. <a href="https://sociocracyforall.org" target="_blank" rel="noopener">sociocracyforall.org</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="index.html" class="footer-logo">steward<em>.</em></a>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="practices.html">Practices</a></li>
+    <li><a href="start.html">Start</a></li>
+    <li><a href="safety.html">Safety</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="savings.html">Savings</a></li>
+    <li><a href="commons-os.html">Commons OS</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Steward · A platform cooperative</div>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); });
+function toggleMenu() {
+  const ham = document.getElementById('hamburger');
+  const menu = document.getElementById('mobile-menu');
+  ham.classList.toggle('open');
+  menu.classList.toggle('open');
+  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+}
+function toggleInterest(btn) { btn.classList.toggle('selected'); }
+function handleHeroJoin() {
+  const input = document.getElementById('hero-email');
+  const note = document.getElementById('hero-note');
+  if (!input.value.includes('@')) { input.style.borderColor = 'rgba(196,98,45,0.6)'; return; }
+  input.style.display = 'none';
+  document.querySelector('.hero-btn').style.display = 'none';
+  note.textContent = "You're in. We'll reach out as the beta shapes up.";
+  note.style.color = 'rgba(245,240,232,0.6)';
+}
+function handleWLJoin() {
+  const input = document.getElementById('wl-email');
+  const note = document.getElementById('wl-note');
+  if (!input.value.includes('@')) { input.style.borderColor = 'rgba(196,98,45,0.6)'; return; }
+  input.style.display = 'none';
+  document.querySelector('.wl-btn').style.display = 'none';
+  note.textContent = "You're in the co-design cohort. Expect a genuine conversation, not a newsletter.";
+  note.style.color = 'var(--sage)';
+  note.style.fontSize = '14px';
+}
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.06 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

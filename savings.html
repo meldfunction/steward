@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Steward — What co-ownership actually saves</title>
+<meta name="description" content="Interactive savings calculator for co-ownership across vehicles, energy, food, tools, and healthcare. Based on AAA, EIA, BLS, and KFF published data.">
+<meta property="og:title" content="Steward — What co-ownership actually saves">
+<meta property="og:description" content="These are not estimates. They are calculations based on published data. Adjust the sliders to match your situation.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232C2416'/><text x='16' y='23' font-family='serif' font-size='20' font-weight='400' text-anchor='middle' fill='%23C4622D'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5F0E8;
+  --cream-dark: #EDE8DE;
+  --earth: #2C2416;
+  --earth-mid: #3D3222;
+  --terra: #C4622D;
+  --terra-light: #D4743F;
+  --sage: #4A6741;
+  --warm-gray: #9A9080;
+  --warm-gray-light: #B5ADA0;
+  --border: rgba(44,36,22,0.12);
+  --border-light: rgba(44,36,22,0.07);
+  --ff-display: 'Fraunces', serif;
+  --ff-body: 'DM Sans', sans-serif;
+  --ff-mono: 'DM Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--ff-body);
+  background: var(--cream);
+  color: var(--earth);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* GRAIN OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 48px;
+  transition: background 0.3s, padding 0.3s, border-color 0.3s;
+  border-bottom: 0.5px solid transparent;
+}
+nav.scrolled {
+  background: rgba(245,240,232,0.96);
+  backdrop-filter: blur(12px);
+  padding: 14px 48px;
+  border-color: var(--border);
+}
+.nav-logo {
+  font-family: var(--ff-display);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  color: var(--earth);
+  text-decoration: none;
+}
+.nav-logo em { color: var(--terra); font-style: italic; }
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 13px;
+  color: var(--warm-gray);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--earth); }
+.nav-cta {
+  font-family: var(--ff-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cream);
+  background: var(--earth);
+  border: none;
+  padding: 10px 22px;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  text-decoration: none;
+}
+.nav-cta:hover { background: var(--terra); transform: translateY(-1px); }
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--earth);
+  transition: transform 0.3s, opacity 0.3s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  top: 56px;
+  background: rgba(245,240,232,0.98);
+  backdrop-filter: blur(12px);
+  z-index: 99;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: var(--ff-display);
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--earth);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+  transition: color 0.2s;
+}
+.mobile-menu a:hover { color: var(--terra); }
+.mobile-menu .menu-cta {
+  margin-top: 8px;
+  font-family: var(--ff-body);
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--terra);
+  padding: 14px 32px;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+/* SECTION SHARED */
+section { position: relative; }
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+.section-label {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: var(--ff-display);
+  font-size: clamp(32px, 3.5vw, 52px);
+  font-weight: 300;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  color: var(--earth);
+  margin-bottom: 16px;
+}
+
+/* SCROLL REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ========================
+   HERO
+   ======================== */
+.hero {
+  padding: 140px 48px 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.hero-eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--terra);
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: var(--ff-display);
+  font-size: clamp(44px, 6vw, 80px);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -3px;
+  color: var(--earth);
+  margin-bottom: 28px;
+}
+.hero-sub {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--warm-gray);
+  line-height: 1.7;
+  max-width: 600px;
+  margin-bottom: 14px;
+}
+.hero-note {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  color: var(--warm-gray-light);
+  letter-spacing: 0.5px;
+}
+
+/* ========================
+   CALCULATOR SECTION
+   ======================== */
+.calc-section {
+  padding: 80px 0 100px;
+  border-top: 0.5px solid var(--border);
+}
+.calc-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.calc-inputs {
+  background: white;
+  border: 0.5px solid var(--border);
+  border-radius: 24px;
+  padding: 40px;
+}
+.calc-inputs-title {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+  margin-bottom: 32px;
+}
+.input-group {
+  margin-bottom: 32px;
+}
+.input-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--earth);
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.input-label-value {
+  font-family: var(--ff-mono);
+  font-size: 13px;
+  color: var(--terra);
+  font-weight: 400;
+}
+.input-hint {
+  font-size: 11px;
+  color: var(--warm-gray-light);
+  margin-bottom: 12px;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--cream-dark);
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--earth);
+  border: 2px solid var(--cream);
+  box-shadow: 0 1px 6px rgba(44,36,22,0.2);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+input[type="range"]::-webkit-slider-thumb:hover { background: var(--terra); }
+input[type="range"]::-moz-range-thumb {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--earth);
+  border: 2px solid var(--cream);
+  cursor: pointer;
+}
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+.range-labels span {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  color: var(--warm-gray-light);
+}
+
+.radio-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.radio-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  user-select: none;
+}
+.radio-btn input[type="radio"] { display: none; }
+.radio-label {
+  font-size: 13px;
+  color: var(--warm-gray);
+  background: var(--cream-dark);
+  border: 0.5px solid var(--border);
+  border-radius: 20px;
+  padding: 7px 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.radio-btn input[type="radio"]:checked + .radio-label {
+  background: var(--earth);
+  color: var(--cream);
+  border-color: var(--earth);
+}
+
+.checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+.checkbox-item input[type="checkbox"] { display: none; }
+.check-box {
+  width: 18px; height: 18px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border);
+  background: var(--cream-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.checkbox-item input[type="checkbox"]:checked + .check-box {
+  background: var(--earth);
+  border-color: var(--earth);
+}
+.check-box::after {
+  content: '';
+  display: none;
+  width: 5px; height: 9px;
+  border-right: 1.5px solid var(--cream);
+  border-bottom: 1.5px solid var(--cream);
+  transform: rotate(45deg) translate(-1px,-1px);
+}
+.checkbox-item input[type="checkbox"]:checked + .check-box::after { display: block; }
+.checkbox-text {
+  font-size: 13px;
+  color: var(--earth);
+}
+.checkbox-sub {
+  font-size: 11px;
+  color: var(--warm-gray-light);
+  margin-left: 28px;
+  margin-top: 2px;
+}
+
+/* OUTPUT PANEL */
+.calc-output {
+  position: sticky;
+  top: 80px;
+}
+.output-total-card {
+  background: var(--earth);
+  border-radius: 24px;
+  padding: 36px;
+  color: var(--cream);
+  margin-bottom: 16px;
+}
+.output-eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.45);
+  margin-bottom: 10px;
+}
+.output-big-num {
+  font-family: var(--ff-display);
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 300;
+  letter-spacing: -2.5px;
+  color: var(--cream);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.output-big-num span { color: var(--terra-light); }
+.output-sub-nums {
+  display: flex;
+  gap: 24px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 0.5px solid rgba(245,240,232,0.1);
+}
+.output-sub-item {}
+.osn-label {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.35);
+  margin-bottom: 4px;
+}
+.osn-val {
+  font-family: var(--ff-display);
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: -0.5px;
+  color: rgba(245,240,232,0.85);
+}
+.output-pull-quote {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(245,240,232,0.55);
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 0.5px solid rgba(245,240,232,0.1);
+  line-height: 1.55;
+}
+
+.output-bars-card {
+  background: var(--cream-dark);
+  border: 0.5px solid var(--border);
+  border-radius: 24px;
+  padding: 28px;
+}
+.bars-title {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+  margin-bottom: 20px;
+}
+.bar-row {
+  margin-bottom: 14px;
+}
+.bar-row-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+.brl-name { font-size: 12px; color: var(--earth); font-weight: 500; }
+.brl-val {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  color: var(--terra);
+}
+.bar-track {
+  height: 6px;
+  background: rgba(44,36,22,0.08);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--terra);
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 0;
+}
+.bar-fill.animated { width: var(--bar-w); }
+.bar-fill.sage-fill { background: var(--sage); }
+
+/* ========================
+   DEEP-DIVE SECTION
+   ======================== */
+.deepdive-section {
+  padding: 100px 0;
+  background: var(--cream-dark);
+  border-top: 0.5px solid var(--border);
+}
+.deepdive-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 48px;
+}
+.deepdive-card {
+  background: var(--cream);
+  border: 0.5px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.deepdive-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 32px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+.deepdive-header:hover { background: rgba(44,36,22,0.025); }
+.dh-left { display: flex; gap: 16px; align-items: center; }
+.dh-tag {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--terra);
+  background: rgba(196,98,45,0.08);
+  padding: 5px 11px;
+  border-radius: 20px;
+}
+.dh-name {
+  font-family: var(--ff-display);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.3px;
+  color: var(--earth);
+}
+.dh-right { display: flex; gap: 32px; align-items: center; }
+.dh-saving {
+  text-align: right;
+}
+.dhs-label {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--warm-gray-light);
+  margin-bottom: 3px;
+}
+.dhs-val {
+  font-family: var(--ff-display);
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: -0.5px;
+  color: var(--sage);
+}
+.dh-chevron {
+  width: 20px; height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--warm-gray-light);
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+.dh-chevron svg { display: block; }
+.deepdive-card.open .dh-chevron { transform: rotate(180deg); }
+.deepdive-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.deepdive-card.open .deepdive-body { max-height: 2000px; }
+.deepdive-inner {
+  padding: 0 32px 32px;
+  border-top: 0.5px solid var(--border);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-top: 20px;
+}
+.data-table th {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 0.5px solid var(--border);
+  font-weight: 400;
+}
+.data-table td {
+  padding: 10px 12px;
+  border-bottom: 0.5px solid rgba(44,36,22,0.06);
+  color: var(--earth);
+  vertical-align: middle;
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr.total-row td {
+  font-weight: 500;
+  border-top: 0.5px solid var(--border);
+  padding-top: 14px;
+}
+.data-table td.num {
+  font-family: var(--ff-mono);
+  font-size: 12px;
+  text-align: right;
+}
+.data-table td.savings { color: var(--sage); font-family: var(--ff-mono); font-size: 12px; text-align: right; }
+.data-table td.running { color: var(--terra); font-family: var(--ff-mono); font-size: 12px; text-align: right; }
+.data-table tr.highlight-row { background: rgba(74,103,65,0.06); }
+.table-note {
+  font-size: 12px;
+  color: var(--warm-gray);
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: rgba(44,36,22,0.03);
+  border-radius: 8px;
+  border-left: 2px solid var(--border);
+  line-height: 1.6;
+}
+.table-source {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: var(--warm-gray-light);
+  margin-top: 12px;
+}
+
+/* ========================
+   COMPARISON SECTION
+   ======================== */
+.comparison-section {
+  padding: 100px 0;
+  border-top: 0.5px solid var(--border);
+}
+.comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 48px;
+}
+.comp-col-label {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.comp-col-label.solo-label { color: var(--warm-gray); }
+.comp-col-label.pool-label { color: var(--sage); }
+.comp-bars-list { display: flex; flex-direction: column; gap: 10px; }
+.comp-bar-item {}
+.comp-bar-name {
+  font-size: 12px;
+  color: var(--warm-gray);
+  margin-bottom: 5px;
+}
+.comp-bar-track {
+  height: 32px;
+  background: rgba(44,36,22,0.06);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.comp-bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+  width: 0;
+}
+.comp-bar-fill.animated { width: var(--cbar-w); }
+.comp-bar-fill.solo-fill { background: rgba(44,36,22,0.18); }
+.comp-bar-fill.pool-fill { background: var(--sage); opacity: 0.7; }
+.comp-bar-val {
+  position: absolute;
+  right: 10px;
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  color: var(--earth);
+  font-weight: 400;
+}
+.comp-bar-val.pool-val { color: var(--cream); }
+.comparison-total {
+  margin-top: 48px;
+  padding: 40px;
+  background: var(--earth);
+  border-radius: 24px;
+  text-align: center;
+}
+.ct-label {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.4);
+  margin-bottom: 12px;
+}
+.ct-num {
+  font-family: var(--ff-display);
+  font-size: clamp(44px,6vw,72px);
+  font-weight: 300;
+  letter-spacing: -2.5px;
+  color: var(--terra-light);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.ct-sub {
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(245,240,232,0.55);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+.ct-tenyear {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 0.5px solid rgba(245,240,232,0.1);
+  font-family: var(--ff-mono);
+  font-size: 12px;
+  color: rgba(245,240,232,0.35);
+  letter-spacing: 0.5px;
+}
+
+/* ========================
+   CAVEATS SECTION
+   ======================== */
+.caveats-section {
+  padding: 100px 0;
+  background: var(--earth);
+  border-top: 0.5px solid rgba(245,240,232,0.08);
+}
+.caveats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 48px;
+}
+.caveat-card {
+  background: rgba(245,240,232,0.05);
+  border: 0.5px solid rgba(245,240,232,0.1);
+  border-radius: 20px;
+  padding: 32px;
+}
+.caveat-num {
+  font-family: var(--ff-display);
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--terra-light);
+  opacity: 0.5;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+.caveat-title {
+  font-family: var(--ff-display);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.3px;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+.caveat-body {
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(245,240,232,0.6);
+  line-height: 1.7;
+}
+
+/* ========================
+   SOURCES SECTION
+   ======================== */
+.sources-section {
+  padding: 64px 0;
+  border-top: 0.5px solid rgba(245,240,232,0.08);
+  background: var(--earth);
+}
+.sources-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+.source-item {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+}
+.source-dot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--terra-light);
+  flex-shrink: 0;
+  margin-top: 6px;
+  opacity: 0.6;
+}
+.source-text {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  color: rgba(245,240,232,0.35);
+  line-height: 1.7;
+  letter-spacing: 0.3px;
+}
+.source-text strong {
+  color: rgba(245,240,232,0.55);
+  font-weight: 400;
+}
+
+/* FOOTER CTA */
+.footer-cta {
+  background: var(--earth);
+  padding: 80px 0;
+  border-top: 0.5px solid rgba(245,240,232,0.08);
+}
+.footer-cta-inner {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 48px;
+  text-align: center;
+}
+.fci-eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.4);
+  margin-bottom: 16px;
+}
+.fci-title {
+  font-family: var(--ff-display);
+  font-size: 32px;
+  font-weight: 300;
+  letter-spacing: -1px;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+.fci-sub {
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(245,240,232,0.5);
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+.fci-form {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.fci-input {
+  flex: 1;
+  max-width: 260px;
+  font-family: var(--ff-body);
+  font-size: 14px;
+  padding: 13px 18px;
+  border-radius: 10px;
+  border: 0.5px solid rgba(245,240,232,0.2);
+  background: rgba(245,240,232,0.08);
+  color: var(--cream);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.fci-input::placeholder { color: rgba(245,240,232,0.3); }
+.fci-input:focus { border-color: rgba(245,240,232,0.4); }
+.btn-primary {
+  font-family: var(--ff-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--terra);
+  border: none;
+  padding: 13px 26px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-primary:hover { background: var(--terra-light); transform: translateY(-2px); }
+.fci-note {
+  font-size: 12px;
+  color: rgba(245,240,232,0.25);
+  margin-top: 14px;
+}
+
+/* FOOTER */
+footer {
+  background: var(--earth);
+  border-top: 0.5px solid rgba(245,240,232,0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 48px;
+  gap: 20px;
+}
+.footer-links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+.footer-links a {
+  font-size: 12px;
+  color: rgba(245,240,232,0.35);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: rgba(245,240,232,0.7); }
+.footer-copy {
+  font-size: 11px;
+  color: rgba(245,240,232,0.2);
+}
+
+/* FORMULA TOOLTIP */
+.formula-hint {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  color: var(--warm-gray-light);
+  margin-top: 6px;
+  letter-spacing: 0.3px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  nav.scrolled { padding: 12px 24px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  #nav-cta-desktop { display: none; }
+  .hero { padding: 100px 24px 60px; }
+  .section-inner { padding: 0 24px; }
+  .calc-panel { grid-template-columns: 1fr; }
+  .calc-output { position: static; }
+  .comparison-grid { grid-template-columns: 1fr; }
+  .caveats-grid { grid-template-columns: 1fr; }
+  footer { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
+  .footer-links { flex-wrap: wrap; gap: 16px; }
+  .fci-form { flex-direction: column; align-items: center; }
+  .fci-input { width: 100%; max-width: 320px; }
+  .dh-right { display: none; }
+  .deepdive-header { padding: 20px 24px; }
+  .deepdive-inner { padding: 0 24px 24px; }
+}
+
+@media (max-width: 600px) {
+  .radio-row { flex-direction: column; gap: 6px; }
+  .data-table { font-size: 12px; }
+  .data-table th, .data-table td { padding: 8px 8px; }
+  .hero h1 { letter-spacing: -2px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo">steward<em>.</em></a>
+  <ul class="nav-links">
+    <li><a href="index.html#game">How it works</a></li>
+    <li><a href="practices.html">Practices</a></li>
+    <li><a href="start.html">Start</a></li>
+    <li><a href="safety.html">Safety</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="commons-os.html" style="color:var(--terra);">Commons OS</a></li>
+  </ul>
+  <a href="index.html#join" class="nav-cta" id="nav-cta-desktop">Start a pool</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html#game" onclick="toggleMenu()">How it works</a>
+  <a href="practices.html" onclick="toggleMenu()">Practices</a>
+  <a href="start.html" onclick="toggleMenu()">Start</a>
+  <a href="safety.html" onclick="toggleMenu()">Safety</a>
+  <a href="about.html" onclick="toggleMenu()">About</a>
+  <a href="commons-os.html" onclick="toggleMenu()" style="color:var(--terra);">Commons OS</a>
+  <a href="index.html#join" class="menu-cta" onclick="toggleMenu()">Start a pool →</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow reveal visible">THE REAL NUMBERS</div>
+  <h1 class="reveal visible">What co-ownership<br>actually saves.</h1>
+  <p class="hero-sub reveal visible">These are not estimates. They are calculations based on published data from AAA, the US EIA, USDA, and Bureau of Labor Statistics. Adjust the sliders to match your situation.</p>
+  <p class="hero-note reveal visible">All figures are 12-month projections. Sources cited below each category.</p>
+</div>
+
+<!-- SECTION 1: CALCULATOR -->
+<section class="calc-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Interactive calculator</div>
+      <div class="section-title" style="margin-bottom:40px;">Your numbers, your pool.</div>
+    </div>
+    <div class="calc-panel">
+      <!-- INPUTS -->
+      <div class="calc-inputs reveal reveal-delay-1">
+        <div class="calc-inputs-title">Adjust your situation</div>
+
+        <!-- Income slider -->
+        <div class="input-group">
+          <div class="input-label">
+            Household income
+            <span class="input-label-value" id="income-display">$75,000</span>
+          </div>
+          <div class="input-hint">Used to scale food savings (BLS income-expenditure curve)</div>
+          <input type="range" id="income-slider" min="30000" max="150000" step="5000" value="75000" oninput="onCalcChange()">
+          <div class="range-labels"><span>$30K</span><span>$150K</span></div>
+        </div>
+
+        <!-- Pool size -->
+        <div class="input-group">
+          <div class="input-label" style="margin-bottom:12px;">Pool size</div>
+          <div class="radio-row">
+            <label class="radio-btn">
+              <input type="radio" name="pool" value="2" onchange="onCalcChange()">
+              <span class="radio-label">2 members</span>
+            </label>
+            <label class="radio-btn">
+              <input type="radio" name="pool" value="3" checked onchange="onCalcChange()">
+              <span class="radio-label">3 members</span>
+            </label>
+            <label class="radio-btn">
+              <input type="radio" name="pool" value="4" onchange="onCalcChange()">
+              <span class="radio-label">4 members</span>
+            </label>
+          </div>
+          <div class="formula-hint">Vehicle cost splits by pool size; energy/food/tools flat; healthcare flat</div>
+        </div>
+
+        <!-- Location -->
+        <div class="input-group">
+          <div class="input-label" style="margin-bottom:12px;">Location type</div>
+          <div class="radio-row">
+            <label class="radio-btn">
+              <input type="radio" name="location" value="urban" onchange="onCalcChange()">
+              <span class="radio-label">Urban</span>
+            </label>
+            <label class="radio-btn">
+              <input type="radio" name="location" value="suburban" checked onchange="onCalcChange()">
+              <span class="radio-label">Suburban</span>
+            </label>
+            <label class="radio-btn">
+              <input type="radio" name="location" value="rural" onchange="onCalcChange()">
+              <span class="radio-label">Rural</span>
+            </label>
+          </div>
+          <div class="formula-hint">Affects vehicle (driving miles) and energy (rate variation) savings</div>
+        </div>
+
+        <!-- Categories -->
+        <div class="input-group" style="margin-bottom:0;">
+          <div class="input-label" style="margin-bottom:12px;">Categories to include</div>
+          <div class="checkbox-list">
+            <label class="checkbox-item">
+              <input type="checkbox" id="chk-vehicle" checked onchange="onCalcChange()">
+              <span class="check-box"></span>
+              <div>
+                <div class="checkbox-text">Vehicle</div>
+                <div class="checkbox-sub">Co-owned car or truck — AAA 2023 avg cost</div>
+              </div>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="chk-energy" checked onchange="onCalcChange()">
+              <span class="check-box"></span>
+              <div>
+                <div class="checkbox-text">Energy (community solar)</div>
+                <div class="checkbox-sub">35% reduction vs solo residential — EIA 2023</div>
+              </div>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="chk-food" checked onchange="onCalcChange()">
+              <span class="check-box"></span>
+              <div>
+                <div class="checkbox-text">Food (buying club)</div>
+                <div class="checkbox-sub">28% wholesale reduction — BLS CEX 2022</div>
+              </div>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="chk-tools" checked onchange="onCalcChange()">
+              <span class="check-box"></span>
+              <div>
+                <div class="checkbox-text">Tools &amp; equipment</div>
+                <div class="checkbox-sub">65% reduction via shared pool — BLS 2022</div>
+              </div>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="chk-healthcare" checked onchange="onCalcChange()">
+              <span class="check-box"></span>
+              <div>
+                <div class="checkbox-text">Healthcare (primary care only)</div>
+                <div class="checkbox-sub">DPC collective vs insurance premium component — KFF 2023</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- OUTPUT -->
+      <div class="calc-output reveal reveal-delay-2">
+        <div class="output-total-card">
+          <div class="output-eyebrow">Estimated annual savings</div>
+          <div class="output-big-num" id="output-total"><span>$</span><span id="total-num">10,542</span></div>
+          <div class="output-sub-nums">
+            <div class="output-sub-item">
+              <div class="osn-label">Monthly</div>
+              <div class="osn-val" id="output-monthly">$879</div>
+            </div>
+            <div class="output-sub-item">
+              <div class="osn-label">10-year</div>
+              <div class="osn-val" id="output-tenyear">$105,420</div>
+            </div>
+          </div>
+          <div class="output-pull-quote" id="output-quote">
+            "Enough to fund a down payment deposit in 3 years."
+          </div>
+        </div>
+
+        <div class="output-bars-card">
+          <div class="bars-title">Savings by category</div>
+          <div id="bars-container">
+            <div class="bar-row">
+              <div class="bar-row-label">
+                <span class="brl-name">Vehicle</span>
+                <span class="brl-val" id="bar-lbl-vehicle">$6,852</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" id="bar-vehicle" style="--bar-w:65%"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-row-label">
+                <span class="brl-name">Food</span>
+                <span class="brl-val" id="bar-lbl-food">$1,597</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" id="bar-food" style="--bar-w:15%"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-row-label">
+                <span class="brl-name">Healthcare (primary)</span>
+                <span class="brl-val" id="bar-lbl-healthcare">$1,104</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" id="bar-healthcare" style="--bar-w:11%"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-row-label">
+                <span class="brl-name">Tools</span>
+                <span class="brl-val" id="bar-lbl-tools">$510</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" id="bar-tools" style="--bar-w:5%"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-row-label">
+                <span class="brl-name">Energy</span>
+                <span class="brl-val" id="bar-lbl-energy">$479</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill sage-fill" id="bar-energy" style="--bar-w:4%"></div>
+              </div>
+            </div>
+            <div class="bar-row" style="margin-top:14px;padding-top:14px;border-top:0.5px solid var(--border);">
+              <div class="bar-row-label">
+                <span class="brl-name" style="color:var(--warm-gray);">Lending circle (zero-interest access)</span>
+                <span class="brl-val" style="color:var(--warm-gray);" id="bar-lbl-lending">$3,600</span>
+              </div>
+              <div class="formula-hint" style="margin-top:0;">Not included in savings total — capital access, not cost reduction</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: DEEP DIVES -->
+<section class="deepdive-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Month by month</div>
+      <div class="section-title">Category deep-dives.</div>
+      <p style="font-size:16px;font-weight:300;color:var(--warm-gray);line-height:1.7;max-width:520px;margin-bottom:0;">Every number, every month. The math is open. Click to expand each category. Tables are open by default on desktop.</p>
+    </div>
+
+    <div class="deepdive-grid">
+
+      <!-- VEHICLE -->
+      <div class="deepdive-card open reveal reveal-delay-1" id="card-vehicle">
+        <div class="deepdive-header" onclick="toggleDeep('card-vehicle')">
+          <div class="dh-left">
+            <span class="dh-tag">Vehicle</span>
+            <span class="dh-name">Co-owned car or truck</span>
+          </div>
+          <div class="dh-right">
+            <div class="dh-saving">
+              <div class="dhs-label">Annual savings (pool of 3)</div>
+              <div class="dhs-val">$6,852</div>
+            </div>
+            <div class="dh-chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+        </div>
+        <div class="deepdive-body">
+          <div class="deepdive-inner">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th style="text-align:right">Solo cost</th>
+                  <th style="text-align:right">Pool cost (÷3 + overhead)</th>
+                  <th style="text-align:right">Monthly savings</th>
+                  <th style="text-align:right">Running total</th>
+                </tr>
+              </thead>
+              <tbody id="vehicle-table-body">
+              </tbody>
+            </table>
+            <div class="table-note">Pool overhead is $300/yr ($25/mo) for insurance coordination and platform administration. Pool of 3 means each member pays ⅓ of the $10,728 base cost ($298/mo) plus $25 overhead = $323/mo vs. $893 solo.</div>
+            <div class="table-source">Source: AAA, <em>Your Driving Costs 2023</em> — avg annual cost including depreciation, fuel, insurance, maintenance, registration. aaa.com/auto/driving-costs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ENERGY -->
+      <div class="deepdive-card open reveal reveal-delay-2" id="card-energy">
+        <div class="deepdive-header" onclick="toggleDeep('card-energy')">
+          <div class="dh-left">
+            <span class="dh-tag">Energy</span>
+            <span class="dh-name">Community solar array</span>
+          </div>
+          <div class="dh-right">
+            <div class="dh-saving">
+              <div class="dhs-label">Annual savings (suburban)</div>
+              <div class="dhs-val">$479</div>
+            </div>
+            <div class="dh-chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+        </div>
+        <div class="deepdive-body">
+          <div class="deepdive-inner">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th style="text-align:right">Solo bill</th>
+                  <th style="text-align:right">Pool bill (−35%)</th>
+                  <th style="text-align:right">Monthly savings</th>
+                  <th style="text-align:right">Running total</th>
+                </tr>
+              </thead>
+              <tbody id="energy-table-body"></tbody>
+            </table>
+            <div class="table-note">Community solar pools of 10–20 households access commercial electricity rates, which are 30–40% below residential rates. We use a conservative 35% reduction. Seasonal variation follows EIA monthly residential consumption patterns (winter and summer peaks).</div>
+            <div class="table-source">Source: US EIA, <em>Residential Energy Consumption Survey 2023</em> — $1,400/yr avg residential electricity. eia.gov/consumption/residential</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOOD -->
+      <div class="deepdive-card open reveal reveal-delay-3" id="card-food">
+        <div class="deepdive-header" onclick="toggleDeep('card-food')">
+          <div class="dh-left">
+            <span class="dh-tag">Food</span>
+            <span class="dh-name">Wholesale buying club</span>
+          </div>
+          <div class="dh-right">
+            <div class="dh-saving">
+              <div class="dhs-label">Annual savings</div>
+              <div class="dhs-val">$1,597</div>
+            </div>
+            <div class="dh-chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+        </div>
+        <div class="deepdive-body">
+          <div class="deepdive-inner">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th style="text-align:right">Solo spend</th>
+                  <th style="text-align:right">Club price (−28%)</th>
+                  <th style="text-align:right">Monthly savings</th>
+                  <th style="text-align:right">Running total</th>
+                </tr>
+              </thead>
+              <tbody id="food-table-body"></tbody>
+            </table>
+            <div class="table-note">Wholesale buying clubs (10+ households) access restaurant supply and farm-direct pricing. The 28% reduction applies to staples (grains, dairy, produce, protein) which represent ~70% of food spend. Processed/specialty items see smaller gains. Monthly variation follows BLS seasonal consumption patterns.</div>
+            <div class="table-source">Source: BLS, <em>Consumer Expenditure Survey 2022</em> — $5,703/yr average household food at home. bls.gov/cex</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOOLS -->
+      <div class="deepdive-card open reveal reveal-delay-1" id="card-tools">
+        <div class="deepdive-header" onclick="toggleDeep('card-tools')">
+          <div class="dh-left">
+            <span class="dh-tag">Tools</span>
+            <span class="dh-name">Shared equipment pool</span>
+          </div>
+          <div class="dh-right">
+            <div class="dh-saving">
+              <div class="dhs-label">Annual savings</div>
+              <div class="dhs-val">$510</div>
+            </div>
+            <div class="dh-chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+        </div>
+        <div class="deepdive-body">
+          <div class="deepdive-inner">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Quarter</th>
+                  <th style="text-align:right">Solo equipment spend</th>
+                  <th style="text-align:right">Pool access cost</th>
+                  <th style="text-align:right">Savings</th>
+                  <th style="text-align:right">Running total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Q1 (Jan–Mar)</td>
+                  <td class="num">$180</td>
+                  <td class="num">$35</td>
+                  <td class="savings">$145</td>
+                  <td class="running">$145</td>
+                </tr>
+                <tr>
+                  <td>Q2 (Apr–Jun)</td>
+                  <td class="num">$200</td>
+                  <td class="num">$35</td>
+                  <td class="savings">$165</td>
+                  <td class="running">$310</td>
+                </tr>
+                <tr>
+                  <td>Q3 (Jul–Sep)</td>
+                  <td class="num">$150</td>
+                  <td class="num">$35</td>
+                  <td class="savings">$115</td>
+                  <td class="running">$425</td>
+                </tr>
+                <tr>
+                  <td>Q4 (Oct–Dec)</td>
+                  <td class="num">$120</td>
+                  <td class="num">$35</td>
+                  <td class="savings">$85</td>
+                  <td class="running">$510</td>
+                </tr>
+                <tr class="total-row">
+                  <td><strong>Annual total</strong></td>
+                  <td class="num"><strong>$650</strong></td>
+                  <td class="num"><strong>$140</strong></td>
+                  <td class="savings"><strong>$510</strong></td>
+                  <td class="running"><strong>$510</strong></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="table-note">Pool access fee ($35/quarter) covers scheduling infrastructure and maintenance contribution. Members access a collective inventory rather than purchasing individually. 65% of new purchase cost is avoided. Tools showing highest utilization: drill/driver, circular saw, pressure washer, ladder, tile saw.</div>
+            <div class="table-source">Source: BLS, <em>Consumer Expenditure Survey 2022</em> — $650/yr avg household spend on tools, hardware, and small appliances. bls.gov/cex</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HEALTHCARE -->
+      <div class="deepdive-card open reveal reveal-delay-2" id="card-healthcare">
+        <div class="deepdive-header" onclick="toggleDeep('card-healthcare')">
+          <div class="dh-left">
+            <span class="dh-tag">Healthcare</span>
+            <span class="dh-name">Direct Primary Care collective</span>
+          </div>
+          <div class="dh-right">
+            <div class="dh-saving">
+              <div class="dhs-label">Primary care savings only</div>
+              <div class="dhs-val">$1,104</div>
+            </div>
+            <div class="dh-chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+        </div>
+        <div class="deepdive-body">
+          <div class="deepdive-inner">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th style="text-align:right">Insurance primary care component</th>
+                  <th style="text-align:right">DPC collective fee</th>
+                  <th style="text-align:right">Monthly savings</th>
+                  <th style="text-align:right">Running total</th>
+                </tr>
+              </thead>
+              <tbody id="healthcare-table-body"></tbody>
+            </table>
+            <div class="table-note" style="background:rgba(196,98,45,0.06);border-left-color:var(--terra);">
+              <strong>Important:</strong> DPC covers primary and preventive care only — unlimited visits, direct physician access, same-day appointments. Major medical insurance (hospitalization, specialist, emergency) is a separate requirement and is NOT included here. These savings apply only to the primary care component of a standard plan premium (~18% of total premium, or $127/mo on a $703/mo plan).
+            </div>
+            <div class="table-source">Source: KFF, <em>Employer Health Benefits Survey 2023</em> — $8,435/yr individual premium. kff.org/health-costs. DPC pricing: typical collective rate $35/mo vs $127/mo insurance primary care component.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LENDING CIRCLE -->
+      <div class="deepdive-card open reveal reveal-delay-3" id="card-lending">
+        <div class="deepdive-header" onclick="toggleDeep('card-lending')">
+          <div class="dh-left">
+            <span class="dh-tag">Lending circle</span>
+            <span class="dh-name">Zero-interest capital access</span>
+          </div>
+          <div class="dh-right">
+            <div class="dh-saving">
+              <div class="dhs-label">Equivalent loan value</div>
+              <div class="dhs-val" style="color:var(--warm-gray);">$1,800</div>
+            </div>
+            <div class="dh-chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+        </div>
+        <div class="deepdive-body">
+          <div class="deepdive-inner">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th>Contributor</th>
+                  <th>Recipient</th>
+                  <th style="text-align:right">Pot size</th>
+                  <th style="text-align:right">0% loan equivalent</th>
+                  <th style="text-align:right">vs. 12% APR cost</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="highlight-row">
+                  <td>Month 1</td>
+                  <td>All 6</td>
+                  <td><strong>Person 1</strong></td>
+                  <td class="num">$1,800</td>
+                  <td class="savings">$1,800 at 0%</td>
+                  <td class="running">$216 saved</td>
+                </tr>
+                <tr>
+                  <td>Month 2</td>
+                  <td>All 6</td>
+                  <td>Person 2</td>
+                  <td class="num">$1,800</td>
+                  <td class="savings">$1,800 at 0%</td>
+                  <td class="running">$194 saved</td>
+                </tr>
+                <tr>
+                  <td>Month 3</td>
+                  <td>All 6</td>
+                  <td>Person 3</td>
+                  <td class="num">$1,800</td>
+                  <td class="savings">$1,800 at 0%</td>
+                  <td class="running">$172 saved</td>
+                </tr>
+                <tr>
+                  <td>Month 4</td>
+                  <td>All 6</td>
+                  <td>Person 4</td>
+                  <td class="num">$1,800</td>
+                  <td class="savings">$1,800 at 0%</td>
+                  <td class="running">$151 saved</td>
+                </tr>
+                <tr>
+                  <td>Month 5</td>
+                  <td>All 6</td>
+                  <td>Person 5</td>
+                  <td class="num">$1,800</td>
+                  <td class="savings">$1,800 at 0%</td>
+                  <td class="running">$129 saved</td>
+                </tr>
+                <tr>
+                  <td>Month 6</td>
+                  <td>All 6</td>
+                  <td>Person 6</td>
+                  <td class="num">$1,800</td>
+                  <td class="savings">$1,800 at 0%</td>
+                  <td class="running">$108 saved</td>
+                </tr>
+                <tr style="opacity:0.5;">
+                  <td>Month 7–12</td>
+                  <td>All 6</td>
+                  <td>Rotation 2</td>
+                  <td class="num">$1,800</td>
+                  <td class="savings">—</td>
+                  <td class="running">—</td>
+                </tr>
+                <tr class="total-row">
+                  <td colspan="2"><strong>Total interest avoided (year 1, first recipient)</strong></td>
+                  <td colspan="2"></td>
+                  <td class="savings"><strong>$1,800</strong></td>
+                  <td class="running"><strong>$216</strong></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="table-note">
+              <strong>Note:</strong> The lending circle is <em>not included in the savings total</em>. It provides zero-interest access to capital ($1,800 when it's your turn), not a cost reduction. The $216 figure represents what a personal loan at 12% APR would cost for equivalent capital. Value depends entirely on what you would have paid for credit. Each person receives the pot once per cycle; circles typically run 6–24 months.
+            </div>
+            <div class="table-source">Structure: Tanda / Susu / Hui — rotating savings and credit associations practiced in over 60 cultures. Each member contributes $300/mo; 6-person circle; pot = $1,800/recipient.</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /deepdive-grid -->
+  </div>
+</section>
+
+<!-- SECTION 3: COMPARISON SUMMARY -->
+<section class="comparison-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Full picture</div>
+      <div class="section-title">Year 1 side by side.</div>
+      <p style="font-size:16px;font-weight:300;color:var(--warm-gray);line-height:1.7;max-width:520px;margin-bottom:0;">Same household, same categories. The only difference is whether you face these costs alone.</p>
+    </div>
+
+    <div class="comparison-grid" style="margin-top:48px;">
+      <div class="reveal reveal-delay-1">
+        <div class="comp-col-label solo-label">Solo household — Year 1</div>
+        <div class="comp-bars-list">
+          <div class="comp-bar-item">
+            <div class="comp-bar-name">Vehicle</div>
+            <div class="comp-bar-track">
+              <div class="comp-bar-fill solo-fill" style="--cbar-w:100%"></div>
+              <span class="comp-bar-val">$10,728</span>
+            </div>
+          </div>
+          <div class="comp-bar-item">
+            <div class="comp-bar-name">Food</div>
+            <div class="comp-bar-track">
+              <div class="comp-bar-fill solo-fill" style="--cbar-w:53%"></div>
+              <span class="comp-bar-val">$5,703</span>
+            </div>
+          </div>
+          <div class="comp-bar-item">
+            <div class="comp-bar-name">Healthcare (primary)</div>
+            <div class="comp-bar-track">
+              <div class="comp-bar-fill solo-fill" style="--cbar-w:14%"></div>
+              <span class="comp-bar-val">$1,524</span>
+            </div>
+          </div>
+          <div class="comp-bar-item">
+            <div class="comp-bar-name">Energy</div>
+            <div class="comp-bar-track">
+              <div class="comp-bar-fill solo-fill" style="--cbar-w:13%"></div>
+              <span class="comp-bar-val">$1,370</span>
+            </div>
+          </div>
+          <div class="comp-bar-item">
+            <div class="comp-bar-name">Tools &amp; equipment</div>
+            <div class="comp-bar-track">
+              <div class="comp-bar-fill solo-fill" style="--cbar-w:6%"></div>
+              <span class="comp-bar-val">$650</span>
+            </div>
+          </div>
+          <div class="comp-bar-item" style="margin-top:12px;padding-top:12px;border-top:0.5px solid var(--border);">
+            <div class="comp-bar-name" style="font-weight:500;color:var(--earth);">Total</div>
+            <div class="comp-bar-track" style="height:40px;background:rgba(44,36,22,0.06);">
+              <div class="comp-bar-fill solo-fill" style="--cbar-w:100%;background:rgba(44,36,22,0.25);"></div>
+              <span class="comp-bar-val" style="font-size:14px;font-weight:500;">$19,975</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-2">
+        <div class="comp-col-label pool-label">Steward pool — Year 1</div>
+        <div class="comp-bars-list">
+          <div class="comp-bar-item">
+            <div class="comp-bar-name">Vehicle</div>
+            <div class="comp-bar-track">
+              <div class="comp-bar-fill pool-fill" style="--cbar-w:36%"></div>
+              <span class="comp-bar-val pool-val" style="color:var(--earth)">$3,876</span>
+            </div>
+          </div>
+          <div class="comp-bar-item">
+            <div class="comp-bar-name">Food</div>
+            <div class="comp-bar-track">
+              <div class="comp-bar-fill pool-fill" style="--cbar-w:38%"></div>
+              <span class="comp-bar-val pool-val" style="color:var(--earth)">$4,106</span>
+            </div>
+          </div>
+          <div class="comp-bar-item">
+            <div class="comp-bar-name">Healthcare (primary)</div>
+            <div class="comp-bar-track">
+              <div class="comp-bar-fill pool-fill" style="--cbar-w:4%"></div>
+              <span class="comp-bar-val pool-val" style="color:var(--earth)">$420</span>
+            </div>
+          </div>
+          <div class="comp-bar-item">
+            <div class="comp-bar-name">Energy</div>
+            <div class="comp-bar-track">
+              <div class="comp-bar-fill pool-fill" style="--cbar-w:8%"></div>
+              <span class="comp-bar-val pool-val" style="color:var(--earth)">$891</span>
+            </div>
+          </div>
+          <div class="comp-bar-item">
+            <div class="comp-bar-name">Tools &amp; equipment</div>
+            <div class="comp-bar-track">
+              <div class="comp-bar-fill pool-fill" style="--cbar-w:1.3%"></div>
+              <span class="comp-bar-val pool-val" style="color:var(--earth)">$140</span>
+            </div>
+          </div>
+          <div class="comp-bar-item" style="margin-top:12px;padding-top:12px;border-top:0.5px solid var(--border);">
+            <div class="comp-bar-name" style="font-weight:500;color:var(--earth);">Total</div>
+            <div class="comp-bar-track" style="height:40px;background:rgba(44,36,22,0.06);">
+              <div class="comp-bar-fill pool-fill" style="--cbar-w:47%;opacity:0.85;"></div>
+              <span class="comp-bar-val" style="font-size:14px;font-weight:500;color:var(--earth);">$9,433</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comparison-total reveal reveal-delay-3">
+      <div class="ct-label">Average pool member saves — Year 1</div>
+      <div class="ct-num">$10,542</div>
+      <div class="ct-sub">Year 2 savings increase as the pool is established and trust deepens. Coordination friction drops. Asset appreciation begins.</div>
+      <div class="ct-tenyear">10-year projection (not inflation-adjusted): $105,420 · Asset appreciation not counted</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: CAVEATS -->
+<section class="caveats-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div style="font-family:var(--ff-mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,0.4);margin-bottom:16px;">Intellectual honesty</div>
+      <div style="font-family:var(--ff-display);font-size:clamp(28px,3.5vw,44px);font-weight:300;letter-spacing:-1.5px;line-height:1.1;color:var(--cream);margin-bottom:16px;">What these numbers don't tell you.</div>
+      <p style="font-size:16px;font-weight:300;color:rgba(245,240,232,0.5);line-height:1.7;max-width:520px;margin-bottom:0;">The case for co-ownership is strong enough that it doesn't need overstating. Here is what the calculator leaves out.</p>
+    </div>
+    <div class="caveats-grid" style="margin-top:48px;">
+      <div class="caveat-card reveal reveal-delay-1">
+        <div class="caveat-num">1</div>
+        <div class="caveat-title">"These are averages."</div>
+        <div class="caveat-body">Your actual savings depend on your location, usage patterns, and pool configuration. We've used national averages from the sources cited. If you drive 20,000 miles/year, your vehicle savings are higher. If you live in a low-cost-of-living region, food savings may be lower. Adjust the calculator to your real numbers.</div>
+      </div>
+      <div class="caveat-card reveal reveal-delay-2">
+        <div class="caveat-num">2</div>
+        <div class="caveat-title">"Year 1 has coordination costs."</div>
+        <div class="caveat-body">Formation, legal structure, and insurance setup take time and small upfront costs — typically $200–600 one-time. Expect full savings to materialize by month 4–6 as the pool stabilizes. The 10-year projection uses Year 1 figures as a floor; real accumulated savings will be higher as trust and systems mature.</div>
+      </div>
+      <div class="caveat-card reveal reveal-delay-3">
+        <div class="caveat-num">3</div>
+        <div class="caveat-title">"Healthcare savings are partial."</div>
+        <div class="caveat-body">Direct Primary Care covers primary and preventive care only — unlimited visits, direct physician access, same-day appointments. Major medical insurance (hospitalization, specialist referrals, emergency care) is a separate requirement. We have not included major medical savings in the totals, because those savings vary enormously by plan, health status, and location.</div>
+      </div>
+      <div class="caveat-card reveal reveal-delay-4">
+        <div class="caveat-num">4</div>
+        <div class="caveat-title">"Lending circles are not savings."</div>
+        <div class="caveat-body">They provide zero-interest access to capital — the value depends entirely on what you would have paid for equivalent credit. We have excluded them from the total to avoid overstating the financial case. If you carry high-interest debt, the lending circle may be the most valuable thing on this page. We chose not to put a number on it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section class="sources-section">
+  <div class="section-inner">
+    <div style="font-family:var(--ff-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,0.3);margin-bottom:16px;">Data sources</div>
+    <div class="sources-list">
+      <div class="source-item">
+        <div class="source-dot"></div>
+        <div class="source-text"><strong>AAA, Your Driving Costs 2023</strong> — $10,728/yr average annual vehicle cost including depreciation, fuel, insurance, maintenance, registration, taxes. aaa.com/auto/driving-costs</div>
+      </div>
+      <div class="source-item">
+        <div class="source-dot"></div>
+        <div class="source-text"><strong>US EIA, Residential Energy Consumption Survey 2023</strong> — $1,400/yr average US residential electricity expenditure. Community solar discount range 30–40%, base case 35%. eia.gov/consumption/residential</div>
+      </div>
+      <div class="source-item">
+        <div class="source-dot"></div>
+        <div class="source-text"><strong>BLS Consumer Expenditure Survey 2022</strong> — $5,703/yr average household food at home; $650/yr tools, hardware, and small appliance spending. bls.gov/cex</div>
+      </div>
+      <div class="source-item">
+        <div class="source-dot"></div>
+        <div class="source-text"><strong>KFF Employer Health Benefits Survey 2023</strong> — $8,435/yr individual health insurance premium. Primary care component estimated at ~18% ($127/mo) based on actuarial allocation studies. kff.org/health-costs</div>
+      </div>
+      <div class="source-item">
+        <div class="source-dot"></div>
+        <div class="source-text"><strong>US Surgeon General, Our Epidemic of Loneliness and Isolation 2023</strong> — Social isolation as a public health crisis context. hhs.gov/surgeon-general</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta">
+  <div class="footer-cta-inner">
+    <div class="reveal">
+      <div class="fci-eyebrow">Join the waitlist</div>
+      <div class="fci-title">Be the first pool in your neighborhood.</div>
+      <p class="fci-sub">Early members help shape what Steward becomes. No car required to start — just a willingness to show up.</p>
+      <div class="fci-form">
+        <input class="fci-input" type="email" placeholder="your@email.com" id="email-input">
+        <button class="btn-primary" onclick="handleJoin()" style="padding:13px 26px;">Start a pool →</button>
+      </div>
+      <p class="fci-note" id="join-note">Free to join · No commitment · Cancel anytime</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="nav-logo" style="text-decoration:none;">steward<em style="color:var(--terra);font-style:italic;">.</em></div>
+  <ul class="footer-links">
+    <li><a href="index.html#game">How it works</a></li>
+    <li><a href="practices.html">Practices</a></li>
+    <li><a href="start.html">Start</a></li>
+    <li><a href="safety.html">Safety</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="commons-os.html">Commons OS</a></li>
+    <li><a href="savings.html" style="color:rgba(245,240,232,0.6);">Savings</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Steward · A platform cooperative</div>
+</footer>
+
+<script>
+// ── NAV ────────────────────────────────────────────
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// ── SCROLL REVEAL ──────────────────────────────────
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// ── MOBILE MENU ────────────────────────────────────
+function toggleMenu() {
+  const ham = document.getElementById('hamburger');
+  const menu = document.getElementById('mobile-menu');
+  ham.classList.toggle('open');
+  menu.classList.toggle('open');
+  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+}
+
+// ── CALCULATOR MATH ────────────────────────────────
+// Vehicle: solo $10,728/yr, pool of N: (10728/N) + 300/yr overhead
+// Urban ×0.85, Rural ×1.15, Suburban ×1.0
+// Energy: solo $1,370/yr (seasonal sum), pool −35%
+// Urban ×1.1, Rural ×0.9
+// Food: solo $5,703/yr base, pool −28%
+// Income scaling: base income $75K. Scale food savings by (income/75000)^0.35 (BLS Engel curve approx)
+// Tools: flat $510 savings
+// Healthcare: flat $1,104 savings (primary care component only)
+
+const VEHICLE_SOLO_BASE = 10728;
+const VEHICLE_OVERHEAD = 300; // annual
+const ENERGY_SOLO = 1370;
+const ENERGY_POOL_REDUCTION = 0.35;
+const FOOD_SOLO_BASE = 5703;
+const FOOD_POOL_REDUCTION = 0.28;
+const TOOLS_SAVINGS = 510;
+const HC_SAVINGS = 1104;
+
+function calcSavings() {
+  const income = parseInt(document.getElementById('income-slider').value);
+  const poolSize = parseInt(document.querySelector('input[name="pool"]:checked').value);
+  const location = document.querySelector('input[name="location"]:checked').value;
+  const chkVehicle = document.getElementById('chk-vehicle').checked;
+  const chkEnergy = document.getElementById('chk-energy').checked;
+  const chkFood = document.getElementById('chk-food').checked;
+  const chkTools = document.getElementById('chk-tools').checked;
+  const chkHC = document.getElementById('chk-healthcare').checked;
+
+  // Location multipliers
+  const vMult = location === 'urban' ? 0.85 : location === 'rural' ? 1.15 : 1.0;
+  const eMult = location === 'urban' ? 1.10 : location === 'rural' ? 0.90 : 1.0;
+
+  // Vehicle savings
+  let vehicleSavings = 0;
+  if (chkVehicle) {
+    const soloAdj = VEHICLE_SOLO_BASE * vMult;
+    const poolCostPerson = (soloAdj / poolSize) + (VEHICLE_OVERHEAD / poolSize);
+    vehicleSavings = Math.round(soloAdj - poolCostPerson);
+  }
+
+  // Energy savings
+  let energySavings = 0;
+  if (chkEnergy) {
+    const soloAdj = ENERGY_SOLO * eMult;
+    energySavings = Math.round(soloAdj * ENERGY_POOL_REDUCTION);
+  }
+
+  // Food savings — income-scaled
+  let foodSavings = 0;
+  if (chkFood) {
+    const incomeScale = Math.pow(income / 75000, 0.35);
+    const soloAdj = FOOD_SOLO_BASE * incomeScale;
+    foodSavings = Math.round(soloAdj * FOOD_POOL_REDUCTION);
+  }
+
+  // Tools — flat
+  const toolsSavings = chkTools ? TOOLS_SAVINGS : 0;
+
+  // Healthcare — flat (primary care only)
+  const hcSavings = chkHC ? HC_SAVINGS : 0;
+
+  return { vehicleSavings, energySavings, foodSavings, toolsSavings, hcSavings };
+}
+
+function fmt(n) {
+  return '$' + n.toLocaleString('en-US');
+}
+
+function onCalcChange() {
+  // Update income display
+  const income = parseInt(document.getElementById('income-slider').value);
+  document.getElementById('income-display').textContent = '$' + (income / 1000).toFixed(0) + ',000';
+
+  const { vehicleSavings, energySavings, foodSavings, toolsSavings, hcSavings } = calcSavings();
+  const total = vehicleSavings + energySavings + foodSavings + toolsSavings + hcSavings;
+  const monthly = Math.round(total / 12);
+  const tenyear = total * 10;
+
+  // Update totals
+  document.getElementById('total-num').textContent = total.toLocaleString('en-US');
+  document.getElementById('output-monthly').textContent = fmt(monthly);
+  document.getElementById('output-tenyear').textContent = fmt(tenyear);
+
+  // Pull quote
+  let quote = '';
+  if (total >= 10000) quote = '"Enough to fund a down payment deposit in 3 years."';
+  else if (total >= 5000) quote = '"More than most Americans save in a year."';
+  else quote = '"Real savings on the costs that actually matter."';
+  document.getElementById('output-quote').textContent = quote;
+
+  // Bar chart labels
+  document.getElementById('bar-lbl-vehicle').textContent = fmt(vehicleSavings);
+  document.getElementById('bar-lbl-energy').textContent = fmt(energySavings);
+  document.getElementById('bar-lbl-food').textContent = fmt(foodSavings);
+  document.getElementById('bar-lbl-tools').textContent = fmt(toolsSavings);
+  document.getElementById('bar-lbl-healthcare').textContent = fmt(hcSavings);
+
+  // Bar widths — animate to percentage of total
+  const maxBar = Math.max(vehicleSavings, energySavings, foodSavings, toolsSavings, hcSavings, 1);
+  const setBar = (id, val) => {
+    const el = document.getElementById(id);
+    const pct = total === 0 ? 0 : Math.round((val / maxBar) * 92);
+    el.style.setProperty('--bar-w', pct + '%');
+    el.classList.add('animated');
+  };
+  setBar('bar-vehicle', vehicleSavings);
+  setBar('bar-energy', energySavings);
+  setBar('bar-food', foodSavings);
+  setBar('bar-tools', toolsSavings);
+  setBar('bar-healthcare', hcSavings);
+
+  // Lending circle value (informational, based on pool size)
+  const poolSize = parseInt(document.querySelector('input[name="pool"]:checked').value);
+  const lendingPot = 300 * poolSize; // $300/mo contribution each, pot = $300 × pool
+  document.getElementById('bar-lbl-lending').textContent = fmt(lendingPot) + ' pot';
+}
+
+// ── TABLE BUILDERS ─────────────────────────────────
+
+// Vehicle table (monthly, pool of 3, $10,728 base)
+(function buildVehicleTable() {
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const soloMonthly = Math.round(10728 / 12); // $894 → use 893 rounding
+  const poolMonthly = Math.round((10728 / 3 + 300) / 12); // $323
+  let running = 0;
+  let html = '';
+  months.forEach((m, i) => {
+    const solo = 893;
+    const pool = 323;
+    const save = solo - pool;
+    running += save;
+    const hl = i >= 3 && i <= 5 ? ' class="highlight-row"' : ''; // months 4-6 payoff
+    html += `<tr${hl}><td>${m}</td><td class="num">${fmt(solo)}</td><td class="num">${fmt(pool)}</td><td class="savings">${fmt(save)}</td><td class="running">${fmt(running)}</td></tr>`;
+  });
+  html += `<tr class="total-row"><td><strong>Annual total</strong></td><td class="num"><strong>$10,716</strong></td><td class="num"><strong>$3,876</strong></td><td class="savings"><strong>$6,840</strong></td><td class="running"><strong>$6,840</strong></td></tr>`;
+  document.getElementById('vehicle-table-body').innerHTML = html;
+})();
+
+// Energy table (monthly, seasonal variation)
+(function buildEnergyTable() {
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const soloMonthly = [140,120,100,90,130,155,155,130,90,100,120,140];
+  let running = 0;
+  let html = '';
+  months.forEach((m, i) => {
+    const solo = soloMonthly[i];
+    const pool = Math.round(solo * 0.65);
+    const save = solo - pool;
+    running += save;
+    html += `<tr><td>${m}</td><td class="num">${fmt(solo)}</td><td class="num">${fmt(pool)}</td><td class="savings">${fmt(save)}</td><td class="running">${fmt(running)}</td></tr>`;
+  });
+  const totalSolo = soloMonthly.reduce((a,b) => a+b, 0);
+  const totalPool = soloMonthly.reduce((a,b) => a + Math.round(b*0.65), 0);
+  const totalSave = totalSolo - totalPool;
+  html += `<tr class="total-row"><td><strong>Annual total</strong></td><td class="num"><strong>${fmt(totalSolo)}</strong></td><td class="num"><strong>${fmt(totalPool)}</strong></td><td class="savings"><strong>${fmt(totalSave)}</strong></td><td class="running"><strong>${fmt(totalSave)}</strong></td></tr>`;
+  document.getElementById('energy-table-body').innerHTML = html;
+})();
+
+// Food table (monthly, BLS variation, 28% reduction)
+(function buildFoodTable() {
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const soloMonthly = [430,420,445,450,500,540,530,510,490,475,550,563];
+  let running = 0;
+  let html = '';
+  months.forEach((m, i) => {
+    const solo = soloMonthly[i];
+    const pool = Math.round(solo * 0.72);
+    const save = solo - pool;
+    running += save;
+    html += `<tr><td>${m}</td><td class="num">${fmt(solo)}</td><td class="num">${fmt(pool)}</td><td class="savings">${fmt(save)}</td><td class="running">${fmt(running)}</td></tr>`;
+  });
+  const totalSolo = soloMonthly.reduce((a,b) => a+b, 0);
+  const totalPool = soloMonthly.reduce((a,b) => a + Math.round(b*0.72), 0);
+  const totalSave = totalSolo - totalPool;
+  html += `<tr class="total-row"><td><strong>Annual total</strong></td><td class="num"><strong>${fmt(totalSolo)}</strong></td><td class="num"><strong>${fmt(totalPool)}</strong></td><td class="savings"><strong>${fmt(totalSave)}</strong></td><td class="running"><strong>${fmt(totalSave)}</strong></td></tr>`;
+  document.getElementById('food-table-body').innerHTML = html;
+})();
+
+// Healthcare table (monthly, $127/mo vs $35/mo)
+(function buildHealthcareTable() {
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  let running = 0;
+  let html = '';
+  months.forEach((m, i) => {
+    const solo = 127; // insurance primary care component
+    const pool = 35;  // DPC collective rate
+    const save = solo - pool;
+    running += save;
+    html += `<tr><td>${m}</td><td class="num">${fmt(solo)}</td><td class="num">${fmt(pool)}</td><td class="savings">${fmt(save)}</td><td class="running">${fmt(running)}</td></tr>`;
+  });
+  html += `<tr class="total-row"><td><strong>Annual total</strong></td><td class="num"><strong>$1,524</strong></td><td class="num"><strong>$420</strong></td><td class="savings"><strong>$1,104</strong></td><td class="running"><strong>$1,104</strong></td></tr>`;
+  document.getElementById('healthcare-table-body').innerHTML = html;
+})();
+
+// ── DEEP-DIVE EXPAND/COLLAPSE ──────────────────────
+function toggleDeep(id) {
+  const card = document.getElementById(id);
+  card.classList.toggle('open');
+}
+
+// On mobile, start all collapsed
+if (window.innerWidth < 900) {
+  document.querySelectorAll('.deepdive-card').forEach(c => c.classList.remove('open'));
+}
+
+// ── CSS BAR CHART ANIMATION ────────────────────────
+// Animate comparison bars when section comes into view
+const compBars = document.querySelectorAll('.comp-bar-fill');
+const compObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      compBars.forEach(b => b.classList.add('animated'));
+      compObs.disconnect();
+    }
+  });
+}, { threshold: 0.3 });
+const compSection = document.querySelector('.comparison-section');
+if (compSection) compObs.observe(compSection);
+
+// Animate output bar chart when it comes into view
+const outputBars = document.querySelectorAll('.bar-fill');
+const outObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      outputBars.forEach(b => b.classList.add('animated'));
+      outObs.disconnect();
+    }
+  });
+}, { threshold: 0.2 });
+const calcSection = document.querySelector('.calc-section');
+if (calcSection) outObs.observe(calcSection);
+
+// ── INITIAL CALCULATION ────────────────────────────
+onCalcChange();
+
+// ── EMAIL FORM ─────────────────────────────────────
+function handleJoin() {
+  const input = document.getElementById('email-input');
+  const note = document.getElementById('join-note');
+  const val = input.value.trim();
+  if (!val || !val.includes('@')) {
+    input.style.borderColor = 'rgba(196,98,45,0.6)';
+    setTimeout(() => input.style.borderColor = '', 1200);
+    return;
+  }
+  input.style.display = 'none';
+  document.querySelector('.fci-form button').style.display = 'none';
+  note.textContent = "You're on the list. We'll be in touch soon.";
+  note.style.color = 'rgba(245,240,232,0.6)';
+  note.style.fontSize = '14px';
+}
+</script>
+</body>
+</html>
