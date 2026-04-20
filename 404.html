@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page Not Found — Steward</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232C2416'/><text x='16' y='23' font-family='serif' font-size='20' font-weight='400' text-anchor='middle' fill='%23C4622D'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #2C2416;
+  color: #F5F0E8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+  padding: 40px 24px;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+}
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: #F5F0E8;
+  text-decoration: none;
+  margin-bottom: 64px;
+  display: block;
+  position: relative;
+}
+.logo em { color: #C4622D; font-style: italic; }
+.four-oh-four {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(80px, 15vw, 180px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -4px;
+  color: rgba(245,240,232,0.08);
+  position: relative;
+  margin-bottom: -20px;
+  user-select: none;
+}
+.headline {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(24px, 4vw, 40px);
+  font-weight: 300;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  position: relative;
+}
+.headline em { font-style: italic; color: #C4622D; }
+.sub {
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(245,240,232,0.55);
+  max-width: 400px;
+  margin-bottom: 48px;
+  position: relative;
+}
+.links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 64px;
+}
+.link-primary {
+  background: #C4622D;
+  color: white;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.link-primary:hover { background: #D4743F; }
+.link-secondary {
+  background: rgba(245,240,232,0.07);
+  border: 0.5px solid rgba(245,240,232,0.15);
+  color: rgba(245,240,232,0.7);
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+.link-secondary:hover { background: rgba(245,240,232,0.12); }
+.sitemap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  max-width: 560px;
+  position: relative;
+}
+.sitemap a {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: rgba(245,240,232,0.3);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.sitemap a:hover { color: rgba(245,240,232,0.7); }
+</style>
+</head>
+<body>
+  <a href="index.html" class="logo">steward<em>.</em></a>
+
+  <div class="four-oh-four">404</div>
+  <h1 class="headline">This page hasn't<br>been <em>pooled</em> yet.</h1>
+  <p class="sub">The commons can't share what isn't here. Try one of the pages below, or head back home.</p>
+
+  <div class="links">
+    <a href="index.html" class="link-primary">Back to Steward →</a>
+    <a href="commons-os.html" class="link-secondary">Read the methodology</a>
+  </div>
+
+  <nav class="sitemap" aria-label="Site pages">
+    <a href="practices.html">Practices</a>
+    <a href="start.html">Start a pool</a>
+    <a href="safety.html">Safety</a>
+    <a href="about.html">About</a>
+    <a href="problem.html">The Problem</a>
+    <a href="commons-os.html">Commons OS</a>
+    <a href="generations.html">Generations</a>
+    <a href="savings.html">Savings</a>
+    <a href="income-sharing.html">Income Sharing</a>
+  </nav>
+</body>
+</html>
