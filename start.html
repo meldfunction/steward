@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start a Pool — Steward</title>
+<meta name="description" content="How to start a Steward community in your city. The six-week formation path, the Richmond pilot, and what you need to begin.">
+<meta property="og:title" content="Start a Pool — Steward">
+<meta property="og:description" content="You don't need a platform to start. You need two or three people who would say yes to a shared meal. The rest builds from there.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1200&q=80">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232C2416'/><text x='16' y='23' font-family='serif' font-size='20' font-weight='400' text-anchor='middle' fill='%23C4622D'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5F0E8; --cream-dark: #EDE8DE; --earth: #2C2416; --earth-mid: #3D3222;
+  --terra: #C4622D; --terra-light: #D4743F; --sage: #4A6741;
+  --warm-gray: #9A9080; --warm-gray-light: #B5ADA0;
+  --border: rgba(44,36,22,0.12); --border-light: rgba(44,36,22,0.07);
+  --ff-display: 'Fraunces', serif; --ff-body: 'DM Sans', sans-serif; --ff-mono: 'DM Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--ff-body); background: var(--cream); color: var(--earth); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E"); opacity: 0.025; pointer-events: none; z-index: 9999; }
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 20px 48px; transition: background 0.3s, padding 0.3s, border-color 0.3s; border-bottom: 0.5px solid transparent; }
+nav.scrolled { background: rgba(245,240,232,0.96); backdrop-filter: blur(12px); padding: 14px 48px; border-color: var(--border); }
+.nav-logo { font-family: var(--ff-display); font-size: 22px; font-weight: 400; letter-spacing: -0.5px; color: var(--earth); text-decoration: none; }
+.nav-logo em { color: var(--terra); font-style: italic; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { font-size: 13px; color: var(--warm-gray); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--earth); }
+.nav-links a.active { color: var(--terra); }
+.nav-cta { font-family: var(--ff-body); font-size: 13px; font-weight: 500; color: var(--cream); background: var(--earth); border: none; padding: 10px 22px; border-radius: 24px; cursor: pointer; transition: background 0.2s; text-decoration: none; }
+.nav-cta:hover { background: var(--terra); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+.hamburger span { display: block; width: 22px; height: 1.5px; background: var(--earth); transition: transform 0.25s, opacity 0.25s; }
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+.mobile-menu { display: none; position: fixed; inset: 0; top: 56px; background: rgba(245,240,232,0.98); backdrop-filter: blur(12px); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 32px; }
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-family: var(--ff-display); font-size: 28px; font-weight: 300; color: var(--earth); text-decoration: none; transition: color 0.2s; }
+.mobile-menu a:hover { color: var(--terra); }
+.mobile-menu .menu-cta { margin-top: 8px; font-family: var(--ff-body); font-size: 15px; font-weight: 500; color: #fff; background: var(--terra); padding: 14px 32px; border-radius: 10px; text-decoration: none; }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; } .reveal-delay-2 { transition-delay: 0.2s; } .reveal-delay-3 { transition-delay: 0.3s; }
+.section-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+
+/* HERO */
+.hero { background: var(--earth); padding: 160px 0 100px; position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1600&q=80'); background-size: cover; background-position: center; opacity: 0.2; }
+.hero-inner { max-width: 900px; margin: 0 auto; padding: 0 48px; position: relative; z-index: 1; }
+.hero-eyebrow { font-family: var(--ff-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,240,232,0.45); margin-bottom: 20px; }
+.hero h1 { font-family: var(--ff-display); font-size: clamp(48px, 6vw, 80px); font-weight: 300; letter-spacing: -3px; line-height: 1.0; color: var(--cream); margin-bottom: 28px; }
+.hero h1 em { font-style: italic; color: var(--terra-light); }
+.hero-sub { font-size: 18px; font-weight: 300; color: rgba(245,240,232,0.6); line-height: 1.7; max-width: 580px; margin-bottom: 40px; }
+.hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary { display: inline-block; font-family: var(--ff-body); font-size: 14px; font-weight: 500; color: #fff; background: var(--terra); padding: 14px 28px; border-radius: 10px; text-decoration: none; transition: background 0.2s, transform 0.15s; }
+.btn-primary:hover { background: var(--terra-light); transform: translateY(-2px); }
+.btn-secondary { display: inline-block; font-family: var(--ff-body); font-size: 14px; color: rgba(245,240,232,0.7); background: none; border: 0.5px solid rgba(245,240,232,0.3); padding: 14px 24px; border-radius: 10px; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+.btn-secondary:hover { border-color: rgba(245,240,232,0.6); color: var(--cream); }
+
+/* TWO-COL */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.two-col-text { }
+.two-col-img img { width: 100%; height: 460px; object-fit: cover; border-radius: 20px; display: block; }
+.section-label { font-family: var(--ff-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--warm-gray); margin-bottom: 16px; }
+.section-title { font-family: var(--ff-display); font-size: clamp(32px, 4vw, 52px); font-weight: 300; letter-spacing: -2px; line-height: 1.05; color: var(--earth); margin-bottom: 20px; }
+.body-text { font-size: 16px; font-weight: 300; color: var(--warm-gray); line-height: 1.8; }
+.body-text + .body-text { margin-top: 16px; }
+.body-text strong { color: var(--earth); font-weight: 500; }
+
+/* STEPS */
+.steps-section { padding: 100px 0; }
+.steps-header { margin-bottom: 64px; }
+.steps-grid { display: flex; flex-direction: column; gap: 0; }
+.step-row { display: grid; grid-template-columns: 80px 1fr; gap: 40px; align-items: start; padding: 48px 0; border-top: 0.5px solid var(--border); }
+.step-row:last-child { border-bottom: 0.5px solid var(--border); }
+.step-num { font-family: var(--ff-display); font-size: 48px; font-weight: 300; color: rgba(44,36,22,0.15); letter-spacing: -2px; line-height: 1; padding-top: 4px; }
+.step-content { }
+.step-week { font-family: var(--ff-mono); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--terra); margin-bottom: 8px; }
+.step-title { font-family: var(--ff-display); font-size: 26px; font-weight: 400; letter-spacing: -0.5px; color: var(--earth); margin-bottom: 12px; }
+.step-desc { font-size: 15px; font-weight: 300; color: var(--warm-gray); line-height: 1.75; }
+.step-img { margin-top: 20px; border-radius: 12px; overflow: hidden; }
+.step-img img { width: 100%; height: 220px; object-fit: cover; display: block; }
+
+/* MINIMUMS */
+.minimums-section { padding: 80px 0; background: var(--cream-dark); }
+.minimums-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.min-card { background: white; border: 0.5px solid var(--border); border-radius: 16px; padding: 32px; }
+.min-icon { font-size: 28px; margin-bottom: 16px; }
+.min-title { font-family: var(--ff-display); font-size: 22px; font-weight: 400; letter-spacing: -0.5px; color: var(--earth); margin-bottom: 12px; }
+.min-desc { font-size: 14px; color: var(--warm-gray); line-height: 1.7; }
+.min-tag { display: inline-block; margin-top: 16px; font-family: var(--ff-mono); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--sage); background: #EAF3DE; padding: 4px 10px; border-radius: 20px; }
+
+/* PILOT */
+.pilot-section { padding: 0; overflow: hidden; }
+.pilot-banner { width: 100%; height: 420px; object-fit: cover; display: block; }
+.pilot-content { padding: 80px 0; background: var(--earth); }
+.pilot-inner { max-width: 800px; margin: 0 auto; padding: 0 48px; }
+.pilot-label { font-family: var(--ff-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,240,232,0.35); margin-bottom: 20px; }
+.pilot-title { font-family: var(--ff-display); font-size: clamp(32px, 4vw, 52px); font-weight: 300; letter-spacing: -2px; line-height: 1.05; color: var(--cream); margin-bottom: 32px; }
+.pilot-body { font-size: 16px; font-weight: 300; color: rgba(245,240,232,0.6); line-height: 1.8; }
+.pilot-body + .pilot-body { margin-top: 20px; }
+.pilot-body strong { color: rgba(245,240,232,0.9); font-weight: 500; }
+.pilot-pullquote { font-family: var(--ff-display); font-size: clamp(22px, 3vw, 34px); font-weight: 300; font-style: italic; letter-spacing: -1px; color: var(--terra-light); line-height: 1.3; margin: 48px 0; padding-left: 32px; border-left: 2px solid var(--terra); }
+
+/* CITIES */
+.cities-section { padding: 100px 0; }
+.cities-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.city-card { background: var(--cream-dark); border: 0.5px solid var(--border); border-radius: 16px; padding: 32px; }
+.city-num { font-family: var(--ff-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--warm-gray-light); margin-bottom: 12px; }
+.city-title { font-family: var(--ff-display); font-size: 22px; font-weight: 400; letter-spacing: -0.5px; color: var(--earth); margin-bottom: 12px; }
+.city-desc { font-size: 14px; color: var(--warm-gray); line-height: 1.7; }
+
+/* REMOTE */
+.remote-section { padding: 80px 0; background: var(--cream-dark); }
+.remote-inner { max-width: 800px; }
+
+/* DOWNLOAD CTA */
+.download-section { padding: 80px 0; background: var(--terra); }
+.download-inner { max-width: 800px; margin: 0 auto; padding: 0 48px; text-align: center; }
+.dl-title { font-family: var(--ff-display); font-size: clamp(28px, 4vw, 44px); font-weight: 300; letter-spacing: -1.5px; color: white; margin-bottom: 16px; }
+.dl-sub { font-size: 16px; color: rgba(255,255,255,0.7); line-height: 1.65; margin-bottom: 32px; max-width: 480px; margin-left: auto; margin-right: auto; }
+.btn-disabled { display: inline-block; font-family: var(--ff-body); font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.15); border: 0.5px solid rgba(255,255,255,0.25); padding: 14px 28px; border-radius: 10px; cursor: not-allowed; }
+
+footer { background: var(--earth); padding: 40px 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; border-top: 0.5px solid rgba(245,240,232,0.08); }
+.footer-logo { font-family: var(--ff-display); font-size: 20px; font-weight: 400; color: var(--cream); text-decoration: none; }
+.footer-logo em { color: var(--terra); font-style: italic; }
+.footer-links { display: flex; gap: 24px; list-style: none; flex-wrap: wrap; }
+.footer-links a { font-size: 12px; color: rgba(245,240,232,0.4); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--cream); }
+.footer-copy { font-size: 11px; color: rgba(245,240,232,0.2); }
+
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; } nav.scrolled { padding: 12px 24px; }
+  .nav-links { display: none; } #nav-cta-desktop { display: none; } .hamburger { display: flex; }
+  .section-inner, .hero-inner, .pilot-inner, .download-inner { padding: 0 24px; }
+  .two-col { grid-template-columns: 1fr; gap: 40px; }
+  .two-col-img { order: -1; }
+  .two-col-img img { height: 320px; }
+  .step-row { grid-template-columns: 48px 1fr; gap: 20px; }
+  .minimums-grid { grid-template-columns: 1fr; }
+  .cities-grid { grid-template-columns: 1fr; }
+  footer { flex-direction: column; padding: 32px 24px; }
+}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a href="index.html" class="nav-logo">steward<em>.</em></a>
+  <ul class="nav-links">
+    <li><a href="index.html#game">How it works</a></li>
+    <li><a href="practices.html">Practices</a></li>
+    <li><a href="safety.html">Safety</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="commons-os.html" style="color:var(--terra);">Commons OS</a></li>
+  </ul>
+  <a href="index.html#join" class="nav-cta" id="nav-cta-desktop">Start a pool</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html#game" onclick="toggleMenu()">How it works</a>
+  <a href="practices.html" onclick="toggleMenu()">Practices</a>
+  <a href="safety.html" onclick="toggleMenu()">Safety</a>
+  <a href="about.html" onclick="toggleMenu()">About</a>
+  <a href="commons-os.html" onclick="toggleMenu()" style="color:var(--terra);">Commons OS</a>
+  <a href="index.html#join" class="menu-cta" onclick="toggleMenu()">Start a pool →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Start where you are</div>
+    <h1>Your neighborhood<br>already has <em>everything</em><br>it needs.</h1>
+    <p class="hero-sub">You don't need a platform to start. You need two or three people who would say yes to a shared meal. The rest builds from there.</p>
+    <div class="hero-ctas">
+      <a href="#steps" class="btn-primary">See the six-week path →</a>
+      <a href="#pilot" class="btn-secondary">Read the Richmond pilot</a>
+    </div>
+  </div>
+</section>
+
+<!-- HONEST STARTING POINT -->
+<section style="padding:100px 0;">
+  <div class="section-inner">
+    <div class="two-col">
+      <div class="two-col-img reveal">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&q=80" alt="People gathered around a table sharing a meal together" loading="lazy">
+      </div>
+      <div class="two-col-text reveal reveal-delay-2">
+        <div class="section-label">The honest starting point</div>
+        <div class="section-title">The founding cohort already exists.</div>
+        <p class="body-text">The person who suggested going solar. The neighbor who proposed a tool-sharing text thread that never quite got started. The parent who keeps meaning to organize a neighborhood meal. <strong>They're already there.</strong> They just don't have a container yet.</p>
+        <p class="body-text" style="margin-top:20px;">Your job in the first month isn't to recruit a community. It's to create a recurring container and hold it consistently. A monthly meal, same time, rotating host. Show up every time. The community builds itself around the container. Everything else is downstream of that.</p>
+        <p class="body-text" style="margin-top:20px;">The founding cohort for every Steward community we've seen is the same: people already drawn toward alternatives. The practices bring them into relationship. The shared history makes the rest possible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIX WEEKS -->
+<section class="steps-section" id="steps">
+  <div class="section-inner">
+    <div class="steps-header reveal">
+      <div class="section-label">The formation path</div>
+      <div class="section-title">Six weeks from first dinner<br>to first pool.</div>
+      <p style="font-size:17px;font-weight:300;color:var(--warm-gray);line-height:1.7;max-width:540px;margin-top:16px;">The path is the same everywhere. What differs is the pace. Don't rush it — a pool formed from genuine relational history is structurally different from one formed quickly out of enthusiasm.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-row reveal">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-week">Week 1</div>
+          <div class="step-title">First Sunday dinner</div>
+          <p class="step-desc">Pick a Sunday. 6–10 people maximum. One host. Cook together or bring food. Open with a check-in circle — one word or one sentence: how are you arriving? Close with: who wants to host next month? The most important thing is that it happens again. The first gathering plants a seed. The second one proves it's real.</p>
+          <div class="step-img">
+            <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=900&q=80" alt="Fresh food at a community market — the material of shared meals" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <div class="step-row reveal">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-week">Week 2</div>
+          <div class="step-title">A practice, not just a party</div>
+          <p class="step-desc">At the second gathering, introduce one practice from the relational gym. Way of Council works for almost any group at this stage. 10 people, a talking piece, and one question: "What brought you here?" Most people have never been genuinely listened to in a group setting. This moment changes the register of what the gatherings are for.</p>
+        </div>
+      </div>
+      <div class="step-row reveal">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-week">Weeks 3–4</div>
+          <div class="step-title">Work together on something physical</div>
+          <p class="step-desc">Repair café. Garden build. Neighborhood cleanup. Help someone move. Shared physical work reveals character more reliably than conversation — you see how people handle frustration, ask for help, share credit, and recover from mistakes. Trust builds fastest when people see each other at full capacity doing something real.</p>
+          <div class="step-img">
+            <img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=900&q=80" alt="Tools organized on a workshop wall — shared repair work" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <div class="step-row reveal">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-week">Weeks 4–5</div>
+          <div class="step-title">The relational history forms</div>
+          <p class="step-desc">By now the Steward app has logged what you've done together — activities, who showed up, what practices you used. Not a score. A story. People can see the shared history of the group forming. This is the moment to name it: "We've been showing up for each other. That's a real thing." The history is the trust. The app just makes it visible.</p>
+        </div>
+      </div>
+      <div class="step-row reveal">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <div class="step-week">Week 5–6</div>
+          <div class="step-title">Someone names what they want to share</div>
+          <p class="step-desc">This is organic, not prompted by the platform. Someone says: "I was thinking — three of us could share that truck." Or: "Would anyone want to split a cargo bike?" The proposal comes from inside the group. The platform provides the consent round structure to hold the decision cleanly. Nobody is pushed toward it. It emerges because the relational conditions make it feel obvious.</p>
+        </div>
+      </div>
+      <div class="step-row reveal">
+        <div class="step-num">6</div>
+        <div class="step-content">
+          <div class="step-week">Week 6</div>
+          <div class="step-title">Threshold conversation → pool forms</div>
+          <p class="step-desc">The platform surfaces the group's shared history, runs a Sociocracy consent round. No serious objection? The pool forms. Legal structure generates automatically. Insurance enrollment is automatic. The group has become something new: not just people who eat together, but people who own something together. That changes the relationship — and almost always deepens it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU NEED -->
+<section class="minimums-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">What you need</div>
+      <div class="section-title">The honest minimums.</div>
+      <p style="font-size:17px;font-weight:300;color:var(--warm-gray);line-height:1.7;max-width:540px;margin-top:12px;">No car required to start. No budget. No organizational experience. What you need is specific and achievable.</p>
+    </div>
+    <div class="minimums-grid">
+      <div class="min-card reveal reveal-delay-1">
+        <div class="min-icon">◎</div>
+        <div class="min-title">People</div>
+        <p class="min-desc">4–8 households within reasonable distance, or willing to travel. At least one person willing to host consistently for the first three months. No car required. No prior community experience required. Just a willingness to show up.</p>
+        <span class="min-tag">4–8 households to start</span>
+      </div>
+      <div class="min-card reveal reveal-delay-2">
+        <div class="min-icon">◈</div>
+        <div class="min-title">Time</div>
+        <p class="min-desc">One gathering per month, 2–3 hours. The app takes 5 minutes to set up. Legal structure generation takes about 20 minutes when the group is ready. The formation path takes 6–12 weeks depending on pace. There is no fast version.</p>
+        <span class="min-tag">One gathering per month</span>
+      </div>
+      <div class="min-card reveal reveal-delay-3">
+        <div class="min-icon">◇</div>
+        <div class="min-title">Money</div>
+        <p class="min-desc">Nothing to start. Practices and app setup are free. The first pool requires co-ownership funds split among members. Platform membership is $15/household/month once a pool forms — the platform fee is designed to return 50x its cost in value.</p>
+        <span class="min-tag">$0 to begin</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RICHMOND PILOT -->
+<section class="pilot-section" id="pilot">
+  <img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?w=1600&q=80" alt="Aerial view of a residential neighborhood in Richmond, Virginia" class="pilot-banner" loading="lazy">
+  <div class="pilot-content">
+    <div class="pilot-inner">
+      <div class="pilot-label reveal">The Richmond Pilot · Spring 2026</div>
+      <div class="pilot-title reveal">The founding cohort wasn't recruited.<br>It already existed.</div>
+      <p class="pilot-body reveal reveal-delay-1">People who had attended Warm Data Labs at First UU. People connected through the Limicelia network. People who had been in the same room for conversations about complexity, neighborhood, and what it means to live differently. <strong>The container was already there. It just needed a name.</strong></p>
+      <p class="pilot-body reveal reveal-delay-2">The first dinner was 9 people. Someone's kitchen. No agenda. A check-in circle, shared food, and the question: "What would your neighborhood look like if it actually worked?" By week six, the first pool had formed: a cargo bike shared by three households in the Museum District.</p>
+      <p class="pilot-body reveal reveal-delay-3">A year later, the same circle co-owns a truck, runs a wholesale food buying club for 18 households, and has navigated two serious conflicts — both of which deepened rather than damaged the relationships involved. The conflicts were the proof of concept. A group that has navigated a conflict is stronger than one that hasn't.</p>
+      <div class="pilot-pullquote reveal">"The car was always a door, not the destination."</div>
+      <p class="pilot-body reveal">The Richmond pilot is still unfolding. But it demonstrates the core thesis: the practices come first, the assets follow, and the relational infrastructure you build along the way turns out to be the most valuable thing of all.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OTHER CITIES -->
+<section class="cities-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Starting in your city</div>
+      <div class="section-title">The methodology transfers.<br>The relationships don't.</div>
+      <p style="font-size:17px;font-weight:300;color:var(--warm-gray);line-height:1.7;max-width:540px;margin-top:12px;">Everything here is reproducible. The relational work has to be done locally, by the people who will live with each other.</p>
+    </div>
+    <div class="cities-grid">
+      <div class="city-card reveal reveal-delay-1">
+        <div class="city-num">Step 01</div>
+        <div class="city-title">Find your founding cohort</div>
+        <p class="city-desc">Who in your network is already oriented this way? Intentional community adjacent people. Cooperative members. Warm Data Lab attendees. Repair café regulars. You need 4–8 yes people, not 40. Start smaller than you think you need to.</p>
+      </div>
+      <div class="city-card reveal reveal-delay-2">
+        <div class="city-num">Step 02</div>
+        <div class="city-title">Create the container</div>
+        <p class="city-desc">A recurring meal is the most robust starting structure. Monthly, same time, rotating host. Do not organize it as a community-building event. Organize it as a dinner. The community builds itself. Your job is to hold the container, not to manufacture the connection.</p>
+      </div>
+      <div class="city-card reveal reveal-delay-3">
+        <div class="city-num">Step 03</div>
+        <div class="city-title">Connect with the network</div>
+        <p class="city-desc">Steward communities in other cities can accompany new pilots through their first formation. Richmond can answer questions for Asheville. Asheville for Portland. The methodology transfers through conversation, not documentation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REMOTE -->
+<section class="remote-section">
+  <div class="section-inner">
+    <div class="remote-inner reveal">
+      <div class="section-label">Distributed circles</div>
+      <div class="section-title">Remote works differently.<br>It still works.</div>
+      <p class="body-text" style="margin-top:16px;">Distributed pools form around different asset classes: shared professional equipment, collectively purchased software licenses, group-owned vacation property, organizational lending circles. The relational gym still applies — practices work over video — but they take longer and require more intentional design.</p>
+      <p class="body-text" style="margin-top:16px;">If your circle is distributed, expect the formation path to take <strong>3–4 months rather than 6 weeks.</strong> Budget more time for async reflection between sessions. The threshold conversations work the same way; the history just builds more slowly. The result is the same: a group with enough shared relational knowledge to own something together and handle what comes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD CTA -->
+<section class="download-section">
+  <div class="download-inner">
+    <div class="dl-title reveal">The First Dinner Guide</div>
+    <p class="dl-sub reveal reveal-delay-1">A 2-page PDF: a check-in question, a talking piece format, one practice for the meal, and a closing that plants the next gathering. Free. No email required.</p>
+    <div class="reveal reveal-delay-2">
+      <span class="btn-disabled">Download PDF — coming soon</span>
+      <p style="margin-top:16px;font-size:13px;color:rgba(255,255,255,0.5);">In the meantime, <a href="index.html#join" style="color:rgba(255,255,255,0.7);">join the waitlist</a> and we'll send it when it's ready.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="index.html" class="footer-logo">steward<em>.</em></a>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="practices.html">Practices</a></li>
+    <li><a href="start.html">Start</a></li>
+    <li><a href="safety.html">Safety</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="commons-os.html">Commons OS</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Steward · A platform cooperative</div>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); });
+function toggleMenu() {
+  const ham = document.getElementById('hamburger');
+  const menu = document.getElementById('mobile-menu');
+  ham.classList.toggle('open');
+  menu.classList.toggle('open');
+  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+}
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

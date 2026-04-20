@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Steward</title>
+<meta name="description" content="Steward is a platform cooperative built by practitioners in organizational transformation, complexity thinking, and intentional community.">
+<meta property="og:title" content="About — Steward">
+<meta property="og:description" content="Built by people who live this way. Steward didn't start as a startup idea — it started as a question about why software didn't exist for what intentional communities already do.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1200&q=80">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232C2416'/><text x='16' y='23' font-family='serif' font-size='20' font-weight='400' text-anchor='middle' fill='%23C4622D'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5F0E8; --cream-dark: #EDE8DE; --earth: #2C2416; --earth-mid: #3D3222;
+  --terra: #C4622D; --terra-light: #D4743F; --sage: #4A6741;
+  --warm-gray: #9A9080; --warm-gray-light: #B5ADA0;
+  --border: rgba(44,36,22,0.12);
+  --ff-display: 'Fraunces', serif; --ff-body: 'DM Sans', sans-serif; --ff-mono: 'DM Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--ff-body); background: var(--cream); color: var(--earth); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E"); opacity: 0.025; pointer-events: none; z-index: 9999; }
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 20px 48px; transition: background 0.3s, padding 0.3s, border-color 0.3s; border-bottom: 0.5px solid transparent; }
+nav.scrolled { background: rgba(245,240,232,0.96); backdrop-filter: blur(12px); padding: 14px 48px; border-color: var(--border); }
+.nav-logo { font-family: var(--ff-display); font-size: 22px; font-weight: 400; letter-spacing: -0.5px; color: var(--earth); text-decoration: none; }
+.nav-logo em { color: var(--terra); font-style: italic; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { font-size: 13px; color: var(--warm-gray); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--earth); }
+.nav-links a.active { color: var(--terra); }
+.nav-cta { font-family: var(--ff-body); font-size: 13px; font-weight: 500; color: var(--cream); background: var(--earth); border: none; padding: 10px 22px; border-radius: 24px; cursor: pointer; transition: background 0.2s; text-decoration: none; }
+.nav-cta:hover { background: var(--terra); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+.hamburger span { display: block; width: 22px; height: 1.5px; background: var(--earth); transition: transform 0.25s, opacity 0.25s; }
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+.mobile-menu { display: none; position: fixed; inset: 0; top: 56px; background: rgba(245,240,232,0.98); backdrop-filter: blur(12px); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 32px; }
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-family: var(--ff-display); font-size: 28px; font-weight: 300; color: var(--earth); text-decoration: none; transition: color 0.2s; }
+.mobile-menu a:hover { color: var(--terra); }
+.mobile-menu .menu-cta { margin-top: 8px; font-family: var(--ff-body); font-size: 15px; font-weight: 500; color: #fff; background: var(--terra); padding: 14px 32px; border-radius: 10px; text-decoration: none; }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; } .reveal-delay-2 { transition-delay: 0.2s; } .reveal-delay-3 { transition-delay: 0.3s; }
+.section-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+.section-label { font-family: var(--ff-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--warm-gray); margin-bottom: 16px; }
+.section-title { font-family: var(--ff-display); font-size: clamp(32px, 4vw, 52px); font-weight: 300; letter-spacing: -2px; line-height: 1.05; color: var(--earth); margin-bottom: 20px; }
+.body-text { font-size: 16px; font-weight: 300; color: var(--warm-gray); line-height: 1.8; }
+.body-text strong { color: var(--earth); font-weight: 500; }
+
+/* HERO */
+.hero { background: var(--earth); padding: 160px 0 100px; position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1600&q=80'); background-size: cover; background-position: center; opacity: 0.15; }
+.hero-inner { max-width: 900px; margin: 0 auto; padding: 0 48px; position: relative; z-index: 1; }
+.hero-eyebrow { font-family: var(--ff-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,240,232,0.4); margin-bottom: 20px; }
+.hero h1 { font-family: var(--ff-display); font-size: clamp(44px, 6vw, 80px); font-weight: 300; letter-spacing: -3px; line-height: 1.0; color: var(--cream); margin-bottom: 28px; }
+.hero h1 em { font-style: italic; color: var(--terra-light); }
+.hero-sub { font-size: 18px; font-weight: 300; color: rgba(245,240,232,0.55); line-height: 1.7; max-width: 600px; }
+
+/* ORIGIN */
+.origin-section { padding: 100px 0; }
+.origin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.origin-img img { width: 100%; height: 480px; object-fit: cover; border-radius: 20px; display: block; }
+.origin-text { }
+.key-box { font-family: var(--ff-mono); font-size: 13px; color: var(--warm-gray); background: var(--cream-dark); border: 0.5px solid var(--border); border-radius: 8px; padding: 12px 16px; margin-bottom: 28px; line-height: 1.5; }
+
+/* TEAM */
+.team-section { padding: 100px 0; background: var(--cream-dark); }
+.team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 56px; }
+.team-card { background: white; border: 0.5px solid var(--border); border-radius: 20px; padding: 36px; }
+.team-portrait { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; display: block; margin-bottom: 20px; }
+.team-name { font-family: var(--ff-display); font-size: 24px; font-weight: 400; letter-spacing: -0.5px; color: var(--earth); margin-bottom: 4px; }
+.team-role { font-family: var(--ff-mono); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--terra); margin-bottom: 16px; }
+.team-bio { font-size: 14px; color: var(--warm-gray); line-height: 1.7; }
+.team-note { margin-top: 40px; padding: 20px 24px; background: var(--cream-dark); border: 0.5px solid var(--border); border-radius: 12px; font-size: 14px; color: var(--warm-gray); line-height: 1.65; font-style: italic; }
+
+/* COOPERATIVE */
+.coop-section { padding: 100px 0; background: var(--earth); }
+.coop-inner { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+.coop-title { font-family: var(--ff-display); font-size: clamp(32px, 4vw, 52px); font-weight: 300; letter-spacing: -2px; color: var(--cream); margin-bottom: 12px; line-height: 1.05; }
+.coop-sub { font-size: 16px; color: rgba(245,240,232,0.45); line-height: 1.65; margin-bottom: 56px; max-width: 560px; }
+.coop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.coop-col { background: rgba(245,240,232,0.06); border: 0.5px solid rgba(245,240,232,0.1); border-radius: 16px; padding: 28px; }
+.coop-col-label { font-family: var(--ff-mono); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(245,240,232,0.35); margin-bottom: 16px; }
+.coop-col-title { font-family: var(--ff-display); font-size: 20px; font-weight: 400; color: var(--cream); margin-bottom: 14px; font-style: italic; }
+.coop-col-body { font-size: 14px; color: rgba(245,240,232,0.55); line-height: 1.7; }
+
+/* OWNERSHIP */
+.ownership-section { padding: 80px 0; background: var(--cream-dark); }
+.ownership-inner { max-width: 800px; }
+.own-bar-wrap { display: flex; flex-direction: column; gap: 16px; margin: 40px 0; }
+.own-bar-row { display: grid; grid-template-columns: 200px 1fr 80px; gap: 16px; align-items: center; }
+.own-bar-label { font-size: 14px; color: var(--earth); }
+.own-bar-track { background: var(--border); border-radius: 4px; height: 8px; overflow: hidden; }
+.own-bar-fill { height: 100%; border-radius: 4px; background: var(--terra); transition: width 1.2s ease; }
+.own-bar-pct { font-family: var(--ff-mono); font-size: 13px; color: var(--terra); text-align: right; }
+.own-note { font-size: 14px; color: var(--warm-gray); line-height: 1.65; }
+
+/* NEVER */
+.never-section { padding: 80px 0; }
+.never-grid { display: flex; flex-direction: column; gap: 0; margin-top: 48px; max-width: 720px; }
+.never-item { display: flex; gap: 20px; align-items: flex-start; padding: 24px 0; border-bottom: 0.5px solid var(--border); }
+.never-item:first-child { border-top: 0.5px solid var(--border); }
+.never-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--terra); flex-shrink: 0; margin-top: 7px; }
+.never-text { font-size: 16px; color: var(--earth); line-height: 1.6; }
+
+/* LIMICELIA */
+.limicelia-section { padding: 100px 0; background: var(--cream-dark); }
+.lim-grid { display: grid; grid-template-columns: 1fr 380px; gap: 80px; align-items: center; }
+.lim-img img { width: 100%; height: 380px; object-fit: cover; border-radius: 16px; display: block; }
+.lim-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 24px; font-size: 14px; color: var(--terra); text-decoration: none; font-weight: 500; transition: gap 0.2s; }
+.lim-link:hover { gap: 10px; }
+
+/* CONTACT */
+.contact-section { padding: 80px 0; background: var(--terra); }
+.contact-inner { max-width: 680px; margin: 0 auto; padding: 0 48px; text-align: center; }
+.contact-title { font-family: var(--ff-display); font-size: clamp(28px, 4vw, 44px); font-weight: 300; letter-spacing: -1.5px; color: white; margin-bottom: 16px; }
+.contact-sub { font-size: 16px; color: rgba(255,255,255,0.7); line-height: 1.65; margin-bottom: 32px; }
+.contact-email { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; color: white; text-decoration: none; background: rgba(255,255,255,0.2); border: 0.5px solid rgba(255,255,255,0.3); padding: 14px 28px; border-radius: 10px; transition: background 0.2s; }
+.contact-email:hover { background: rgba(255,255,255,0.3); }
+
+footer { background: var(--earth); padding: 40px 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; border-top: 0.5px solid rgba(245,240,232,0.08); }
+.footer-logo { font-family: var(--ff-display); font-size: 20px; font-weight: 400; color: var(--cream); text-decoration: none; }
+.footer-logo em { color: var(--terra); font-style: italic; }
+.footer-links { display: flex; gap: 24px; list-style: none; flex-wrap: wrap; }
+.footer-links a { font-size: 12px; color: rgba(245,240,232,0.4); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--cream); }
+.footer-copy { font-size: 11px; color: rgba(245,240,232,0.2); }
+
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; } nav.scrolled { padding: 12px 24px; }
+  .nav-links { display: none; } #nav-cta-desktop { display: none; } .hamburger { display: flex; }
+  .section-inner, .hero-inner, .coop-inner, .contact-inner { padding: 0 24px; }
+  .origin-grid { grid-template-columns: 1fr; gap: 40px; }
+  .origin-img { order: -1; }
+  .origin-img img { height: 280px; }
+  .team-grid { grid-template-columns: 1fr; }
+  .coop-grid { grid-template-columns: 1fr; }
+  .lim-grid { grid-template-columns: 1fr; }
+  .lim-img { order: -1; }
+  .lim-img img { height: 260px; }
+  .own-bar-row { grid-template-columns: 140px 1fr 60px; }
+  footer { flex-direction: column; padding: 32px 24px; }
+}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a href="index.html" class="nav-logo">steward<em>.</em></a>
+  <ul class="nav-links">
+    <li><a href="index.html#game">How it works</a></li>
+    <li><a href="practices.html">Practices</a></li>
+    <li><a href="safety.html">Safety</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="commons-os.html" style="color:var(--terra);">Commons OS</a></li>
+  </ul>
+  <a href="index.html#join" class="nav-cta" id="nav-cta-desktop">Start a pool</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html#game" onclick="toggleMenu()">How it works</a>
+  <a href="practices.html" onclick="toggleMenu()">Practices</a>
+  <a href="safety.html" onclick="toggleMenu()">Safety</a>
+  <a href="about.html" class="active" onclick="toggleMenu()">About</a>
+  <a href="commons-os.html" onclick="toggleMenu()" style="color:var(--terra);">Commons OS</a>
+  <a href="index.html#join" class="menu-cta" onclick="toggleMenu()">Start a pool →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Who we are</div>
+    <h1>Built by people<br>who <em>live this way.</em></h1>
+    <p class="hero-sub">Steward didn't start as a startup idea. It started as a question: why doesn't software exist for what intentional communities already do? Everything since has been an attempt to answer that honestly.</p>
+  </div>
+</section>
+
+<!-- ORIGIN -->
+<section class="origin-section">
+  <div class="section-inner">
+    <div class="origin-grid">
+      <div class="origin-img reveal">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&q=80" alt="People gathered around a table sharing a meal — the original technology of trust" loading="lazy">
+      </div>
+      <div class="origin-text reveal reveal-delay-2">
+        <div class="section-label">The origin</div>
+        <div class="section-title">A key box on a wall started this.</div>
+        <div class="key-box">Google Calendar + a shared spreadsheet + a physical key box. How Twin Oaks — a decades-old intentional community — manages shared vehicles for dozens of people.</div>
+        <p class="body-text">That gap — between the sophistication of what intentional communities have figured out about shared living and the complete absence of software designed for them — is where Steward begins.</p>
+        <p class="body-text" style="margin-top:16px;">The question isn't really about cars. It's about what becomes possible when trust is the foundation rather than the exception. And about why, in 2026, nobody had built infrastructure for that yet.</p>
+        <p class="body-text" style="margin-top:16px;"><strong>Commercial platforms are designed for transactions between strangers. Steward is designed for relationships between people who intend to stay in each other's lives.</strong> That's a completely different product — and it required building from a completely different starting point.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">The team</div>
+      <div class="section-title">Practitioners, not pitch-deck founders.</div>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80" alt="BK" class="team-portrait" loading="lazy">
+        <div class="team-name">BK</div>
+        <div class="team-role">Co-founder · Organizational Accompaniment</div>
+        <p class="team-bio">BK works at the intersection of complexity thinking and organizational change. A practitioner in Warm Data Labs, Sociocracy, and somatic facilitation, they have accompanied organizations through structural transformation across the US and internationally. Based in Richmond, Virginia.</p>
+      </div>
+      <div class="team-card reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80" alt="Carol" class="team-portrait" loading="lazy">
+        <div class="team-name">Carol</div>
+        <div class="team-role">Co-founder · Relational Practice</div>
+        <p class="team-bio">Carol brings decades of experience in somatic psychology, facilitation, and intentional community. Her work focuses on the intersection of body-based practice and collective intelligence — what it means to make decisions together from a place of genuine presence. Based in the San Francisco Bay Area.</p>
+      </div>
+      <div class="team-card reveal reveal-delay-3">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80" alt="Albert" class="team-portrait" loading="lazy">
+        <div class="team-name">Albert</div>
+        <div class="team-role">Co-founder · Systems & Product</div>
+        <p class="team-bio">Albert has built technology for cooperative organizations for fifteen years. He thinks of software as governance infrastructure — the choices embedded in a product design are always political choices. Steward is his attempt to build a product that is honest about that.</p>
+      </div>
+    </div>
+    <p class="team-note reveal">Steward is advised by practitioners in cooperative law, community land trust development, insurance product design, and intentional community governance. We list advisors by name only with their permission — reach out if you want to be introduced.</p>
+  </div>
+</section>
+
+<!-- COOPERATIVE FORM -->
+<section class="coop-section">
+  <div class="coop-inner">
+    <div class="reveal">
+      <div class="coop-title">The organizational form<br><em>is</em> the ethics.</div>
+      <p class="coop-sub">Culture changes when leadership changes. Structure doesn't. Steward is a platform cooperative — owned in part by the communities that use it — because that's the only form that makes the ethics enforceable rather than aspirational.</p>
+    </div>
+    <div class="coop-grid">
+      <div class="coop-col reveal reveal-delay-1">
+        <div class="coop-col-label">What we inherit</div>
+        <div class="coop-col-title">180 years of proof</div>
+        <p class="coop-col-body">The Rochdale Pioneers figured out in 1844 that organizations owned by their members behave differently than organizations owned by investors. We're not inventing this. We're applying a 180-year-old organizational technology to infrastructure that didn't exist in 1844. The cooperative tradition is the lineage. We're a branch of it.</p>
+      </div>
+      <div class="coop-col reveal reveal-delay-2">
+        <div class="coop-col-label">What we add</div>
+        <div class="coop-col-title">Platform cooperative</div>
+        <p class="coop-col-body">Platform cooperatives are cooperatives built on digital infrastructure — Loomio, Up.coop, the Drivers Cooperative, Stocksy. Steward adds a layer: the communities whose relational labor built the trust network have governance rights, not just membership rights. The people who generate the value own the platform that captures it.</p>
+      </div>
+      <div class="coop-col reveal reveal-delay-3">
+        <div class="coop-col-label">What we invert</div>
+        <div class="coop-col-title">Success = less dependency</div>
+        <p class="coop-col-body">Every other platform in this space is designed to maximize engagement, which means maximizing dependency. Steward's success metric is communities that need us less over time. That runs directly counter to VC logic. We're structured as a cooperative specifically because that structure enforces this inversion — no investor can change it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OWNERSHIP -->
+<section class="ownership-section">
+  <div class="section-inner">
+    <div class="ownership-inner reveal">
+      <div class="section-label">Ownership structure</div>
+      <div class="section-title">Owned by the people<br>who use it.</div>
+      <div class="own-bar-wrap">
+        <div class="own-bar-row">
+          <div class="own-bar-label">Member-owned</div>
+          <div class="own-bar-track"><div class="own-bar-fill" style="width:40%;"></div></div>
+          <div class="own-bar-pct">40%</div>
+        </div>
+        <div class="own-bar-row">
+          <div class="own-bar-label">Worker-owned</div>
+          <div class="own-bar-track"><div class="own-bar-fill" style="width:25%;"></div></div>
+          <div class="own-bar-pct">25%</div>
+        </div>
+        <div class="own-bar-row">
+          <div class="own-bar-label">Founding stewards</div>
+          <div class="own-bar-track"><div class="own-bar-fill" style="width:20%;"></div></div>
+          <div class="own-bar-pct">20%</div>
+        </div>
+        <div class="own-bar-row">
+          <div class="own-bar-label">Resilience fund</div>
+          <div class="own-bar-track"><div class="own-bar-fill" style="width:15%;"></div></div>
+          <div class="own-bar-pct">15%</div>
+        </div>
+      </div>
+      <p class="own-note">Member ownership vests as communities grow. The resilience fund is held for underserved communities who need the platform most and can afford it least. The goal is majority member ownership within five years.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE'LL NEVER DO -->
+<section class="never-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Structural commitments</div>
+      <div class="section-title">Five things Steward<br>will never do.</div>
+      <p style="font-size:16px;font-weight:300;color:var(--warm-gray);line-height:1.7;max-width:560px;margin-top:12px;">These aren't values statements. They're structural constraints enforced by the cooperative form and the membership agreement. No future leadership can change them without a full member vote.</p>
+    </div>
+    <div class="never-grid">
+      <div class="never-item reveal reveal-delay-1">
+        <div class="never-dot"></div>
+        <p class="never-text">Sell, license, or use your relational data for any purpose other than operating the platform for you</p>
+      </div>
+      <div class="never-item reveal reveal-delay-2">
+        <div class="never-dot"></div>
+        <p class="never-text">Accept investment that requires financial returns incompatible with cooperative ownership</p>
+      </div>
+      <div class="never-item reveal reveal-delay-3">
+        <div class="never-dot"></div>
+        <p class="never-text">Add trust scores, algorithmic ratings, or any system that converts relational history into a number</p>
+      </div>
+      <div class="never-item reveal">
+        <div class="never-dot"></div>
+        <p class="never-text">Charge communities more as they grow stronger, or design features that create dependency rather than capacity</p>
+      </div>
+      <div class="never-item reveal">
+        <div class="never-dot"></div>
+        <p class="never-text">Prioritize platform growth over the health of the communities that make the platform worth building</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIMICELIA -->
+<section class="limicelia-section">
+  <div class="section-inner">
+    <div class="lim-grid">
+      <div class="reveal">
+        <div class="section-label">Our roots</div>
+        <div class="section-title">Limicelia</div>
+        <p class="body-text">Limicelia is an organizational accompaniment consultancy founded by BK and Carol. It's where the methodology underlying Steward was first practiced — with organizations navigating structural transformation, distributed governance, and the slow work of building cultures that hold.</p>
+        <p class="body-text" style="margin-top:16px;">Steward is what happens when that methodology gets infrastructure. Limicelia accompanies the first Steward communities through formation — not as a dependency, but as a resource that helps communities build their own facilitation capacity until they don't need it anymore.</p>
+        <p class="body-text" style="margin-top:16px;"><strong>That relationship — accompaniment toward independence — is the ethic that runs through everything.</strong> We're not building a platform you rely on forever. We're building infrastructure that helps you build something that outlasts the platform.</p>
+        <a href="#contact" class="lim-link">Learn more about Limicelia →</a>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="lim-img">
+          <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&q=80" alt="Two people in collaborative conversation — the work of accompaniment" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-title reveal">Let's talk.</div>
+    <p class="contact-sub reveal reveal-delay-1">If you're a practitioner, a cooperative lawyer, an insurer thinking about co-ownership products, an intentional community looking for a pilot, or a city that wants to host a Steward cohort — we want to hear from you.</p>
+    <a href="mailto:hello@steward.app" class="contact-email reveal reveal-delay-2">hello@steward.app →</a>
+  </div>
+</section>
+
+<footer>
+  <a href="index.html" class="footer-logo">steward<em>.</em></a>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="practices.html">Practices</a></li>
+    <li><a href="start.html">Start</a></li>
+    <li><a href="safety.html">Safety</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="commons-os.html">Commons OS</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Steward · A platform cooperative</div>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); });
+function toggleMenu() {
+  const ham = document.getElementById('hamburger');
+  const menu = document.getElementById('mobile-menu');
+  ham.classList.toggle('open');
+  menu.classList.toggle('open');
+  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+}
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

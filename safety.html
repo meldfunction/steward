@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safety & Legal Structure — Steward</title>
+<meta name="description" content="Co-ownership insurance, legal structure, financial protection, and the repair-before-escalation protocol. How Steward protects people who share things that matter.">
+<meta property="og:title" content="Safety & Legal Structure — Steward">
+<meta property="og:description" content="Safe enough to take real risks. Legal, financial, and relational protection for co-ownership among trusted circles.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=80">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232C2416'/><text x='16' y='23' font-family='serif' font-size='20' font-weight='400' text-anchor='middle' fill='%23C4622D'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5F0E8; --cream-dark: #EDE8DE; --earth: #2C2416; --earth-mid: #3D3222;
+  --terra: #C4622D; --terra-light: #D4743F; --sage: #4A6741;
+  --warm-gray: #9A9080; --warm-gray-light: #B5ADA0;
+  --border: rgba(44,36,22,0.12);
+  --ff-display: 'Fraunces', serif; --ff-body: 'DM Sans', sans-serif; --ff-mono: 'DM Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--ff-body); background: var(--cream); color: var(--earth); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E"); opacity: 0.025; pointer-events: none; z-index: 9999; }
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 20px 48px; transition: background 0.3s, padding 0.3s, border-color 0.3s; border-bottom: 0.5px solid transparent; }
+nav.scrolled { background: rgba(245,240,232,0.96); backdrop-filter: blur(12px); padding: 14px 48px; border-color: var(--border); }
+.nav-logo { font-family: var(--ff-display); font-size: 22px; font-weight: 400; letter-spacing: -0.5px; color: var(--earth); text-decoration: none; }
+.nav-logo em { color: var(--terra); font-style: italic; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { font-size: 13px; color: var(--warm-gray); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--earth); }
+.nav-links a.active { color: var(--terra); }
+.nav-cta { font-family: var(--ff-body); font-size: 13px; font-weight: 500; color: var(--cream); background: var(--earth); border: none; padding: 10px 22px; border-radius: 24px; cursor: pointer; transition: background 0.2s; text-decoration: none; }
+.nav-cta:hover { background: var(--terra); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+.hamburger span { display: block; width: 22px; height: 1.5px; background: var(--earth); transition: transform 0.25s, opacity 0.25s; }
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+.mobile-menu { display: none; position: fixed; inset: 0; top: 56px; background: rgba(245,240,232,0.98); backdrop-filter: blur(12px); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 32px; }
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-family: var(--ff-display); font-size: 28px; font-weight: 300; color: var(--earth); text-decoration: none; transition: color 0.2s; }
+.mobile-menu a:hover { color: var(--terra); }
+.mobile-menu .menu-cta { margin-top: 8px; font-family: var(--ff-body); font-size: 15px; font-weight: 500; color: #fff; background: var(--terra); padding: 14px 32px; border-radius: 10px; text-decoration: none; }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; } .reveal-delay-2 { transition-delay: 0.2s; } .reveal-delay-3 { transition-delay: 0.3s; } .reveal-delay-4 { transition-delay: 0.4s; }
+.section-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+.section-label { font-family: var(--ff-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--warm-gray); margin-bottom: 16px; }
+.section-title { font-family: var(--ff-display); font-size: clamp(32px, 4vw, 52px); font-weight: 300; letter-spacing: -2px; line-height: 1.05; color: var(--earth); margin-bottom: 20px; }
+
+/* HERO */
+.hero { padding: 160px 0 100px; background: var(--cream); }
+.hero-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.hero-eyebrow { font-family: var(--ff-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--warm-gray); margin-bottom: 20px; }
+.hero h1 { font-family: var(--ff-display); font-size: clamp(44px, 5.5vw, 72px); font-weight: 300; letter-spacing: -3px; line-height: 1.0; color: var(--earth); margin-bottom: 24px; }
+.hero h1 em { font-style: italic; color: var(--terra); }
+.hero-sub { font-size: 18px; font-weight: 300; color: var(--warm-gray); line-height: 1.7; max-width: 480px; }
+.hero-img img { width: 100%; height: 500px; object-fit: cover; border-radius: 20px; display: block; }
+
+/* PROTECTION CARDS */
+.protection-section { padding: 100px 0; background: var(--cream-dark); }
+.protection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 56px; }
+.prot-card { border-radius: 20px; padding: 36px; }
+.prot-icon { font-size: 32px; margin-bottom: 20px; display: block; }
+.prot-name { font-family: var(--ff-display); font-size: 26px; font-weight: 400; letter-spacing: -0.5px; color: var(--earth); margin-bottom: 12px; }
+.prot-problem-label { font-family: var(--ff-mono); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--warm-gray); margin-bottom: 8px; margin-top: 20px; }
+.prot-problem { font-size: 14px; color: var(--warm-gray); line-height: 1.7; font-style: italic; }
+.prot-solution-label { font-family: var(--ff-mono); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--sage); margin-bottom: 8px; margin-top: 16px; }
+.prot-solution { font-size: 14px; color: var(--earth); line-height: 1.7; }
+.prot-solution strong { font-weight: 500; }
+
+/* COVERAGE TABLE */
+.coverage-section { padding: 100px 0; background: var(--earth); }
+.coverage-inner { max-width: 900px; margin: 0 auto; padding: 0 48px; }
+.cov-title { font-family: var(--ff-display); font-size: clamp(32px, 4vw, 48px); font-weight: 300; letter-spacing: -2px; color: var(--cream); margin-bottom: 12px; }
+.cov-sub { font-size: 15px; color: rgba(245,240,232,0.45); line-height: 1.65; margin-bottom: 48px; }
+.cov-table { width: 100%; border-collapse: collapse; }
+.cov-table th { font-family: var(--ff-mono); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(245,240,232,0.35); padding: 12px 16px; text-align: left; border-bottom: 0.5px solid rgba(245,240,232,0.1); }
+.cov-table td { padding: 16px 16px; font-size: 14px; border-bottom: 0.5px solid rgba(245,240,232,0.07); vertical-align: top; line-height: 1.5; }
+.cov-table tr:last-child td { border-bottom: none; }
+.cov-table td:first-child { color: rgba(245,240,232,0.75); }
+.cov-yes { color: #7EC87E; font-weight: 500; }
+.cov-no { color: rgba(245,240,232,0.35); }
+.cov-process { color: var(--terra-light); }
+.cov-table td:last-child { color: rgba(245,240,232,0.45); font-size: 13px; }
+
+/* EXIT PROTOCOL */
+.exit-section { padding: 100px 0; }
+.exit-timeline { margin-top: 56px; display: flex; flex-direction: column; gap: 0; }
+.exit-step { display: grid; grid-template-columns: 160px 1fr; gap: 40px; align-items: start; padding: 40px 0; border-top: 0.5px solid var(--border); }
+.exit-step:last-child { border-bottom: 0.5px solid var(--border); }
+.exit-day { font-family: var(--ff-mono); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--terra); }
+.exit-title { font-family: var(--ff-display); font-size: 24px; font-weight: 400; letter-spacing: -0.5px; color: var(--earth); margin-bottom: 10px; }
+.exit-desc { font-size: 15px; font-weight: 300; color: var(--warm-gray); line-height: 1.7; }
+
+/* INSURANCE GAP */
+.gap-section { padding: 100px 0; background: var(--cream-dark); }
+.gap-grid { display: grid; grid-template-columns: 1fr 380px; gap: 64px; align-items: center; }
+.gap-img img { width: 100%; height: 360px; object-fit: cover; border-radius: 16px; display: block; }
+.gap-title { font-family: var(--ff-display); font-size: clamp(28px, 3.5vw, 44px); font-weight: 300; letter-spacing: -1.5px; color: var(--earth); margin-bottom: 20px; line-height: 1.1; }
+.gap-body { font-size: 15px; font-weight: 300; color: var(--warm-gray); line-height: 1.8; }
+.gap-body + .gap-body { margin-top: 16px; }
+.gap-body strong { color: var(--earth); font-weight: 500; }
+.gap-note { margin-top: 24px; padding: 16px 20px; background: white; border: 0.5px solid var(--border); border-radius: 12px; font-size: 13px; color: var(--warm-gray); line-height: 1.65; }
+
+footer { background: var(--earth); padding: 40px 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; border-top: 0.5px solid rgba(245,240,232,0.08); }
+.footer-logo { font-family: var(--ff-display); font-size: 20px; font-weight: 400; color: var(--cream); text-decoration: none; }
+.footer-logo em { color: var(--terra); font-style: italic; }
+.footer-links { display: flex; gap: 24px; list-style: none; flex-wrap: wrap; }
+.footer-links a { font-size: 12px; color: rgba(245,240,232,0.4); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--cream); }
+.footer-copy { font-size: 11px; color: rgba(245,240,232,0.2); }
+
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; } nav.scrolled { padding: 12px 24px; }
+  .nav-links { display: none; } #nav-cta-desktop { display: none; } .hamburger { display: flex; }
+  .section-inner, .hero-inner, .coverage-inner { padding: 0 24px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; padding-top: 120px; }
+  .hero-img { order: -1; }
+  .hero-img img { height: 280px; }
+  .protection-grid { grid-template-columns: 1fr; }
+  .gap-grid { grid-template-columns: 1fr; }
+  .exit-step { grid-template-columns: 1fr; gap: 8px; }
+  .cov-table th:last-child, .cov-table td:last-child { display: none; }
+  footer { flex-direction: column; padding: 32px 24px; }
+}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a href="index.html" class="nav-logo">steward<em>.</em></a>
+  <ul class="nav-links">
+    <li><a href="index.html#game">How it works</a></li>
+    <li><a href="practices.html">Practices</a></li>
+    <li><a href="safety.html" class="active">Safety</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="commons-os.html" style="color:var(--terra);">Commons OS</a></li>
+  </ul>
+  <a href="index.html#join" class="nav-cta" id="nav-cta-desktop">Start a pool</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html#game" onclick="toggleMenu()">How it works</a>
+  <a href="practices.html" onclick="toggleMenu()">Practices</a>
+  <a href="safety.html" class="active" onclick="toggleMenu()">Safety</a>
+  <a href="about.html" onclick="toggleMenu()">About</a>
+  <a href="commons-os.html" onclick="toggleMenu()" style="color:var(--terra);">Commons OS</a>
+  <a href="index.html#join" class="menu-cta" onclick="toggleMenu()">Start a pool →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow reveal">Protection</div>
+      <h1 class="reveal reveal-delay-1">Safe enough<br>to take <em>real</em><br>risks.</h1>
+      <p class="hero-sub reveal reveal-delay-2">The relational infrastructure makes deep sharing possible. That requires real protection — legal, financial, and relational. Not fine print. Care made visible.</p>
+    </div>
+    <div class="hero-img reveal reveal-delay-2">
+      <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=900&q=80" alt="Person at a desk reviewing documents — the infrastructure of shared agreements" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- FOUR PROTECTION LAYERS -->
+<section class="protection-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Four layers of protection</div>
+      <div class="section-title">The structure handles<br>what relationships shouldn't have to.</div>
+    </div>
+    <div class="protection-grid">
+      <div class="prot-card reveal reveal-delay-1" style="background:#E6F1FB;">
+        <span class="prot-icon">⚖</span>
+        <div class="prot-name">Legal ownership structure</div>
+        <div class="prot-problem-label">The gap</div>
+        <p class="prot-problem">"We own it together" is not a legal fact unless structured. Without legal structure, one person's name is on the title — and everyone else has zero legal standing if something goes wrong.</p>
+        <div class="prot-solution-label">What Steward provides</div>
+        <p class="prot-solution">For assets under $5,000, the platform generates a co-ownership agreement. For vehicles and high-value assets, it guides formation of a <strong>multi-member LLC in about 20 minutes.</strong> The vehicle is titled to the LLC. Every member has a defined ownership share. Legal structure is generated at pool formation — not as an afterthought when things go wrong.</p>
+      </div>
+      <div class="prot-card reveal reveal-delay-2" style="background:#EAF3DE;">
+        <span class="prot-icon">◎</span>
+        <div class="prot-name">Co-ownership insurance</div>
+        <div class="prot-problem-label">The gap</div>
+        <p class="prot-problem">Standard personal auto policies don't cover vehicles with multiple unrelated owners. Standard renter's or homeowner's policies don't cover shared tools across households. This gap is real and almost nobody knows about it.</p>
+        <div class="prot-solution-label">What Steward provides</div>
+        <p class="prot-solution">A co-ownership insurance product built specifically for Steward pools. <strong>Every pool that forms is automatically enrolled.</strong> Premium is based on asset value and use frequency — never on your relational data. Damage claims go through the platform's condition log, not through a claims adjuster who's never met any of you.</p>
+      </div>
+      <div class="prot-card reveal reveal-delay-3" style="background:#FAEEDA;">
+        <span class="prot-icon">◈</span>
+        <div class="prot-name">Financial structure</div>
+        <div class="prot-problem-label">The gap</div>
+        <p class="prot-problem">The most common cause of co-ownership failure isn't conflict — it's financial surprise. One major repair. One person who can't pay their share. One member who wants to exit with no agreed formula.</p>
+        <div class="prot-solution-label">What Steward provides</div>
+        <p class="prot-solution">Every pool maintains a <strong>shared maintenance reserve</strong> — a small monthly contribution from all members. A depreciation formula is agreed at pool formation so exit buyout is never a negotiation. A 60-day exit window gives the group time to find a replacement before anyone is overexposed. Financial surprises are design failures. We've designed them out.</p>
+      </div>
+      <div class="prot-card reveal reveal-delay-4" style="background:#FAECE7;">
+        <span class="prot-icon">◇</span>
+        <div class="prot-name">Repair before escalation</div>
+        <div class="prot-problem-label">The gap</div>
+        <p class="prot-problem">Legal structures are designed to resolve disputes, not preserve relationships. The moment you activate a legal agreement against someone you co-own something with, you've likely lost the thing you were trying to protect.</p>
+        <div class="prot-solution-label">What Steward provides</div>
+        <p class="prot-solution">A sequenced conflict response. When something goes wrong, the app offers the relational path first: NVC structure, a restorative circle, Way of Council. <strong>The legal agreement is always the last resort</strong> — surfaced only after the relational path has been genuinely attempted. No algorithm decides when legal is triggered. That decision belongs to the people involved.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COVERAGE TABLE -->
+<section class="coverage-section">
+  <div class="coverage-inner">
+    <div class="reveal">
+      <div class="cov-title">Honest coverage.</div>
+      <p class="cov-sub">We'd rather tell you what's not covered than have you find out at the wrong moment.</p>
+    </div>
+    <table class="cov-table reveal reveal-delay-1">
+      <thead>
+        <tr>
+          <th>Situation</th>
+          <th>Status</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Accidental damage during authorized use</td><td class="cov-yes">Covered</td><td>Via co-ownership policy; condition log establishes baseline</td></tr>
+        <tr><td>Theft</td><td class="cov-yes">Covered</td><td>All named co-owners covered under the pool policy</td></tr>
+        <tr><td>Normal wear and tear</td><td class="cov-no">Not covered</td><td>Expected and pre-priced in the depreciation formula</td></tr>
+        <tr><td>Damage by unauthorized driver</td><td class="cov-no">Not covered</td><td>Pool agreement defines authorized drivers at formation</td></tr>
+        <tr><td>Member exit mid-year</td><td class="cov-process">Handled by structure</td><td>60-day buyout window + maintenance reserve</td></tr>
+        <tr><td>Disagreement over repair cost</td><td class="cov-process">Process, not insurance</td><td>Condition log + repair-before-escalation protocol applies</td></tr>
+        <tr><td>Pool dissolution</td><td class="cov-process">Handled by structure</td><td>Pre-agreed depreciation formula. Legal structure auto-winds down.</td></tr>
+        <tr><td>Legal dispute between members</td><td class="cov-process">Last resort only</td><td>Platform surfaces relational path first, always</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- EXIT PROTOCOL -->
+<section class="exit-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">The exit protocol</div>
+      <div class="section-title">Leaving a pool shouldn't<br>end a friendship.</div>
+      <p style="font-size:17px;font-weight:300;color:var(--warm-gray);line-height:1.7;max-width:540px;margin-top:12px;">The hardest part of co-ownership design is the exit. We've thought about it more carefully than anything else in the platform.</p>
+    </div>
+    <div class="exit-timeline">
+      <div class="exit-step reveal">
+        <div class="exit-day">Day 1<br>Notice period</div>
+        <div>
+          <div class="exit-title">Member notifies the group</div>
+          <p class="exit-desc">The platform surfaces the pool's relational history and the pre-agreed exit terms. No surprises — every member saw these terms when the pool formed. The notice period is 30 days minimum. The group has time to respond before anything financial moves.</p>
+        </div>
+      </div>
+      <div class="exit-step reveal reveal-delay-1">
+        <div class="exit-day">Days 1–14<br>Valuation</div>
+        <div>
+          <div class="exit-title">Asset value calculated</div>
+          <p class="exit-desc">Asset value is calculated using the pre-agreed depreciation formula set at pool formation. No negotiation. No dispute about the number. The formula was designed together — typically straight-line depreciation over expected asset life. The number is the number.</p>
+        </div>
+      </div>
+      <div class="exit-step reveal reveal-delay-2">
+        <div class="exit-day">Days 15–60<br>Replacement window</div>
+        <div>
+          <div class="exit-title">Group finds a path forward</div>
+          <p class="exit-desc">Existing members have first right to increase their ownership share. If they pass, the group can propose a replacement co-owner — someone already in the Steward community with shared relational history. The platform facilitates the introduction and runs a consent round on the new member. The relationship matters as much as the financial fit.</p>
+        </div>
+      </div>
+      <div class="exit-step reveal reveal-delay-3">
+        <div class="exit-day">Day 60<br>Clean exit</div>
+        <div>
+          <div class="exit-title">Transfer, documents, continuity</div>
+          <p class="exit-desc">Buyout transferred. LLC membership updated automatically. Legal documents generated. The exiting member is no longer financially exposed. The friendship has the best possible chance of surviving because the structure did what structures are supposed to do: handle the logistics so the relationship doesn't have to.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSURANCE GAP -->
+<section class="gap-section">
+  <div class="section-inner">
+    <div class="gap-grid">
+      <div class="reveal">
+        <div class="gap-title">The insurance gap is real — and we're building across it.</div>
+        <p class="gap-body">No insurer has yet built a co-ownership product for 2–6 people sharing a personal asset in a trust relationship. The market for it is large — anyone who has ever thought "I wish I could share this" and didn't because they couldn't figure out how to make it safe.</p>
+        <p class="gap-body">We're building this product in partnership with insurers who understand what we're doing. <strong>Until the dedicated product launches, early pools operate under our founding member group policy.</strong> We will be transparent about the transition — timing, terms, and any cost differences.</p>
+        <div class="gap-note">Early members help us design the right product. If you have experience in insurance product development or cooperative finance, <a href="about.html#contact" style="color:var(--terra);text-decoration:none;">we want to hear from you.</a></div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="gap-img">
+          <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&q=80" alt="Two people shaking hands — a shared agreement between people who trust each other" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="index.html" class="footer-logo">steward<em>.</em></a>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="practices.html">Practices</a></li>
+    <li><a href="start.html">Start</a></li>
+    <li><a href="safety.html">Safety</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="commons-os.html">Commons OS</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Steward · A platform cooperative</div>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); });
+function toggleMenu() {
+  const ham = document.getElementById('hamburger');
+  const menu = document.getElementById('mobile-menu');
+  ham.classList.toggle('open');
+  menu.classList.toggle('open');
+  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+}
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

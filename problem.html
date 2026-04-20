@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Problem — Steward</title>
+<meta name="description" content="The evidence-based case for why co-ownership infrastructure needs to exist. Idle assets, manufactured isolation, the loneliness economy, and what the data actually shows.">
+<meta property="og:title" content="The Problem — Steward">
+<meta property="og:description" content="The average car sits idle 95% of the time. Loneliness is now a public health epidemic. This is not an accident. This is a design.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://images.unsplash.com/photo-1449844908441-8829872d2607?w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1449844908441-8829872d2607?w=1200&q=80">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232C2416'/><text x='16' y='23' font-family='serif' font-size='20' font-weight='400' text-anchor='middle' fill='%23C4622D'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5F0E8; --cream-dark: #EDE8DE; --earth: #2C2416; --earth-mid: #3D3222;
+  --terra: #C4622D; --terra-light: #D4743F; --sage: #4A6741;
+  --warm-gray: #9A9080; --warm-gray-light: #B5ADA0;
+  --border: rgba(44,36,22,0.12);
+  --ff-display: 'Fraunces', serif; --ff-body: 'DM Sans', sans-serif; --ff-mono: 'DM Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--ff-body); background: var(--cream); color: var(--earth); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E"); opacity: 0.025; pointer-events: none; z-index: 9999; }
+#progress-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--terra); z-index: 1001; transition: width 0.1s linear; }
+nav { position: fixed; top: 3px; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 20px 48px; transition: background 0.3s, padding 0.3s, border-color 0.3s; border-bottom: 0.5px solid transparent; }
+nav.scrolled { background: rgba(245,240,232,0.96); backdrop-filter: blur(12px); padding: 14px 48px; border-color: var(--border); }
+.nav-logo { font-family: var(--ff-display); font-size: 22px; font-weight: 400; letter-spacing: -0.5px; color: var(--earth); text-decoration: none; }
+.nav-logo em { color: var(--terra); font-style: italic; }
+.nav-back { font-size: 13px; color: var(--warm-gray); text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
+.nav-back:hover { color: var(--earth); }
+.nav-cta { font-family: var(--ff-body); font-size: 13px; font-weight: 500; color: var(--cream); background: var(--earth); border: none; padding: 10px 22px; border-radius: 24px; cursor: pointer; transition: background 0.2s; text-decoration: none; }
+.nav-cta:hover { background: var(--terra); }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; } .reveal-delay-2 { transition-delay: 0.2s; } .reveal-delay-3 { transition-delay: 0.3s; }
+.content { max-width: 760px; margin: 0 auto; padding: 0 48px; }
+
+/* HERO */
+.hero { background: var(--earth); padding: 160px 0 80px; position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1449844908441-8829872d2607?w=1600&q=80'); background-size: cover; background-position: center top; opacity: 0.25; }
+.hero-content { max-width: 760px; margin: 0 auto; padding: 0 48px; position: relative; z-index: 1; }
+.hero-eyebrow { font-family: var(--ff-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,240,232,0.4); margin-bottom: 20px; }
+.hero h1 { font-family: var(--ff-display); font-size: clamp(44px, 6vw, 76px); font-weight: 300; letter-spacing: -3px; line-height: 1.0; color: var(--cream); margin-bottom: 32px; }
+.hero h1 em { font-style: italic; color: var(--terra-light); }
+.hero-intro { font-size: 19px; font-weight: 300; color: rgba(245,240,232,0.6); line-height: 1.75; max-width: 640px; }
+
+/* STAT BLOCKS */
+.stats-section { padding: 80px 0; background: var(--cream-dark); border-bottom: 0.5px solid var(--border); }
+.stats-grid { max-width: 1100px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+.stat-block { }
+.stat-num { font-family: var(--ff-display); font-size: clamp(40px, 5vw, 64px); font-weight: 300; letter-spacing: -3px; color: var(--earth); line-height: 1; margin-bottom: 12px; }
+.stat-num em { color: var(--terra); font-style: normal; }
+.stat-desc { font-size: 14px; color: var(--warm-gray); line-height: 1.65; }
+.stat-cite { font-family: var(--ff-mono); font-size: 10px; color: var(--warm-gray-light); margin-top: 8px; }
+.stat-cite a { color: var(--warm-gray); text-decoration: none; }
+
+/* ARTICLE */
+.article { padding: 80px 0; }
+.chapter { padding: 64px 0; border-top: 0.5px solid var(--border); }
+.chapter:first-child { border-top: none; }
+.ch-num { font-family: var(--ff-mono); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--warm-gray-light); margin-bottom: 12px; }
+.ch-title { font-family: var(--ff-display); font-size: clamp(26px, 3.5vw, 40px); font-weight: 300; letter-spacing: -1.5px; line-height: 1.1; color: var(--earth); margin-bottom: 24px; }
+.ch-body { font-size: 17px; font-weight: 300; color: var(--warm-gray); line-height: 1.8; }
+.ch-body + .ch-body { margin-top: 18px; }
+.ch-body strong { color: var(--earth); font-weight: 500; }
+.ch-body em { font-style: italic; color: var(--earth-mid); }
+.ch-cite { font-family: var(--ff-mono); font-size: 11px; color: var(--warm-gray-light); margin-top: 8px; display: block; }
+.ch-cite a { color: var(--warm-gray); text-decoration: none; }
+.ch-cite a:hover { color: var(--terra); }
+.callout { background: var(--cream-dark); border-left: 3px solid var(--terra); border-radius: 0 12px 12px 0; padding: 20px 24px; margin: 32px 0; font-size: 16px; color: var(--earth); line-height: 1.7; }
+.callout strong { font-weight: 500; }
+.full-img { margin: 40px 0; border-radius: 16px; overflow: hidden; }
+.full-img img { width: 100%; height: 380px; object-fit: cover; display: block; }
+.full-img figcaption { font-size: 12px; color: var(--warm-gray-light); padding: 10px 0; font-style: italic; }
+.pullquote { font-family: var(--ff-display); font-size: clamp(22px, 3vw, 32px); font-weight: 300; font-style: italic; letter-spacing: -1px; color: var(--earth); line-height: 1.3; margin: 48px 0; padding-left: 32px; border-left: 2px solid var(--terra); }
+.evidence-table { width: 100%; border-collapse: collapse; margin: 32px 0; font-size: 14px; }
+.evidence-table th { font-family: var(--ff-mono); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--warm-gray-light); padding: 10px 14px; text-align: left; border-bottom: 0.5px solid var(--border); }
+.evidence-table td { padding: 14px 14px; border-bottom: 0.5px solid var(--border-light); vertical-align: top; line-height: 1.5; color: var(--warm-gray); }
+.evidence-table td:first-child { color: var(--earth); font-weight: 500; }
+.evidence-table td a { color: var(--terra); text-decoration: none; font-size: 11px; }
+
+/* CITATIONS */
+.citations { padding: 60px 0; background: var(--earth); }
+.cit-inner { max-width: 760px; margin: 0 auto; padding: 0 48px; }
+.cit-h { font-family: var(--ff-display); font-size: 32px; font-weight: 300; letter-spacing: -1px; color: var(--cream); margin-bottom: 8px; }
+.cit-sub { font-size: 14px; color: rgba(245,240,232,0.35); margin-bottom: 40px; }
+.cit-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.cit-item { font-size: 13px; color: rgba(245,240,232,0.55); line-height: 1.65; padding: 16px 20px; background: rgba(245,240,232,0.04); border: 0.5px solid rgba(245,240,232,0.08); border-radius: 10px; }
+.cit-item em { font-style: italic; color: rgba(245,240,232,0.8); }
+.cit-item a { color: var(--terra-light); text-decoration: none; }
+.cit-item a:hover { text-decoration: underline; }
+.cit-item strong { color: rgba(245,240,232,0.85); font-weight: 500; }
+
+/* CTA */
+.cta-section { padding: 80px 0; }
+.cta-inner { max-width: 760px; margin: 0 auto; padding: 0 48px; text-align: center; }
+.cta-title { font-family: var(--ff-display); font-size: clamp(28px, 4vw, 44px); font-weight: 300; letter-spacing: -1.5px; color: var(--earth); margin-bottom: 16px; }
+.cta-sub { font-size: 16px; color: var(--warm-gray); line-height: 1.65; margin-bottom: 32px; }
+.cta-btn { display: inline-block; font-family: var(--ff-body); font-size: 15px; font-weight: 500; color: #fff; background: var(--terra); padding: 16px 32px; border-radius: 10px; text-decoration: none; transition: background 0.2s, transform 0.15s; }
+.cta-btn:hover { background: var(--terra-light); transform: translateY(-2px); }
+
+footer { background: var(--earth); padding: 40px 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; border-top: 0.5px solid rgba(245,240,232,0.08); }
+.footer-logo { font-family: var(--ff-display); font-size: 20px; font-weight: 400; color: var(--cream); text-decoration: none; }
+.footer-logo em { color: var(--terra); font-style: italic; }
+.footer-links { display: flex; gap: 24px; list-style: none; flex-wrap: wrap; }
+.footer-links a { font-size: 12px; color: rgba(245,240,232,0.4); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--cream); }
+.footer-copy { font-size: 11px; color: rgba(245,240,232,0.2); }
+
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; } nav.scrolled { padding: 12px 24px; }
+  .content, .hero-content, .cit-inner, .cta-inner { padding: 0 24px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; padding: 0 24px; }
+  footer { flex-direction: column; padding: 32px 24px; }
+}
+@media (max-width: 600px) {
+  .stats-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="progress-bar"></div>
+<nav id="nav">
+  <a href="index.html" class="nav-logo">steward<em>.</em></a>
+  <a href="index.html" class="nav-back">← Back to Steward</a>
+  <a href="index.html#join" class="nav-cta">Start a pool</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">The case for co-ownership infrastructure</div>
+    <h1>This is not<br>an <em>accident.</em><br>This is a design.</h1>
+    <p class="hero-intro">The architecture of modern consumer life — private ownership, single-family housing, separate cars, separate everything — depends on people remaining isolated enough that they keep purchasing their own version of everything. The nuclear household as the unit of consumption isn't a historical accident. It was engineered. And we have the receipts.</p>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-block reveal">
+      <div class="stat-num"><em>95</em>%</div>
+      <p class="stat-desc">Of the time, the average personal vehicle sits idle. A $35,000–$55,000 asset depreciating in a driveway.</p>
+      <p class="stat-cite">US DOT Federal Highway Administration, 2022. <a href="https://www.fhwa.dot.gov/policyinformation/statistics.cfm" target="_blank" rel="noopener">fhwa.dot.gov</a></p>
+    </div>
+    <div class="stat-block reveal reveal-delay-1">
+      <div class="stat-num"><em>$10</em>K</div>
+      <p class="stat-desc">Average annual cost to own and operate a single vehicle in the US including depreciation, insurance, fuel, maintenance.</p>
+      <p class="stat-cite">AAA, <em>Your Driving Costs</em>, 2023. <a href="https://newsroom.aaa.com/auto/your-driving-costs/" target="_blank" rel="noopener">aaa.com</a></p>
+    </div>
+    <div class="stat-block reveal reveal-delay-2">
+      <div class="stat-num"><em>58</em>%</div>
+      <p class="stat-desc">Of American adults report feeling lonely "sometimes or always" — up from 46% in 2018. Loneliness declared a public health epidemic by the US Surgeon General in 2023.</p>
+      <p class="stat-cite">US Surgeon General, <em>Our Epidemic of Loneliness and Isolation</em>, 2023. <a href="https://www.hhs.gov/sites/default/files/surgeon-general-social-connection-advisory.pdf" target="_blank" rel="noopener">hhs.gov</a></p>
+    </div>
+    <div class="stat-block reveal reveal-delay-3">
+      <div class="stat-num"><em>15</em>×</div>
+      <p class="stat-desc">Equivalent cigarette-smoking mortality risk. Social isolation is as dangerous to health as smoking 15 cigarettes a day, according to meta-analysis of 148 studies.</p>
+      <p class="stat-cite">Holt-Lunstad et al., <em>PLOS Medicine</em>, 2010. doi:10.1371/journal.pmed.1000316</p>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLE -->
+<section class="article">
+  <div class="content">
+
+    <div class="chapter reveal">
+      <div class="ch-num">Chapter 1</div>
+      <div class="ch-title">Idle assets as a design feature, not a bug</div>
+      <p class="ch-body">The average American household owns 1.88 vehicles. Each sits unused for roughly 23 hours a day. <strong>At an average ownership cost of $10,728 per year, American households collectively spend over $1.2 trillion annually on personal vehicles</strong> — most of which is spent on assets that are doing nothing most of the time.</p>
+      <p class="ch-body">This is not an engineering failure. It is the intended outcome of a consumer economy designed around individual purchase and ownership. <em>Shared ownership doesn't appear on anyone's income statement as revenue.</em> Every car that three households share instead of individually own represents three lost sales events — purchase, insurance, financing. The idle asset is the business model.</p>
+      <div class="callout"><strong>The math is simple:</strong> Three households sharing a single vehicle at $10,728/yr annual cost each save approximately $7,000–$9,000 per person annually, depending on usage patterns. Over ten years, that's $70,000–$90,000 per household — more than enough to fund a down payment, retire debt, or build a collective reserve.</div>
+      <p class="ch-body">The question is not whether shared ownership is economically rational. It clearly is. The question is why it doesn't happen — and whether the barriers are structural, relational, or both.</p>
+      <span class="ch-cite">AAA, <em>Your Driving Costs</em>, 2023; US DOT FHWA Vehicle Travel Information, 2022; Bureau of Transportation Statistics, <em>American Travel Survey</em></span>
+    </div>
+
+    <figure class="full-img reveal">
+      <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=1200&q=80" alt="A car parked on an empty residential street — the idle asset that defines modern consumption" loading="lazy">
+      <figcaption>The average American car: parked 95% of the time, owned 100% of the time.</figcaption>
+    </figure>
+
+    <div class="chapter reveal">
+      <div class="ch-num">Chapter 2</div>
+      <div class="ch-title">Manufactured isolation: the historical record</div>
+      <p class="ch-body">The physical separation of American life was not inevitable. In the early 20th century, most American cities had dense, walkable, transit-connected neighborhoods where community infrastructure — shared courtyards, corner stores, front porches, streetcars — made daily interaction automatic.</p>
+      <p class="ch-body">Between 1910 and 1950, a series of deliberate policy and design decisions systematically dismantled this infrastructure:</p>
+      <table class="evidence-table">
+        <thead>
+          <tr><th>Period</th><th>Policy / Design choice</th><th>Relational effect</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1910–1930s</td><td>Streetcar system acquisition and dismantling (General Motors, Firestone, Standard Oil)</td><td>Eliminated shared transit infrastructure; required individual vehicle ownership</td></tr>
+          <tr><td>1930s</td><td>Federal Housing Administration redlining and single-family zoning requirements</td><td>Mandated physical separation; eliminated mixed-use neighborhoods</td></tr>
+          <tr><td>1944–1960s</td><td>GI Bill and federal mortgage subsidies prioritizing suburban single-family homes</td><td>Massively subsidized atomized housing; undercut dense community-supportive forms</td></tr>
+          <tr><td>1950s–1970s</td><td>Interstate Highway System ($500B federal investment)</td><td>Redesigned cities around car-dependent individual mobility</td></tr>
+          <tr><td>1960s–1980s</td><td>Minimum parking requirements mandated in zoning codes across the US</td><td>Required more land for storage of idle cars than for human activity</td></tr>
+        </tbody>
+      </table>
+      <p class="ch-body"><strong>Each of these choices was presented as responding to consumer demand.</strong> Each was, at minimum, heavily shaped by industries whose revenues depended on atomized consumption. The result was a built environment that made independent ownership mandatory and community infrastructure structurally impossible.</p>
+      <span class="ch-cite">Jackson, Kenneth T. <em>Crabgrass Frontier</em>, 1985; Rothstein, Richard. <em>The Color of Law</em>, 2017; Snell, Bradford. <em>American Ground Transport</em>, US Senate Judiciary Committee testimony, 1974.</span>
+    </div>
+
+    <div class="pullquote reveal">"The nuclear household as the unit of consumption is not a cultural preference. It is a structural outcome of deliberate policy."</div>
+
+    <div class="chapter reveal">
+      <div class="ch-num">Chapter 3</div>
+      <div class="ch-title">The loneliness economy: what isolation costs</div>
+      <p class="ch-body">In 2023, the US Surgeon General issued an advisory declaring loneliness and social isolation a public health epidemic. The report documented that <strong>58% of American adults report sometimes or always feeling lonely</strong>, and that social isolation carries mortality risks equivalent to smoking 15 cigarettes per day — higher than obesity, physical inactivity, or air pollution.</p>
+      <p class="ch-body">The economic costs are substantial. The AARP estimates that loneliness costs Medicare an additional $6.7 billion annually in healthcare expenditures. A meta-analysis published in <em>PLOS Medicine</em> found that social isolation increases mortality risk by 29%, comparable to well-established risk factors routinely addressed in clinical settings.</p>
+      <p class="ch-body">What is rarely stated in public health framing: <em>loneliness is also an economic input, not just an output.</em> Lonely people spend more on products that substitute for social connection — entertainment subscriptions, delivery services, individual ownership of shared goods. The loneliness economy is not simply a side effect of consumer culture. At some scale, it is consumer culture's precondition.</p>
+      <div class="callout"><strong>The $6.7B Medicare loneliness cost</strong> is visible because it shows up in insurance claims. The counterfactual — what communities with strong social infrastructure don't spend on isolation-related consumption — is invisible precisely because it doesn't generate revenue anyone is tracking.</div>
+      <span class="ch-cite">US Surgeon General, <em>Our Epidemic of Loneliness and Isolation</em>, 2023; Holt-Lunstad, Julianne et al. "Social Relationships and Mortality Risk." <em>PLOS Medicine</em>, 7(7), 2010; AARP Public Policy Institute, <em>Loneliness and Social Isolation: The Economic Cost to Medicare</em>, 2017.</span>
+    </div>
+
+    <figure class="full-img reveal">
+      <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&q=80" alt="People sharing a meal together — the simplest available antidote to manufactured isolation" loading="lazy">
+      <figcaption>The simplest available antidote. Shared meals appear in the research on social connectedness more reliably than almost any other intervention.</figcaption>
+    </figure>
+
+    <div class="chapter reveal">
+      <div class="ch-num">Chapter 4</div>
+      <div class="ch-title">Why existing platforms haven't solved this</div>
+      <p class="ch-body">The "sharing economy" of the 2010s promised to address idle assets through platform-mediated access. It delivered something different: a rental economy among strangers, with trust manufactured through ratings systems, damage deposits, and insurance products — all of which depend on, and reinforce, the assumption that the parties involved have no prior relationship.</p>
+      <p class="ch-body"><strong>Turo and Getaround</strong> turned idle car ownership into income, but didn't reduce the number of cars. They monetized idle time without addressing the structural incentive to own individually. <strong>Airbnb</strong> monetized spare rooms, but created new housing scarcity in the cities where it grew largest. Neither platform reduced the consumption footprint of the assets involved.</p>
+      <p class="ch-body">The deeper problem is architectural. <em>Every existing platform is designed for strangers.</em> The trust mechanisms — verification, ratings, deposits, insurance — are substitutes for the relational trust that makes sharing natural. They are expensive substitutes, both financially and socially. They solve the wrong problem.</p>
+      <div class="callout"><strong>What's actually missing</strong> is infrastructure for the use case that already works: trusted groups of people who already know each other, sharing assets they co-own, using the same practices that communities like Twin Oaks have developed over decades — without any dedicated software to support them.</div>
+      <span class="ch-cite">Sundararajan, Arun. <em>The Sharing Economy</em>, MIT Press, 2016; Slee, Tom. <em>What's Yours Is Mine</em>, OR Books, 2015; Wachsmuth, David &amp; Weisler, Alexander. "Airbnb and the Rent Gap." <em>Environment and Planning A</em>, 50(6), 2018.</span>
+    </div>
+
+    <div class="chapter reveal">
+      <div class="ch-num">Chapter 5</div>
+      <div class="ch-title">The commons as answer — and the evidence it works</div>
+      <p class="ch-body">In 1990, Elinor Ostrom published <em>Governing the Commons</em>, a systematic study of how communities around the world have successfully managed shared resources for centuries without either privatization or government control. <strong>She identified eight design principles present in every successful commons</strong> — from Swiss alpine pastures to Japanese irrigation systems to Maine lobster fishing grounds — and received the Nobel Prize in Economics in 2009 for the work.</p>
+      <p class="ch-body">The key finding: commons don't fail because people are selfish. Commons fail when they lack the governance infrastructure to manage conflict, enforce agreements, and adapt rules over time. <em>With good governance design, commons are extraordinarily durable.</em> The Huerta of Valencia water commons has operated continuously since 960 AD.</p>
+      <p class="ch-body">Ostrom's eight principles are directly applicable to modern co-ownership infrastructure: clearly defined membership, rules matched to local conditions, collective choice arrangements, monitoring, graduated sanctions, conflict resolution mechanisms, recognized rights to organize, and nested governance. <strong>Steward's platform encodes all eight.</strong></p>
+      <span class="ch-cite">Ostrom, Elinor. <em>Governing the Commons: The Evolution of Institutions for Collective Action.</em> Cambridge University Press, 1990. Nobel Prize in Economics, 2009. <a href="https://www.nobelprize.org/prizes/economic-sciences/2009/ostrom/facts/" target="_blank" rel="noopener">nobelprize.org</a></span>
+    </div>
+
+  </div>
+</section>
+
+<!-- CITATIONS -->
+<section class="citations">
+  <div class="cit-inner">
+    <div class="cit-h reveal">Full citations</div>
+    <p class="cit-sub reveal">All factual claims on this page are sourced. This is a problem statement, not a pitch deck.</p>
+    <ul class="cit-list">
+      <li class="cit-item reveal"><strong>AAA.</strong> <em>Your Driving Costs, 2023 Edition.</em> American Automobile Association. <a href="https://newsroom.aaa.com/auto/your-driving-costs/" target="_blank" rel="noopener">newsroom.aaa.com</a></li>
+      <li class="cit-item reveal"><strong>AARP Public Policy Institute.</strong> <em>Loneliness and Social Isolation: The Economic Cost to Medicare.</em> AARP Foundation, 2017.</li>
+      <li class="cit-item reveal"><strong>Holt-Lunstad, Julianne, Smith, Timothy B., &amp; Layton, J. Bradley.</strong> "Social Relationships and Mortality Risk: A Meta-analytic Review." <em>PLOS Medicine,</em> 7(7), 2010. doi:<a href="https://doi.org/10.1371/journal.pmed.1000316" target="_blank" rel="noopener">10.1371/journal.pmed.1000316</a></li>
+      <li class="cit-item reveal"><strong>Jackson, Kenneth T.</strong> <em>Crabgrass Frontier: The Suburbanization of the United States.</em> Oxford University Press, 1985.</li>
+      <li class="cit-item reveal"><strong>Ostrom, Elinor.</strong> <em>Governing the Commons: The Evolution of Institutions for Collective Action.</em> Cambridge University Press, 1990. Nobel Prize in Economic Sciences, 2009.</li>
+      <li class="cit-item reveal"><strong>Rothstein, Richard.</strong> <em>The Color of Law: A Forgotten History of How Our Government Segregated America.</em> Liveright, 2017.</li>
+      <li class="cit-item reveal"><strong>Slee, Tom.</strong> <em>What's Yours Is Mine: Against the Sharing Economy.</em> OR Books, 2015.</li>
+      <li class="cit-item reveal"><strong>Snell, Bradford.</strong> <em>American Ground Transport.</em> Testimony to US Senate Judiciary Subcommittee on Antitrust and Monopoly, 1974.</li>
+      <li class="cit-item reveal"><strong>Sundararajan, Arun.</strong> <em>The Sharing Economy: The End of Employment and the Rise of Crowd-Based Capitalism.</em> MIT Press, 2016.</li>
+      <li class="cit-item reveal"><strong>US Department of Transportation, Federal Highway Administration.</strong> <em>Highway Statistics Series.</em> Vehicle registrations and travel data, 2022. <a href="https://www.fhwa.dot.gov/policyinformation/statistics.cfm" target="_blank" rel="noopener">fhwa.dot.gov</a></li>
+      <li class="cit-item reveal"><strong>US Surgeon General.</strong> <em>Our Epidemic of Loneliness and Isolation: The U.S. Surgeon General's Advisory on the Healing Effects of Social Connection and Community.</em> US Department of Health and Human Services, 2023. <a href="https://www.hhs.gov/sites/default/files/surgeon-general-social-connection-advisory.pdf" target="_blank" rel="noopener">hhs.gov</a></li>
+      <li class="cit-item reveal"><strong>Wachsmuth, David &amp; Weisler, Alexander.</strong> "Airbnb and the Rent Gap: Gentrification Through the Sharing Economy." <em>Environment and Planning A: Economy and Space,</em> 50(6), 2018, pp. 1147–1170.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-title reveal">So — what do we do about it?</div>
+    <p class="cta-sub reveal reveal-delay-1">The infrastructure for a different answer already exists in communities like Twin Oaks and the hundreds of intentional communities that manage shared assets through trust. Steward builds that infrastructure for everyone else.</p>
+    <a href="index.html#join" class="cta-btn reveal reveal-delay-2">Start a pool →</a>
+  </div>
+</section>
+
+<footer>
+  <a href="index.html" class="footer-logo">steward<em>.</em></a>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="practices.html">Practices</a></li>
+    <li><a href="start.html">Start</a></li>
+    <li><a href="safety.html">Safety</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="commons-os.html">Commons OS</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Steward · A platform cooperative</div>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+const bar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  bar.style.width = Math.min(pct, 100) + '%';
+});
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.06 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
