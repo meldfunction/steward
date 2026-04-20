@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Steward — Own things together with people you trust</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5F0E8;
+  --cream-dark: #EDE8DE;
+  --earth: #2C2416;
+  --earth-mid: #3D3222;
+  --terra: #C4622D;
+  --terra-light: #D4743F;
+  --sage: #4A6741;
+  --warm-gray: #9A9080;
+  --warm-gray-light: #B5ADA0;
+  --border: rgba(44,36,22,0.12);
+  --border-light: rgba(44,36,22,0.07);
+  --ff-display: 'Fraunces', serif;
+  --ff-body: 'DM Sans', sans-serif;
+  --ff-mono: 'DM Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--ff-body);
+  background: var(--cream);
+  color: var(--earth);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* GRAIN OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 48px;
+  transition: background 0.3s, padding 0.3s, border-color 0.3s;
+  border-bottom: 0.5px solid transparent;
+}
+nav.scrolled {
+  background: rgba(245,240,232,0.96);
+  backdrop-filter: blur(12px);
+  padding: 14px 48px;
+  border-color: var(--border);
+}
+.nav-logo {
+  font-family: var(--ff-display);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  color: var(--earth);
+  text-decoration: none;
+}
+.nav-logo em {
+  color: var(--terra);
+  font-style: italic;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 13px;
+  color: var(--warm-gray);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--earth); }
+.nav-cta {
+  font-family: var(--ff-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cream);
+  background: var(--earth);
+  border: none;
+  padding: 10px 22px;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  text-decoration: none;
+}
+.nav-cta:hover { background: var(--terra); transform: translateY(-1px); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 140px 64px 80px 48px;
+}
+.hero-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 48px 80px 24px;
+  position: relative;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--cream-dark);
+  border: 0.5px solid var(--border);
+  border-radius: 20px;
+  padding: 7px 14px;
+  font-size: 12px;
+  color: var(--warm-gray);
+  margin-bottom: 32px;
+  width: fit-content;
+}
+.hero-pill-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--terra);
+  flex-shrink: 0;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.85); }
+}
+
+.hero h1 {
+  font-family: var(--ff-display);
+  font-size: clamp(44px, 5.5vw, 72px);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -2.5px;
+  color: var(--earth);
+  margin-bottom: 28px;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--terra);
+}
+
+.hero-sub {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--warm-gray);
+  line-height: 1.7;
+  max-width: 420px;
+  margin-bottom: 40px;
+}
+
+.hero-cta-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  font-family: var(--ff-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--terra);
+  border: none;
+  padding: 14px 28px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-primary:hover { background: var(--terra-light); transform: translateY(-2px); }
+.btn-secondary {
+  font-family: var(--ff-body);
+  font-size: 14px;
+  color: var(--earth);
+  background: none;
+  border: 0.5px solid rgba(44,36,22,0.35);
+  padding: 14px 24px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-secondary:hover { background: var(--cream-dark); border-color: rgba(44,36,22,0.5); }
+
+.hero-note {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--warm-gray-light);
+}
+
+/* PHONE MOCKUP */
+.phone-frame {
+  width: 260px;
+  background: var(--earth);
+  border-radius: 40px;
+  padding: 12px;
+  box-shadow: 0 40px 80px rgba(44,36,22,0.25), 0 10px 30px rgba(44,36,22,0.15);
+  animation: float 4s ease-in-out infinite;
+  position: relative;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-12px) rotate(-1deg); }
+}
+.phone-screen {
+  background: #F5F0E8;
+  border-radius: 30px;
+  overflow: hidden;
+  min-height: 520px;
+}
+.phone-status {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 16px 4px;
+  font-size: 10px;
+  color: #5F5E5A;
+  font-weight: 500;
+}
+.phone-top-bar {
+  padding: 6px 16px 12px;
+  border-bottom: 0.5px solid rgba(44,36,22,0.08);
+}
+.phone-title {
+  font-family: var(--ff-display);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.3px;
+  color: #2C2416;
+}
+.phone-sub { font-size: 11px; color: #9A9080; margin-top: 1px; }
+.phone-content { padding: 12px 14px; }
+.phone-section-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #9A9080;
+  margin-bottom: 8px;
+}
+.phone-card {
+  background: white;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 8px;
+  border: 0.5px solid rgba(44,36,22,0.08);
+}
+.pc-tag { font-size: 9px; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase; color: #C4622D; margin-bottom: 5px; }
+.pc-title { font-family: var(--ff-display); font-size: 14px; font-weight: 400; color: #2C2416; margin-bottom: 3px; }
+.pc-meta { font-size: 10px; color: #9A9080; }
+.pc-faces { display: flex; margin-top: 8px; align-items: center; }
+.face-sm {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 1.5px solid #F5F0E8;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8px; font-weight: 500;
+  margin-right: -5px;
+}
+.pc-going { font-size: 10px; color: #9A9080; margin-left: 12px; }
+.pool-card-phone {
+  background: #EDE8DE;
+  border-radius: 12px;
+  padding: 12px;
+  border: 0.5px solid rgba(44,36,22,0.1);
+}
+.pcph-label { font-size: 9px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: #9A9080; margin-bottom: 4px; }
+.pcph-title { font-family: var(--ff-display); font-size: 15px; font-weight: 400; color: #2C2416; font-style: italic; margin-bottom: 3px; }
+.pcph-meta { font-size: 10px; color: #6B6358; margin-bottom: 8px; }
+.pcph-bar-bg { background: rgba(44,36,22,0.1); border-radius: 3px; height: 3px; }
+.pcph-bar { background: #4A6741; border-radius: 3px; height: 3px; width: 68%; }
+.pcph-bar-labels { display: flex; justify-content: space-between; margin-top: 4px; font-size: 9px; color: #9A9080; }
+
+/* SECTION SHARED */
+section { position: relative; }
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+.section-label {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: var(--ff-display);
+  font-size: clamp(32px, 3.5vw, 52px);
+  font-weight: 300;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  color: var(--earth);
+  margin-bottom: 16px;
+}
+.section-sub {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--warm-gray);
+  line-height: 1.7;
+  max-width: 520px;
+  margin-bottom: 48px;
+}
+
+/* SCROLL REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* GAP SECTION */
+.gap-section {
+  background: var(--cream-dark);
+  padding: 100px 0;
+  border-top: 0.5px solid var(--border);
+  border-bottom: 0.5px solid var(--border);
+}
+.gap-statement {
+  font-family: var(--ff-display);
+  font-size: clamp(24px, 3vw, 42px);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.3;
+  letter-spacing: -1px;
+  color: var(--earth);
+  max-width: 700px;
+  margin-bottom: 48px;
+}
+.gap-statement em {
+  color: var(--terra);
+  font-style: normal;
+}
+.gap-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.gap-stat {}
+.gs-num {
+  font-family: var(--ff-display);
+  font-size: 52px;
+  font-weight: 300;
+  letter-spacing: -2px;
+  color: var(--earth);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.gs-num em { color: var(--terra); font-style: normal; }
+.gs-label {
+  font-size: 14px;
+  color: var(--warm-gray);
+  line-height: 1.55;
+  max-width: 200px;
+}
+
+/* GAME SECTION */
+.game-section { padding: 100px 0; }
+.game-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.game-intro {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  margin-bottom: 48px;
+  align-items: end;
+}
+.layer-card {
+  background: var(--cream-dark);
+  border: 0.5px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  transition: border-color 0.2s, transform 0.2s;
+  cursor: default;
+}
+.layer-card:hover {
+  border-color: rgba(44,36,22,0.3);
+  transform: translateY(-3px);
+}
+.layer-card.layer-1 { background: white; }
+.layer-num {
+  font-family: var(--ff-display);
+  font-size: 48px;
+  font-weight: 300;
+  color: var(--terra);
+  line-height: 1;
+  margin-bottom: 16px;
+  opacity: 0.7;
+}
+.layer-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+.badge-public { background: #EAF3DE; color: #27500A; }
+.badge-practiced { background: #E6F1FB; color: #0C447C; }
+.badge-invited { background: #FAEEDA; color: #633806; }
+.badge-earned { background: #FAECE7; color: #712B13; }
+
+.layer-name {
+  font-family: var(--ff-display);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  color: var(--earth);
+  margin-bottom: 10px;
+}
+.layer-desc {
+  font-size: 14px;
+  color: var(--warm-gray);
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+.layer-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.layer-tag {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(44,36,22,0.06);
+  color: var(--warm-gray);
+  border: 0.5px solid var(--border);
+}
+
+/* PRACTICES SECTION */
+.practices-section {
+  background: var(--earth);
+  padding: 100px 0;
+  overflow: hidden;
+}
+.practices-section .section-label { color: rgba(245,240,232,0.4); }
+.practices-section .section-title { color: var(--cream); }
+.practices-section .section-sub { color: rgba(245,240,232,0.55); }
+
+.mixtapes-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.mixtape-card {
+  background: rgba(245,240,232,0.06);
+  border: 0.5px solid rgba(245,240,232,0.12);
+  border-radius: 20px;
+  padding: 28px;
+  transition: background 0.2s, border-color 0.2s;
+}
+.mixtape-card:hover {
+  background: rgba(245,240,232,0.1);
+  border-color: rgba(245,240,232,0.25);
+}
+.mt-layer {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.35);
+  margin-bottom: 10px;
+}
+.mt-name {
+  font-family: var(--ff-display);
+  font-size: 22px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--cream);
+  letter-spacing: -0.3px;
+  margin-bottom: 6px;
+}
+.mt-vibe {
+  font-size: 13px;
+  color: rgba(245,240,232,0.5);
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
+.mt-tracks { display: flex; flex-direction: column; gap: 8px; }
+.mt-track {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(245,240,232,0.05);
+  border-radius: 8px;
+  border: 0.5px solid rgba(245,240,232,0.08);
+}
+.mt-track-num {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  color: rgba(245,240,232,0.3);
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+.mt-track-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cream);
+  flex: 1;
+}
+.mt-track-time {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  color: rgba(245,240,232,0.3);
+  flex-shrink: 0;
+}
+
+/* APP SECTION */
+.app-section { padding: 100px 0; }
+.app-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.app-left {}
+.app-phones {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: flex-start;
+}
+.app-phone {
+  background: var(--earth);
+  border-radius: 32px;
+  padding: 10px;
+  flex-shrink: 0;
+}
+.app-phone.main {
+  width: 200px;
+  box-shadow: 0 30px 60px rgba(44,36,22,0.2);
+  animation: float 5s ease-in-out infinite;
+}
+.app-phone.secondary {
+  width: 180px;
+  margin-top: 32px;
+  box-shadow: 0 20px 40px rgba(44,36,22,0.15);
+  animation: float 5s ease-in-out infinite 0.8s;
+}
+.app-phone-inner {
+  background: #F5F0E8;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.feature-list { display: flex; flex-direction: column; gap: 24px; margin-top: 40px; }
+.feature-item { display: flex; gap: 18px; align-items: flex-start; }
+.feature-icon {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  background: var(--cream-dark);
+  border: 0.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.feature-title { font-size: 15px; font-weight: 500; color: var(--earth); margin-bottom: 4px; }
+.feature-desc { font-size: 13px; color: var(--warm-gray); line-height: 1.6; }
+
+/* SAFETY SECTION */
+.safety-section {
+  background: var(--cream-dark);
+  padding: 100px 0;
+  border-top: 0.5px solid var(--border);
+}
+.safety-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.safety-card {
+  background: white;
+  border: 0.5px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  transition: transform 0.2s;
+}
+.safety-card:hover { transform: translateY(-3px); }
+.safety-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+.safety-name {
+  font-family: var(--ff-display);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: -0.3px;
+  color: var(--earth);
+  margin-bottom: 8px;
+}
+.safety-desc {
+  font-size: 13px;
+  color: var(--warm-gray);
+  line-height: 1.65;
+}
+
+/* ASSETS SECTION */
+.assets-section { padding: 100px 0; }
+.assets-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.asset-card {
+  border-radius: 16px;
+  padding: 28px;
+  border: 0.5px solid var(--border);
+  background: var(--cream-dark);
+  transition: border-color 0.2s, transform 0.2s;
+  cursor: default;
+}
+.asset-card:hover {
+  border-color: rgba(44,36,22,0.3);
+  transform: translateY(-2px);
+}
+.asset-domain {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+  margin-bottom: 12px;
+}
+.asset-name {
+  font-family: var(--ff-display);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.3px;
+  color: var(--earth);
+  margin-bottom: 6px;
+}
+.asset-desc {
+  font-size: 13px;
+  color: var(--warm-gray);
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+.asset-save {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sage);
+}
+.asset-trust {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.at-label { font-size: 10px; color: var(--warm-gray-light); }
+.at-dots { display: flex; gap: 3px; }
+.at-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--border);
+}
+.at-dot.filled { background: var(--terra); }
+
+/* VISION SECTION */
+.vision-section {
+  padding: 120px 0;
+  border-top: 0.5px solid var(--border);
+}
+.vision-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+.vision-eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+  margin-bottom: 24px;
+}
+.vision-title {
+  font-family: var(--ff-display);
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  color: var(--earth);
+  margin-bottom: 40px;
+}
+.vision-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.vision-p {
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--warm-gray);
+  line-height: 1.75;
+}
+.vision-p strong { color: var(--earth); font-weight: 500; }
+
+.vision-pullquote {
+  border-left: 2px solid var(--terra);
+  padding: 4px 0 4px 28px;
+  margin: 16px 0;
+}
+.vision-pullquote p {
+  font-family: var(--ff-display);
+  font-size: 22px;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--earth);
+  letter-spacing: -0.3px;
+}
+
+/* FOOTER CTA */
+.footer-cta {
+  background: var(--earth);
+  padding: 100px 0 80px;
+}
+.footer-cta-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 48px;
+  text-align: center;
+}
+.fci-eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.35);
+  margin-bottom: 20px;
+}
+.fci-title {
+  font-family: var(--ff-display);
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: -1px;
+  color: var(--cream);
+  margin-bottom: 14px;
+  line-height: 1.15;
+}
+.fci-sub {
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(245,240,232,0.45);
+  margin-bottom: 40px;
+  line-height: 1.65;
+}
+.fci-form {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.fci-input {
+  font-family: var(--ff-body);
+  font-size: 14px;
+  color: var(--cream);
+  background: rgba(245,240,232,0.08);
+  border: 0.5px solid rgba(245,240,232,0.2);
+  padding: 14px 20px;
+  border-radius: 10px;
+  width: 260px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.fci-input::placeholder { color: rgba(245,240,232,0.3); }
+.fci-input:focus { border-color: rgba(245,240,232,0.45); }
+.fci-note {
+  margin-top: 16px;
+  font-size: 12px;
+  color: rgba(245,240,232,0.25);
+}
+
+/* FOOTER */
+footer {
+  background: var(--earth);
+  border-top: 0.5px solid rgba(245,240,232,0.08);
+  padding: 40px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.footer-logo {
+  font-family: var(--ff-display);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--cream);
+  opacity: 0.7;
+}
+.footer-logo em { color: var(--terra); font-style: italic; }
+.footer-links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+.footer-links a {
+  font-size: 12px;
+  color: rgba(245,240,232,0.35);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: rgba(245,240,232,0.7); }
+.footer-copy {
+  font-size: 11px;
+  color: rgba(245,240,232,0.2);
+}
+
+/* DIVIDER LINE */
+.divider {
+  width: 48px;
+  height: 1px;
+  background: var(--terra);
+  margin: 24px 0;
+  opacity: 0.5;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  nav.scrolled { padding: 12px 24px; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-left { padding: 120px 24px 48px; }
+  .hero-right { display: none; }
+  .section-inner { padding: 0 24px; }
+  .gap-stats { grid-template-columns: 1fr; gap: 24px; }
+  .game-grid { grid-template-columns: 1fr; }
+  .game-intro { grid-template-columns: 1fr; gap: 32px; }
+  .mixtapes-row { grid-template-columns: 1fr; }
+  .app-grid { grid-template-columns: 1fr; gap: 40px; }
+  .app-phones { display: none; }
+  .safety-grid { grid-template-columns: 1fr 1fr; }
+  .assets-grid { grid-template-columns: 1fr 1fr; }
+  footer { flex-direction: column; align-items: flex-start; padding: 32px 24px; }
+  .fci-form { flex-direction: column; align-items: center; }
+  .fci-input { width: 100%; max-width: 320px; }
+}
+
+@media (max-width: 600px) {
+  .safety-grid { grid-template-columns: 1fr; }
+  .assets-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">steward<em>.</em></a>
+  <ul class="nav-links">
+    <li><a href="#game">How it works</a></li>
+    <li><a href="#practices">Practices</a></li>
+    <li><a href="#safety">Safety</a></li>
+    <li><a href="#assets">What you unlock</a></li>
+    <li><a href="commons-os.html" style="color:var(--terra);">Commons OS</a></li>
+  </ul>
+  <a href="#join" class="nav-cta">Start a pool</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-pill">
+      <div class="hero-pill-dot"></div>
+      A prosocial game with real-world rewards
+    </div>
+    <h1>
+      Own things<br>
+      together with<br>
+      people you<br>
+      <em>already trust.</em>
+    </h1>
+    <p class="hero-sub">
+      Steward is the relational gym and commons platform for your neighborhood. Practice showing up. Share small things. Unlock bigger ones together.
+    </p>
+    <div class="hero-cta-row">
+      <a href="#join" class="btn-primary">Start a pool →</a>
+      <a href="#game" class="btn-secondary">See how it works</a>
+    </div>
+    <p class="hero-note">Free to join. No car required to start.</p>
+  </div>
+
+  <div class="hero-right">
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="phone-status">
+          <span>9:41</span><span>●●●</span>
+        </div>
+        <div class="phone-top-bar">
+          <div class="phone-title">Good morning</div>
+          <div class="phone-sub">Northside circle · 14 members</div>
+        </div>
+        <div class="phone-content">
+          <div class="phone-section-label">Coming up</div>
+          <div class="phone-card">
+            <div class="pc-tag">Layer 1 · Mixtape A</div>
+            <div class="pc-title">First Sunday dinner</div>
+            <div class="pc-meta">Sun · 5pm · Priya's place</div>
+            <div class="pc-faces">
+              <div class="face-sm" style="background:#E1F5EE;color:#085041;">PK</div>
+              <div class="face-sm" style="background:#EEEDFE;color:#3C3489;">BK</div>
+              <div class="face-sm" style="background:#FAEEDA;color:#633806;">JG</div>
+              <div class="face-sm" style="background:#FAECE7;color:#712B13;">ML</div>
+              <span class="pc-going">+6 going</span>
+            </div>
+          </div>
+          <div class="phone-section-label" style="margin-top:10px;">Your pools</div>
+          <div class="pool-card-phone">
+            <div class="pcph-label">Tool pool · 3 members</div>
+            <div class="pcph-title">The workshop</div>
+            <div class="pcph-meta">Drill, saw, ladder — since March</div>
+            <div class="pcph-bar-bg"><div class="pcph-bar"></div></div>
+            <div class="pcph-bar-labels"><span>8 days used</span><span>$12/mo</span></div>
+          </div>
+          <div class="phone-card" style="border:1px dashed rgba(196,98,45,0.35);background:rgba(196,98,45,0.04);margin-top:8px;">
+            <div class="pc-tag" style="color:#9A9080;">Proposal · open</div>
+            <div class="pc-title" style="font-size:12px;">Priya wants to share a truck</div>
+            <div class="pc-meta">3 people interested</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GAP SECTION -->
+<section class="gap-section" id="gap">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">The problem</div>
+      <div class="gap-statement">
+        The architecture of modern life was designed to keep us <em>separate</em> — and separate people buy more things.
+      </div>
+    </div>
+    <div class="gap-stats">
+      <div class="gap-stat reveal reveal-delay-1">
+        <div class="gs-num"><em>95</em>%</div>
+        <div class="gs-label">Of the time, the average car sits idle. A $35,000 asset doing nothing.</div>
+      </div>
+      <div class="gap-stat reveal reveal-delay-2">
+        <div class="gs-num"><em>0</em></div>
+        <div class="gs-label">Platforms designed for trusted co-ownership — until now.</div>
+      </div>
+      <div class="gap-stat reveal reveal-delay-3">
+        <div class="gs-num">$<em>8K</em>+</div>
+        <div class="gs-label">Annual value a community of ten households can unlock together.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GAME SECTION -->
+<section class="game-section" id="game">
+  <div class="section-inner">
+    <div class="game-intro">
+      <div class="reveal">
+        <div class="section-label">How it works</div>
+        <div class="section-title">Presence is the only currency.</div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <p class="section-sub">No credit checks. No stranger ratings. No background verification. The trust is built through time and practice. Each layer unlocks naturally from the one before it.</p>
+      </div>
+    </div>
+    <div class="game-grid">
+      <div class="layer-card layer-1 reveal reveal-delay-1">
+        <div class="layer-num">1</div>
+        <div class="layer-badge badge-public">Public</div>
+        <div class="layer-name">Open practices</div>
+        <div class="layer-desc">Anyone can show up. Shared meals, repair mornings, Warm Data Labs, skill swaps. The practice holds the container. No commitment required to start.</div>
+        <div class="layer-examples">
+          <span class="layer-tag">Shared meals</span>
+          <span class="layer-tag">Repair café</span>
+          <span class="layer-tag">Warm Data Lab</span>
+          <span class="layer-tag">Skill swap</span>
+        </div>
+      </div>
+      <div class="layer-card reveal reveal-delay-2">
+        <div class="layer-num">2</div>
+        <div class="layer-badge badge-practiced">Practiced</div>
+        <div class="layer-name">Going deeper</div>
+        <div class="layer-desc">Circling, Council, honest conversations. Practices designed to build real relational skill — not vulnerability for its own sake, but the capacity to be genuinely present with others.</div>
+        <div class="layer-examples">
+          <span class="layer-tag">Circling</span>
+          <span class="layer-tag">Way of Council</span>
+          <span class="layer-tag">NVC</span>
+          <span class="layer-tag">Dragon Dreaming</span>
+        </div>
+      </div>
+      <div class="layer-card reveal reveal-delay-3">
+        <div class="layer-num">3</div>
+        <div class="layer-badge badge-invited">Invited</div>
+        <div class="layer-name">Micro pools</div>
+        <div class="layer-desc">Tools, bikes, cargo vans — shared with people who have shown up. Pool invitations come from inside the circle, not from the platform. The history is the vetting.</div>
+        <div class="layer-examples">
+          <span class="layer-tag">Power tools</span>
+          <span class="layer-tag">Cargo bikes</span>
+          <span class="layer-tag">Vehicles</span>
+          <span class="layer-tag">Camping gear</span>
+        </div>
+      </div>
+      <div class="layer-card reveal reveal-delay-4">
+        <div class="layer-num">4</div>
+        <div class="layer-badge badge-earned">Earned</div>
+        <div class="layer-name">Deep commons</div>
+        <div class="layer-desc">Energy infrastructure, land, finance, healthcare. Collective economic sovereignty. A community that has shared a car and navigated a conflict is ready to collectively own something real.</div>
+        <div class="layer-examples">
+          <span class="layer-tag">Community solar</span>
+          <span class="layer-tag">Lending circles</span>
+          <span class="layer-tag">Land trusts</span>
+          <span class="layer-tag">Food buying clubs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICES SECTION -->
+<section class="practices-section" id="practices">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">The relational gym</div>
+      <div class="section-title" style="color:var(--cream);">Practice mixtapes for every layer.</div>
+      <p class="section-sub">Curated sequences of proven practices — from Way of Council to Sociocracy — that build the relational capacity your community needs at each stage. Not a curriculum. A mixtape.</p>
+    </div>
+    <div class="mixtapes-row">
+      <div class="mixtape-card reveal reveal-delay-1">
+        <div class="mt-layer">Layer 1 · Mixtape A</div>
+        <div class="mt-name">First Sunday</div>
+        <div class="mt-vibe">Shared meal with a little structure. Works for strangers. Returns are built in.</div>
+        <div class="mt-tracks">
+          <div class="mt-track">
+            <div class="mt-track-num">01</div>
+            <div class="mt-track-name">Check-in circle (Way of Council)</div>
+            <div class="mt-track-time">10m</div>
+          </div>
+          <div class="mt-track">
+            <div class="mt-track-num">02</div>
+            <div class="mt-track-name">Cook together</div>
+            <div class="mt-track-time">45m</div>
+          </div>
+          <div class="mt-track">
+            <div class="mt-track-num">03</div>
+            <div class="mt-track-name">One good thing (Appreciative Inquiry)</div>
+            <div class="mt-track-time">15m</div>
+          </div>
+          <div class="mt-track">
+            <div class="mt-track-num">04</div>
+            <div class="mt-track-name">Check-out + next host</div>
+            <div class="mt-track-time">10m</div>
+          </div>
+        </div>
+      </div>
+      <div class="mixtape-card reveal reveal-delay-2">
+        <div class="mt-layer">Layer 2 · Mixtape D</div>
+        <div class="mt-name">Contact</div>
+        <div class="mt-vibe">Circling-based. Genuine presence with another person. The sharpest trust filter in the stack.</div>
+        <div class="mt-tracks">
+          <div class="mt-track">
+            <div class="mt-track-num">01</div>
+            <div class="mt-track-name">AR games: 36 questions</div>
+            <div class="mt-track-time">40m</div>
+          </div>
+          <div class="mt-track">
+            <div class="mt-track-num">02</div>
+            <div class="mt-track-name">Birthday circle (Circling)</div>
+            <div class="mt-track-time">30m</div>
+          </div>
+          <div class="mt-track">
+            <div class="mt-track-num">03</div>
+            <div class="mt-track-name">Appreciation round (Positive Psychology)</div>
+            <div class="mt-track-time">15m</div>
+          </div>
+        </div>
+      </div>
+      <div class="mixtape-card reveal reveal-delay-3">
+        <div class="mt-layer">Layer 3 · Mixtape G</div>
+        <div class="mt-name">How we decide</div>
+        <div class="mt-vibe">Sociocracy basics. Consent, not consensus. Making real decisions without endless process.</div>
+        <div class="mt-tracks">
+          <div class="mt-track">
+            <div class="mt-track-num">01</div>
+            <div class="mt-track-name">Consent round (Sociocracy)</div>
+            <div class="mt-track-time">20m</div>
+          </div>
+          <div class="mt-track">
+            <div class="mt-track-num">02</div>
+            <div class="mt-track-name">Convergent facilitation on a real disagreement</div>
+            <div class="mt-track-time">40m</div>
+          </div>
+          <div class="mt-track">
+            <div class="mt-track-num">03</div>
+            <div class="mt-track-name">Minority voice round (Deep Democracy)</div>
+            <div class="mt-track-time">15m</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP SECTION -->
+<section class="app-section" id="app">
+  <div class="section-inner">
+    <div class="app-grid">
+      <div class="app-left">
+        <div class="reveal">
+          <div class="section-label">The app</div>
+          <div class="section-title">Everything your pool needs. Nothing it doesn't.</div>
+        </div>
+        <div class="divider"></div>
+        <div class="feature-list">
+          <div class="feature-item reveal reveal-delay-1">
+            <div class="feature-icon">◎</div>
+            <div>
+              <div class="feature-title">Relational history, not ratings</div>
+              <div class="feature-desc">The app shows your circle's shared history — time, activities, what you've done together — without scores, stars, or surveillance. The group sees it. Nobody else does.</div>
+            </div>
+          </div>
+          <div class="feature-item reveal reveal-delay-2">
+            <div class="feature-icon">◈</div>
+            <div>
+              <div class="feature-title">Threshold conversations</div>
+              <div class="feature-desc">When someone wants to share something, they open a conversation — not a form. The platform surfaces shared history and runs a Sociocracy consent round. The group decides. Not the algorithm.</div>
+            </div>
+          </div>
+          <div class="feature-item reveal reveal-delay-3">
+            <div class="feature-icon">◇</div>
+            <div>
+              <div class="feature-title">Pool management that stays out of the way</div>
+              <div class="feature-desc">Calendar scheduling with fairness logic. Cost splitting. Maintenance reserve. Condition logging. The platform handles infrastructure so the community handles the relationship.</div>
+            </div>
+          </div>
+          <div class="feature-item reveal reveal-delay-4">
+            <div class="feature-icon">◉</div>
+            <div>
+              <div class="feature-title">Repair before escalation, always</div>
+              <div class="feature-desc">When something goes wrong, the app surfaces the right practice — restorative circle, NVC, Council — before anything legal. The structure exists to protect people, not to replace the relationship.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="app-phones reveal reveal-delay-2">
+        <div class="app-phone main">
+          <div class="app-phone-inner">
+            <div class="phone-status">
+              <span>9:41</span><span>●●●</span>
+            </div>
+            <div class="phone-top-bar">
+              <div class="phone-title">Your circle</div>
+              <div class="phone-sub">Shared history, not a score</div>
+            </div>
+            <div class="phone-content">
+              <div class="phone-section-label">People you've shown up with</div>
+              <div class="phone-card" style="display:flex;gap:10px;align-items:center;">
+                <div class="face-sm" style="background:#E1F5EE;color:#085041;width:36px;height:36px;font-size:11px;border:none;">PK</div>
+                <div style="flex:1;">
+                  <div style="font-size:12px;font-weight:500;color:#2C2416;">Priya K.</div>
+                  <div style="font-size:10px;color:#9A9080;">14 activities · 8 months</div>
+                  <div style="display:flex;gap:4px;margin-top:5px;flex-wrap:wrap;">
+                    <span style="font-size:9px;padding:2px 7px;border-radius:20px;background:rgba(44,36,22,0.06);color:#6B6358;">6× dinners</span>
+                    <span style="font-size:9px;padding:2px 7px;border-radius:20px;background:rgba(44,36,22,0.06);color:#6B6358;">tool pool</span>
+                  </div>
+                </div>
+                <div style="text-align:right;flex-shrink:0;">
+                  <div style="font-size:11px;color:#4A6741;font-weight:500;">Deep</div>
+                  <div style="font-size:10px;color:#9A9080;">Mar</div>
+                </div>
+              </div>
+              <div class="phone-card" style="display:flex;gap:10px;align-items:center;margin-top:0;">
+                <div class="face-sm" style="background:#EEEDFE;color:#3C3489;width:36px;height:36px;font-size:11px;border:none;">BK</div>
+                <div style="flex:1;">
+                  <div style="font-size:12px;font-weight:500;color:#2C2416;">BK</div>
+                  <div style="font-size:10px;color:#9A9080;">11 activities · 6 months</div>
+                  <div style="display:flex;gap:4px;margin-top:5px;flex-wrap:wrap;">
+                    <span style="font-size:9px;padding:2px 7px;border-radius:20px;background:rgba(44,36,22,0.06);color:#6B6358;">4× dinners</span>
+                    <span style="font-size:9px;padding:2px 7px;border-radius:20px;background:rgba(44,36,22,0.06);color:#6B6358;">2× Contact</span>
+                  </div>
+                </div>
+                <div style="text-align:right;flex-shrink:0;">
+                  <div style="font-size:11px;color:#4A6741;font-weight:500;">Deep</div>
+                  <div style="font-size:10px;color:#9A9080;">May</div>
+                </div>
+              </div>
+              <div style="background:rgba(44,36,22,0.04);border-radius:8px;padding:10px 12px;margin-top:4px;">
+                <div style="font-size:10px;color:#9A9080;line-height:1.6;">No scores. No ratings. Only you and your circle can see this.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app-phone secondary">
+          <div class="app-phone-inner">
+            <div class="phone-status">
+              <span>9:41</span><span>●●●</span>
+            </div>
+            <div style="background:#2C2416;padding:14px 14px 12px;">
+              <div style="font-size:9px;letter-spacing:1.2px;text-transform:uppercase;color:rgba(245,240,232,0.4);margin-bottom:4px;">Tool pool</div>
+              <div style="font-family:'Fraunces',serif;font-size:16px;font-weight:400;font-style:italic;color:#F5F0E8;">The workshop</div>
+              <div style="font-size:10px;color:rgba(245,240,232,0.45);margin-top:2px;">Priya · BK · Albert</div>
+            </div>
+            <div style="padding:12px 14px;">
+              <div style="font-size:9px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:#9A9080;margin-bottom:8px;">November</div>
+              <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:10px;">
+                <div style="font-size:8px;color:#9A9080;text-align:center;">S</div><div style="font-size:8px;color:#9A9080;text-align:center;">M</div><div style="font-size:8px;color:#9A9080;text-align:center;">T</div><div style="font-size:8px;color:#9A9080;text-align:center;">W</div><div style="font-size:8px;color:#9A9080;text-align:center;">T</div><div style="font-size:8px;color:#9A9080;text-align:center;">F</div><div style="font-size:8px;color:#9A9080;text-align:center;">S</div>
+                <div style="font-size:9px;color:#9A9080;text-align:center;padding:3px;border-radius:4px;background:rgba(44,36,22,0.04);"></div>
+                <div style="font-size:9px;color:#9A9080;text-align:center;padding:3px;border-radius:4px;background:rgba(44,36,22,0.04);"></div>
+                <div style="font-size:9px;color:#9A9080;text-align:center;padding:3px;border-radius:4px;background:rgba(44,36,22,0.04);"></div>
+                <div style="font-size:9px;color:#9A9080;text-align:center;padding:3px;border-radius:4px;background:rgba(44,36,22,0.04);"></div>
+                <div style="font-size:9px;color:#9A9080;text-align:center;padding:3px;border-radius:4px;background:rgba(44,36,22,0.04);">1</div>
+                <div style="font-size:9px;font-weight:500;color:white;text-align:center;padding:3px;border-radius:4px;background:#C4622D;">2</div>
+                <div style="font-size:9px;font-weight:500;color:white;text-align:center;padding:3px;border-radius:4px;background:#C4622D;">3</div>
+                <div style="font-size:9px;font-weight:500;color:white;text-align:center;padding:3px;border-radius:4px;background:#4A6741;">4</div>
+                <div style="font-size:9px;font-weight:500;color:white;text-align:center;padding:3px;border-radius:4px;background:#4A6741;">5</div>
+                <div style="font-size:9px;color:#9A9080;text-align:center;padding:3px;border-radius:4px;background:rgba(44,36,22,0.04);">6</div>
+                <div style="font-size:9px;color:#9A9080;text-align:center;padding:3px;border-radius:4px;background:rgba(44,36,22,0.04);">7</div>
+                <div style="font-size:9px;color:#9A9080;text-align:center;padding:3px;border-radius:4px;background:rgba(44,36,22,0.04);">8</div>
+                <div style="font-size:9px;color:#9A9080;text-align:center;padding:3px;border-radius:4px;background:rgba(44,36,22,0.04);">9</div>
+                <div style="font-size:9px;color:#9A9080;text-align:center;padding:3px;border-radius:4px;background:rgba(44,36,22,0.04);">10</div>
+              </div>
+              <div style="background:white;border-radius:10px;padding:10px 12px;border:0.5px solid rgba(44,36,22,0.08);">
+                <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:0.5px solid rgba(44,36,22,0.06);font-size:11px;color:#2C2416;"><span>Insurance</span><span style="font-family:'Fraunces',serif;">$12</span></div>
+                <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:11px;font-weight:500;color:#2C2416;"><span>Your total</span><span style="color:#C4622D;font-family:'Fraunces',serif;">$12/mo</span></div>
+              </div>
+              <div style="background:#EAF3DE;border-radius:8px;padding:8px 10px;margin-top:8px;font-size:10px;color:#27500A;line-height:1.5;">Everything returned on time this month</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFETY SECTION -->
+<section class="safety-section" id="safety">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Protection</div>
+      <div class="section-title">Safe by design.</div>
+      <p class="section-sub">The relational infrastructure creates the conditions for real risk-taking. That requires real protection. Not fine print — care made visible.</p>
+    </div>
+    <div class="safety-grid">
+      <div class="safety-card reveal reveal-delay-1">
+        <div class="safety-icon" style="background:#E6F1FB;">⚖</div>
+        <div class="safety-name">Legal structure</div>
+        <div class="safety-desc">Platform generates co-ownership agreements and guides LLC formation for high-value pools. Your ownership is a legal fact, not just a feeling. Split across members, never borne by one person.</div>
+      </div>
+      <div class="safety-card reveal reveal-delay-2">
+        <div class="safety-icon" style="background:#EAF3DE;">◎</div>
+        <div class="safety-name">Co-ownership insurance</div>
+        <div class="safety-desc">Standard policies don't cover this. We built a group co-ownership product that does. Every pool that forms gets enrolled automatically. Priced on asset value — never on your relational data.</div>
+      </div>
+      <div class="safety-card reveal reveal-delay-3">
+        <div class="safety-icon" style="background:#FAEEDA;">◈</div>
+        <div class="safety-name">Financial protection</div>
+        <div class="safety-desc">Shared maintenance reserve. Pre-agreed depreciation formula. Exit window that protects everyone. Financial surprises are mostly design failures — we've designed them out.</div>
+      </div>
+      <div class="safety-card reveal reveal-delay-4">
+        <div class="safety-icon" style="background:#FAECE7;">◇</div>
+        <div class="safety-name">Repair before structure</div>
+        <div class="safety-desc">When something goes wrong, we bring the human path first. Restorative circle, facilitated conversation, mediation. The legal agreement is always the last resort, not the first response.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ASSETS SECTION -->
+<section class="assets-section" id="assets">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">What you unlock</div>
+      <div class="section-title">The practices are the point.<br>These are the side effects.</div>
+      <p class="section-sub">As relational capacity deepens, so does access to the commodity markets that were always designed for institutions, not individuals.</p>
+    </div>
+    <div class="assets-grid">
+      <div class="asset-card reveal reveal-delay-1">
+        <div class="asset-domain">Vehicles</div>
+        <div class="asset-name">Co-owned car or truck</div>
+        <div class="asset-desc">Shared purchase, shared insurance, shared scheduling. Legal co-ownership structure included. Exit protocol agreed in advance.</div>
+        <div class="asset-save">$3,000–6,000/yr savings</div>
+        <div class="asset-trust">
+          <span class="at-label">Trust required</span>
+          <div class="at-dots">
+            <div class="at-dot filled"></div>
+            <div class="at-dot filled"></div>
+            <div class="at-dot filled"></div>
+            <div class="at-dot"></div>
+          </div>
+        </div>
+      </div>
+      <div class="asset-card reveal reveal-delay-2">
+        <div class="asset-domain">Energy</div>
+        <div class="asset-name">Community solar array</div>
+        <div class="asset-desc">10–20 households collectively own panels. Energy credits offset bills. Surplus sold back to grid generates shared revenue. Commercial pricing, group financing.</div>
+        <div class="asset-save">$800–1,500/yr per household</div>
+        <div class="asset-trust">
+          <span class="at-label">Trust required</span>
+          <div class="at-dots">
+            <div class="at-dot filled"></div>
+            <div class="at-dot filled"></div>
+            <div class="at-dot filled"></div>
+            <div class="at-dot"></div>
+          </div>
+        </div>
+      </div>
+      <div class="asset-card reveal reveal-delay-3">
+        <div class="asset-domain">Food</div>
+        <div class="asset-name">Wholesale buying club</div>
+        <div class="asset-desc">Collective purchasing from restaurant supply and farm direct. Access to wholesale pricing tiers no household can reach alone. 30–50% below retail on staples.</div>
+        <div class="asset-save">$1,000–3,000/yr savings</div>
+        <div class="asset-trust">
+          <span class="at-label">Trust required</span>
+          <div class="at-dots">
+            <div class="at-dot filled"></div>
+            <div class="at-dot filled"></div>
+            <div class="at-dot"></div>
+            <div class="at-dot"></div>
+          </div>
+        </div>
+      </div>
+      <div class="asset-card reveal reveal-delay-1">
+        <div class="asset-domain">Finance</div>
+        <div class="asset-name">Zero-interest lending circle</div>
+        <div class="asset-desc">Rotating savings — tanda, susu, hui — formalized through the platform. Each member contributes monthly, receives the pot in rotation. Zero interest. No credit check. Built entirely on trust.</div>
+        <div class="asset-save">Access to capital at zero cost</div>
+        <div class="asset-trust">
+          <span class="at-label">Trust required</span>
+          <div class="at-dots">
+            <div class="at-dot filled"></div>
+            <div class="at-dot filled"></div>
+            <div class="at-dot filled"></div>
+            <div class="at-dot filled"></div>
+          </div>
+        </div>
+      </div>
+      <div class="asset-card reveal reveal-delay-2">
+        <div class="asset-domain">Healthcare</div>
+        <div class="asset-name">Direct primary care collective</div>
+        <div class="asset-desc">Pool fees to retain a physician directly — no insurance intermediary, unlimited visits. 100–200 households can collectively negotiate terms and shape what the practice looks like.</div>
+        <div class="asset-save">40–60% lower than conventional insurance</div>
+        <div class="asset-trust">
+          <span class="at-label">Trust required</span>
+          <div class="at-dots">
+            <div class="at-dot filled"></div>
+            <div class="at-dot filled"></div>
+            <div class="at-dot filled"></div>
+            <div class="at-dot"></div>
+          </div>
+        </div>
+      </div>
+      <div class="asset-card reveal reveal-delay-3">
+        <div class="asset-domain">Land</div>
+        <div class="asset-name">Community land trust</div>
+        <div class="asset-desc">Land removed from the speculative market permanently. Homes bought and sold at restricted prices. Equity builds individually but can't be extracted at market rate. Multi-generational wealth that stays local.</div>
+        <div class="asset-save">Permanent affordability + community wealth</div>
+        <div class="asset-trust">
+          <span class="at-label">Trust required</span>
+          <div class="at-dots">
+            <div class="at-dot filled"></div>
+            <div class="at-dot filled"></div>
+            <div class="at-dot filled"></div>
+            <div class="at-dot filled"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COST SECTION -->
+<section id="cost" style="padding:100px 0;background:var(--cream-dark);">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">True cost analysis</div>
+      <div class="section-title">What co-ownership actually costs.</div>
+      <p class="section-sub">The math on shared ownership is better than most people think. Here's the honest version.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:760px;margin:0 auto 56px;" class="reveal reveal-delay-1">
+      <div style="background:white;border:0.5px solid var(--border);border-radius:20px;padding:36px;">
+        <div style="font-family:var(--ff-mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--warm-gray);margin-bottom:16px;">Solo ownership</div>
+        <div style="font-family:var(--ff-display);font-size:52px;font-weight:300;letter-spacing:-2px;color:var(--earth);line-height:1;margin-bottom:6px;">$520<span style="font-size:22px;color:var(--warm-gray)">/mo</span></div>
+        <div style="font-size:13px;color:var(--warm-gray);line-height:1.7;margin-top:16px;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:0.5px solid var(--border-light);">
+            <span>Payment</span><span style="color:var(--earth);font-weight:500;">$320</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:0.5px solid var(--border-light);">
+            <span>Insurance</span><span style="color:var(--earth);font-weight:500;">$180</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span>Maintenance avg</span><span style="color:var(--earth);font-weight:500;">$20</span>
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--earth);border-radius:20px;padding:36px;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:-20px;right:-20px;width:120px;height:120px;background:var(--terra);opacity:0.15;border-radius:50%;"></div>
+        <div style="font-family:var(--ff-mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,240,232,0.4);margin-bottom:16px;">Pool of 3</div>
+        <div style="font-family:var(--ff-display);font-size:52px;font-weight:300;letter-spacing:-2px;color:var(--cream);line-height:1;margin-bottom:6px;">$183<span style="font-size:22px;color:rgba(245,240,232,0.45)">/mo each</span></div>
+        <div style="font-size:13px;color:rgba(245,240,232,0.55);line-height:1.7;margin-top:16px;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:0.5px solid rgba(245,240,232,0.1);">
+            <span>Same costs ÷ 3</span><span style="color:var(--cream);font-weight:500;">$168</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span>Platform fee</span><span style="color:var(--cream);font-weight:500;">$15</span>
+          </div>
+        </div>
+        <div style="margin-top:20px;padding-top:16px;border-top:0.5px solid rgba(245,240,232,0.15);">
+          <div style="font-size:12px;color:var(--terra-light);font-weight:500;">$4,044/yr saved per person</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;" class="reveal reveal-delay-2">
+      <div style="background:white;border:0.5px solid var(--border);border-radius:16px;padding:24px;">
+        <div style="font-size:13px;font-weight:500;color:var(--terra);margin-bottom:10px;">"I need it whenever I want"</div>
+        <div style="font-size:13px;color:var(--warm-gray);line-height:1.65;">Fairness scheduling and usage data show most households use a car under 8 hours a day. A pool of 3 means 99% availability — and you're never paying for what you're not using.</div>
+      </div>
+      <div style="background:white;border:0.5px solid var(--border);border-radius:16px;padding:24px;">
+        <div style="font-size:13px;font-weight:500;color:var(--terra);margin-bottom:10px;">"What if someone damages it?"</div>
+        <div style="font-size:13px;color:var(--warm-gray);line-height:1.65;">Condition logging at every handoff. Co-ownership insurance covers damage. Repair protocol before blame — the structure handles what relationships shouldn't have to.</div>
+      </div>
+      <div style="background:white;border:0.5px solid var(--border);border-radius:16px;padding:24px;">
+        <div style="font-size:13px;font-weight:500;color:var(--terra);margin-bottom:10px;">"Won't this cause conflict?"</div>
+        <div style="font-size:13px;color:var(--warm-gray);line-height:1.65;">Conflict is a feature, not a bug. The practices are designed to handle it. Communities that have navigated a conflict are stronger than ones that haven't.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATION SECTION -->
+<section id="formation" style="padding:100px 0;">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Getting started</div>
+      <div class="section-title">Six weeks from first dinner to first pool.</div>
+      <p class="section-sub">The trust is built through time and practice. Here's what it looks like on the ground.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:64px;" class="reveal reveal-delay-1">
+      <div style="background:var(--cream-dark);border:0.5px solid var(--border);border-radius:16px;padding:24px 24px 20px;">
+        <div style="font-family:var(--ff-display);font-size:36px;font-weight:300;color:var(--terra);opacity:0.6;line-height:1;margin-bottom:12px;">1</div>
+        <div style="font-size:15px;font-weight:500;color:var(--earth);margin-bottom:8px;">First Sunday dinner</div>
+        <div style="font-size:13px;color:var(--warm-gray);line-height:1.65;">Show up, cook together, check-in circle. No commitment, no agenda beyond presence. Strangers become neighbors.</div>
+      </div>
+      <div style="background:var(--cream-dark);border:0.5px solid var(--border);border-radius:16px;padding:24px 24px 20px;">
+        <div style="font-family:var(--ff-display);font-size:36px;font-weight:300;color:var(--terra);opacity:0.6;line-height:1;margin-bottom:12px;">2</div>
+        <div style="font-size:15px;font-weight:500;color:var(--earth);margin-bottom:8px;">Second gathering</div>
+        <div style="font-size:13px;color:var(--warm-gray);line-height:1.65;">One practice, one honest conversation. Something real is named and held. The container starts to feel trustworthy.</div>
+      </div>
+      <div style="background:var(--cream-dark);border:0.5px solid var(--border);border-radius:16px;padding:24px 24px 20px;">
+        <div style="font-family:var(--ff-display);font-size:36px;font-weight:300;color:var(--terra);opacity:0.6;line-height:1;margin-bottom:12px;">3&thinsp;+&thinsp;4</div>
+        <div style="font-size:15px;font-weight:500;color:var(--earth);margin-bottom:8px;">Repair morning or skill swap</div>
+        <div style="font-size:13px;color:var(--warm-gray);line-height:1.65;">A Warm Data Lab, a tool share, side-by-side work. This is where the relational history begins to accumulate.</div>
+      </div>
+      <div style="background:var(--cream-dark);border:0.5px solid var(--border);border-radius:16px;padding:24px 24px 20px;">
+        <div style="font-family:var(--ff-display);font-size:36px;font-weight:300;color:var(--terra);opacity:0.6;line-height:1;margin-bottom:12px;">5</div>
+        <div style="font-size:15px;font-weight:500;color:var(--earth);margin-bottom:8px;">Relational history forms</div>
+        <div style="font-size:13px;color:var(--warm-gray);line-height:1.65;">The app tracks what you've done together — not a score, just a record. The group can see it. Nobody outside can.</div>
+      </div>
+      <div style="background:var(--cream-dark);border:0.5px solid var(--border);border-radius:16px;padding:24px 24px 20px;">
+        <div style="font-family:var(--ff-display);font-size:36px;font-weight:300;color:var(--terra);opacity:0.6;line-height:1;margin-bottom:12px;">6a</div>
+        <div style="font-size:15px;font-weight:500;color:var(--earth);margin-bottom:8px;">Threshold conversation</div>
+        <div style="font-size:13px;color:var(--warm-gray);line-height:1.65;">Someone names what they want to share. Not a proposal — a real conversation. The platform surfaces the shared history.</div>
+      </div>
+      <div style="background:var(--earth);border-radius:16px;padding:24px 24px 20px;">
+        <div style="font-family:var(--ff-display);font-size:36px;font-weight:300;color:var(--terra-light);opacity:0.8;line-height:1;margin-bottom:12px;">6b</div>
+        <div style="font-size:15px;font-weight:500;color:var(--cream);margin-bottom:8px;">Consent round → pool formed</div>
+        <div style="font-size:13px;color:rgba(245,240,232,0.6);line-height:1.65;">Sociocracy consent round. No serious objection — the pool forms. The legal structure generates automatically.</div>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div style="font-family:var(--ff-mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--warm-gray);margin-bottom:20px;">Sustaining the practice</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+        <div style="border-left:2px solid var(--terra);padding-left:16px;">
+          <div style="font-size:14px;font-weight:500;color:var(--earth);margin-bottom:6px;">Monthly rhythm</div>
+          <div style="font-size:13px;color:var(--warm-gray);line-height:1.6;">One gathering per month minimum. The container needs regular tending.</div>
+        </div>
+        <div style="border-left:2px solid var(--terra);padding-left:16px;">
+          <div style="font-size:14px;font-weight:500;color:var(--earth);margin-bottom:6px;">Rotation</div>
+          <div style="font-size:13px;color:var(--warm-gray);line-height:1.6;">Hosts rotate, no permanent leaders. The practice belongs to everyone.</div>
+        </div>
+        <div style="border-left:2px solid var(--terra);padding-left:16px;">
+          <div style="font-size:14px;font-weight:500;color:var(--earth);margin-bottom:6px;">Onboarding</div>
+          <div style="font-size:13px;color:var(--warm-gray);line-height:1.6;">New members enter through practices, not paperwork. The circle introduces them.</div>
+        </div>
+        <div style="border-left:2px solid var(--terra);padding-left:16px;">
+          <div style="font-size:14px;font-weight:500;color:var(--earth);margin-bottom:6px;">Annual reflection</div>
+          <div style="font-size:13px;color:var(--warm-gray);line-height:1.6;">What did we build together this year? Named annually, not assumed.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORG SECTION -->
+<section id="org" style="padding:100px 0;background:var(--earth);color:var(--cream);">
+  <div class="section-inner">
+    <div class="reveal">
+      <div style="font-family:var(--ff-mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,0.4);margin-bottom:16px;">Structure</div>
+      <div style="font-family:var(--ff-display);font-size:clamp(32px,3.5vw,52px);font-weight:300;letter-spacing:-1.5px;line-height:1.1;color:var(--cream);margin-bottom:48px;">We're organized as a commons.</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:64px;" class="reveal reveal-delay-1">
+      <div style="background:rgba(245,240,232,0.06);border:0.5px solid rgba(245,240,232,0.12);border-radius:16px;padding:28px;text-align:center;">
+        <div style="font-family:var(--ff-display);font-size:48px;font-weight:300;color:var(--terra-light);line-height:1;margin-bottom:8px;">40%</div>
+        <div style="font-size:13px;color:rgba(245,240,232,0.55);line-height:1.55;">Member-owned</div>
+      </div>
+      <div style="background:rgba(245,240,232,0.06);border:0.5px solid rgba(245,240,232,0.12);border-radius:16px;padding:28px;text-align:center;">
+        <div style="font-family:var(--ff-display);font-size:48px;font-weight:300;color:var(--terra-light);line-height:1;margin-bottom:8px;">25%</div>
+        <div style="font-size:13px;color:rgba(245,240,232,0.55);line-height:1.55;">Worker-owned</div>
+      </div>
+      <div style="background:rgba(245,240,232,0.06);border:0.5px solid rgba(245,240,232,0.12);border-radius:16px;padding:28px;text-align:center;">
+        <div style="font-family:var(--ff-display);font-size:48px;font-weight:300;color:var(--terra-light);line-height:1;margin-bottom:8px;">20%</div>
+        <div style="font-size:13px;color:rgba(245,240,232,0.55);line-height:1.55;">Founding stewards</div>
+      </div>
+      <div style="background:rgba(245,240,232,0.06);border:0.5px solid rgba(245,240,232,0.12);border-radius:16px;padding:28px;text-align:center;">
+        <div style="font-family:var(--ff-display);font-size:48px;font-weight:300;color:var(--terra-light);line-height:1;margin-bottom:8px;">15%</div>
+        <div style="font-size:13px;color:rgba(245,240,232,0.55);line-height:1.55;">Community resilience fund</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;" class="reveal reveal-delay-2">
+      <div>
+        <div style="font-size:14px;font-weight:500;color:rgba(245,240,232,0.6);margin-bottom:20px;text-transform:uppercase;letter-spacing:1px;font-family:var(--ff-mono);font-size:11px;">Five things Steward will never do</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="background:rgba(245,240,232,0.05);border:0.5px solid rgba(245,240,232,0.1);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;">
+            <span style="color:var(--terra-light);flex-shrink:0;margin-top:1px;">—</span>
+            <span style="font-size:14px;color:rgba(245,240,232,0.75);line-height:1.55;">Sell your relational data</span>
+          </div>
+          <div style="background:rgba(245,240,232,0.05);border:0.5px solid rgba(245,240,232,0.1);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;">
+            <span style="color:var(--terra-light);flex-shrink:0;margin-top:1px;">—</span>
+            <span style="font-size:14px;color:rgba(245,240,232,0.75);line-height:1.55;">Take VC money that requires 10x returns</span>
+          </div>
+          <div style="background:rgba(245,240,232,0.05);border:0.5px solid rgba(245,240,232,0.1);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;">
+            <span style="color:var(--terra-light);flex-shrink:0;margin-top:1px;">—</span>
+            <span style="font-size:14px;color:rgba(245,240,232,0.75);line-height:1.55;">Add ratings or trust scores</span>
+          </div>
+          <div style="background:rgba(245,240,232,0.05);border:0.5px solid rgba(245,240,232,0.1);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;">
+            <span style="color:var(--terra-light);flex-shrink:0;margin-top:1px;">—</span>
+            <span style="font-size:14px;color:rgba(245,240,232,0.75);line-height:1.55;">Make the platform stickier by making communities weaker</span>
+          </div>
+          <div style="background:rgba(245,240,232,0.05);border:0.5px solid rgba(245,240,232,0.1);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;">
+            <span style="color:var(--terra-light);flex-shrink:0;margin-top:1px;">—</span>
+            <span style="font-size:14px;color:rgba(245,240,232,0.75);line-height:1.55;">Charge communities more as they grow stronger</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="border-left:2px solid var(--terra);padding:4px 0 4px 28px;margin-bottom:32px;">
+          <p style="font-family:var(--ff-display);font-size:22px;font-weight:300;font-style:italic;line-height:1.45;color:var(--cream);letter-spacing:-0.3px;">"The platform is designed to make itself progressively less necessary. That is the only honest measure of success."</p>
+        </div>
+        <a href="commons-os.html" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--terra-light);text-decoration:none;border-bottom:0.5px solid rgba(196,98,45,0.4);padding-bottom:2px;transition:color 0.2s;">Read the full Commons OS methodology →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION SECTION -->
+<section class="vision-section" id="vision">
+  <div class="vision-inner">
+    <div class="reveal">
+      <div class="vision-eyebrow">Why this matters</div>
+      <div class="vision-title">The car was always a door, not the destination.</div>
+    </div>
+    <div class="vision-body">
+      <p class="vision-p reveal reveal-delay-1">
+        <strong>The built environment of modern life actively degrades relational capacity.</strong> Every design choice that has made the nuclear household the unit of consumption — private ownership, single-family housing, individual subscriptions, separate cars, separate everything — has required and reinforced a particular kind of isolation. That isolation is not an accident. It is a precondition for the economy that depends on it.
+      </p>
+      <div class="vision-pullquote reveal reveal-delay-2">
+        <p>"Sharing an asset at this scale requires trust. And trust, once built, doesn't stay in the driveway. It spreads to the block, the school, the block party, the mutual aid network."</p>
+      </div>
+      <p class="vision-p reveal reveal-delay-3">
+        At 50–200 households, a Steward community becomes a serious economic actor. <strong>Utilities negotiate with them. Insurers compete for them. Developers have to engage them. Municipalities listen to them.</strong> The transformation isn't just cost savings — it's the shift from atomized consumers to a collective that can shape the terms of its own participation in the economy.
+      </p>
+      <p class="vision-p reveal reveal-delay-4">
+        Steward is a platform cooperative — owned in part by the communities that use it. Revenue comes from membership, insurance, legal infrastructure, and facilitation training. <strong>The platform is designed to make itself progressively less necessary</strong> as communities grow stronger. That is the opposite of every engagement-maximizing product ever built. It is the only model that is honest about what this is actually for.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta" id="join">
+  <div class="footer-cta-inner">
+    <div class="reveal">
+      <div class="fci-eyebrow">Join the waitlist</div>
+      <div class="fci-title">Be the first pool in your neighborhood.</div>
+      <p class="fci-sub">Early members help shape what Steward becomes. No car required to start — just a willingness to show up.</p>
+      <div class="fci-form">
+        <input class="fci-input" type="email" placeholder="your@email.com" id="email-input">
+        <button class="btn-primary" onclick="handleJoin()" style="padding:14px 28px;">Start a pool →</button>
+      </div>
+      <p class="fci-note" id="join-note">Free to join · No commitment · Cancel anytime</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="nav-logo" style="text-decoration:none;">steward<em style="color:var(--terra);font-style:italic;">.</em></div>
+  <ul class="footer-links">
+    <li><a href="#game">How it works</a></li>
+    <li><a href="#practices">Practices</a></li>
+    <li><a href="#safety">Safety</a></li>
+    <li><a href="#assets">What you unlock</a></li>
+    <li><a href="commons-os.html">Commons OS Playbook</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Steward · A platform cooperative</div>
+</footer>
+
+<script>
+// NAV scroll behavior
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// Hero immediately visible
+document.querySelectorAll('.hero .reveal').forEach(el => {
+  el.classList.add('visible');
+});
+
+// Email join
+function handleJoin() {
+  const input = document.getElementById('email-input');
+  const note = document.getElementById('join-note');
+  const val = input.value.trim();
+  if (!val || !val.includes('@')) {
+    input.style.borderColor = 'rgba(196,98,45,0.6)';
+    setTimeout(() => input.style.borderColor = '', 1200);
+    return;
+  }
+  input.style.display = 'none';
+  document.querySelector('.fci-form button').style.display = 'none';
+  note.textContent = "You're on the list. We'll be in touch soon.";
+  note.style.color = 'rgba(245,240,232,0.6)';
+  note.style.fontSize = '14px';
+}
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// Collapsible sections
+document.querySelectorAll('[data-toggle]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = document.getElementById(btn.dataset.toggle);
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', !expanded);
+    target.style.maxHeight = expanded ? '0' : target.scrollHeight + 'px';
+    target.style.overflow = 'hidden';
+    target.style.transition = 'max-height 0.4s ease';
+    btn.querySelector('.toggle-icon').textContent = expanded ? '+' : '−';
+  });
+});
+</script>
+</body>
+</html>
