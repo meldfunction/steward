@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Steward — Own things together with people you trust</title>
+<meta name="description" content="A co-ownership platform for people who already trust each other. Share cars, tools, solar, and more with your circle — legally, fairly, affordably.">
+<meta property="og:title" content="Steward — Own things together with people you trust">
+<meta property="og:description" content="What Venmo did for splitting dinner, Steward does for splitting a car. Co-ownership infrastructure for trusted circles.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1449844908441-8829872d2607?w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Steward — Own things together with people you trust">
+<meta name="twitter:description" content="Co-ownership infrastructure for trusted circles. Cars, tools, solar, land.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1449844908441-8829872d2607?w=1200&q=80">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232C2416'/><text x='16' y='23' font-family='serif' font-size='20' font-weight='400' text-anchor='middle' fill='%23C4622D'>S</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
@@ -870,10 +880,69 @@ footer {
 }
 
 /* MOBILE */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--earth);
+  transition: transform 0.25s, opacity 0.25s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  top: 56px;
+  background: rgba(245,240,232,0.98);
+  backdrop-filter: blur(12px);
+  z-index: 99;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: var(--ff-display);
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--earth);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+  transition: color 0.2s;
+}
+.mobile-menu a:hover { color: var(--terra); }
+.mobile-menu a.highlight { color: var(--terra); }
+.mobile-menu .menu-cta {
+  margin-top: 8px;
+  font-family: var(--ff-body);
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--terra);
+  padding: 14px 32px;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
 @media (max-width: 900px) {
   nav { padding: 16px 24px; }
   nav.scrolled { padding: 12px 24px; }
   .nav-links { display: none; }
+  .hamburger { display: flex; }
+  #nav-cta-desktop { display: none; }
   .hero { grid-template-columns: 1fr; min-height: auto; }
   .hero-left { padding: 120px 24px 48px; }
   .hero-right { display: none; }
@@ -909,8 +978,20 @@ footer {
     <li><a href="#assets">What you unlock</a></li>
     <li><a href="commons-os.html" style="color:var(--terra);">Commons OS</a></li>
   </ul>
-  <a href="#join" class="nav-cta">Start a pool</a>
+  <a href="#join" class="nav-cta" id="nav-cta-desktop">Start a pool</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#game" onclick="toggleMenu()">How it works</a>
+  <a href="#practices" onclick="toggleMenu()">Practices</a>
+  <a href="#safety" onclick="toggleMenu()">Safety</a>
+  <a href="#assets" onclick="toggleMenu()">What you unlock</a>
+  <a href="commons-os.html" class="highlight" onclick="toggleMenu()">Commons OS</a>
+  <a href="#join" class="menu-cta" onclick="toggleMenu()">Start a pool →</a>
+</div>
 
 <!-- HERO -->
 <section class="hero">
@@ -1689,11 +1770,20 @@ function handleJoin() {
     setTimeout(() => input.style.borderColor = '', 1200);
     return;
   }
+  // Placeholder — wire to Mailchimp/ConvertKit/Formspree when ready
   input.style.display = 'none';
   document.querySelector('.fci-form button').style.display = 'none';
   note.textContent = "You're on the list. We'll be in touch soon.";
   note.style.color = 'rgba(245,240,232,0.6)';
   note.style.fontSize = '14px';
+}
+
+function toggleMenu() {
+  const ham = document.getElementById('hamburger');
+  const menu = document.getElementById('mobile-menu');
+  ham.classList.toggle('open');
+  menu.classList.toggle('open');
+  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
 }
 
 // Smooth scroll for anchor links
