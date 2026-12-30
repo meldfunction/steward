@@ -1,3 +1,5 @@
+**Created:** 19 April 2026 · **Last edited:** 28 April 2026
+
 ```markdown
 # Steward
 A comprehensive resource for financial planning and management.
